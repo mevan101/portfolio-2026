@@ -31,21 +31,13 @@
     var tl = gsap.timeline();
     tl.from(about, { y: 32, autoAlpha: 0, duration: 1.1 }, 0)
       .from(name.lines, { yPercent: 105, duration: 1.2, stagger: 0.1, ease: 'expo.out' }, 0.15)
-      .from(qa('.hello, .role, .pitch, .ctas', about), { y: 18, autoAlpha: 0, stagger: 0.08 }, 0.35)
+      .from(qa('.role, .pitch, .ctas, .avail', about), { y: 18, autoAlpha: 0, stagger: 0.08 }, 0.35)
       .from(img, { scale: 1.08, duration: 1.8, ease: 'expo.out' }, 0)
       .from(term, { y: 32, autoAlpha: 0, duration: 1.1 }, 0.6)
       .from(qa('.term p'), { autoAlpha: 0, x: -8, duration: 0.6, stagger: 0.12, ease: 'power2.out' }, 0.95)
       .from(stk, { scale: 0.85, autoAlpha: 0, duration: 0.8, ease: 'back.out(1.6)' }, 1.2);
     release();
   }
-
-  /* ---------- section headings ---------- */
-  qa('.sh').forEach(function (sh) {
-    var h = sh.querySelector('h2'), p = sh.querySelector('p');
-    var tl = gsap.timeline({ scrollTrigger: { trigger: sh, start: 'top 85%', once: true } });
-    tl.from(h, { yPercent: 40, autoAlpha: 0, duration: 1.1, ease: 'expo.out' });
-    if (p) tl.from(p, { y: 16, autoAlpha: 0 }, 0.12);
-  });
 
   /* ---------- journey ---------- */
   var log = q('.log'), mm = gsap.matchMedia();
@@ -130,13 +122,6 @@
       });
     });
     list.addEventListener('pointerleave', function () { first = true; gsap.to(hl, { autoAlpha: 0, duration: 0.3 }); });
-  }
-
-  /* ---------- contact headline ---------- */
-  var hc = q('#h-contact');
-  if (hc) {
-    var sc = SplitText.create(hc, { type: 'lines', mask: 'lines', linesClass: 'ln', aria: 'auto' });
-    gsap.from(sc.lines, { yPercent: 105, duration: 1.2, ease: 'expo.out', stagger: 0.1, scrollTrigger: { trigger: hc, start: 'top 88%', once: true } });
   }
 
   addEventListener('load', function () { ScrollTrigger.refresh(); });

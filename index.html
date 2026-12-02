@@ -64,8 +64,8 @@
   --pix:"Pixelify Sans",ui-monospace,monospace;--sans:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--vt:"VT323",ui-monospace,Menlo,monospace;
   --sh:5px 5px 0 var(--edge);--w:1240px;--g:clamp(14px,3.6vw,36px);color-scheme:light dark;
 }
-:root:has(> head > meta[name="color-scheme"][content="dark"]){--desk:#141a33;--dot:#232b52;--win:#1d2340;--win-2:#252c4d;--ink:#f3ecdc;--ink-2:#cfc7b6;--ink-3:#a9a291;--edge:#05070f;--cobalt:#5b75ff;--cobalt-2:#3b55e6;--accent-solid:#2f45cc;--accent-solid-2:#2438ad;--link:#9fb0ff;--sh:5px 5px 0 #05070f;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])){--desk:#141a33;--dot:#232b52;--win:#1d2340;--win-2:#252c4d;--ink:#f3ecdc;--ink-2:#cfc7b6;--ink-3:#a9a291;--edge:#05070f;--cobalt:#5b75ff;--cobalt-2:#3b55e6;--accent-solid:#2f45cc;--accent-solid-2:#2438ad;--link:#9fb0ff;--sh:5px 5px 0 #05070f;color-scheme:dark}}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){--desk:#141a33;--dot:#232b52;--win:#1d2340;--win-2:#252c4d;--ink:#f3ecdc;--ink-2:#cdd1ea;--ink-3:#aab2da;--edge:#05070f;--cobalt:#5b75ff;--cobalt-2:#3b55e6;--accent-solid:#2f45cc;--accent-solid-2:#2438ad;--link:#9fb0ff;--sh:5px 5px 0 #05070f;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])){--desk:#141a33;--dot:#232b52;--win:#1d2340;--win-2:#252c4d;--ink:#f3ecdc;--ink-2:#cdd1ea;--ink-3:#aab2da;--edge:#05070f;--cobalt:#5b75ff;--cobalt-2:#3b55e6;--accent-solid:#2f45cc;--accent-solid-2:#2438ad;--link:#9fb0ff;--sh:5px 5px 0 #05070f;color-scheme:dark}}
 
 :root:has(> head > meta[name="color-scheme"][content="light"]){color-scheme:light}
 .theme-swap *,.theme-swap *::before,.theme-swap *::after{transition:none!important}
@@ -90,7 +90,7 @@ html{--sb-thumb:var(--cobalt);--sb-track:var(--win-2);scrollbar-color:var(--sb-t
 /* menu bar */
 .menubar{position:sticky;top:0;z-index:60;background:var(--win);border-bottom:2px solid var(--edge);font:500 15px/1 var(--pix)}
 .menubar .w{display:flex;align-items:center;gap:6px;height:48px}
-.logo{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:6px 10px;white-space:nowrap}
+.logo{display:flex;align-items:center;gap:8px;color:var(--ink);text-decoration:none;font-weight:700;font-size:17px;padding:6px 10px;min-height:44px;white-space:nowrap}
 .logo svg{width:22px;height:22px}
 .logo .short{display:none}
 .links{display:flex;gap:0}
@@ -104,7 +104,7 @@ html{--sb-thumb:var(--cobalt);--sb-track:var(--win-2);scrollbar-color:var(--sb-t
 .ib .sun{display:none}
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .ib .sun{display:block}:root:has(> head > meta[name="color-scheme"][content="dark"]) .ib .moon{display:none}
 @media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .ib .sun{display:block}:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .ib .moon{display:none}}
-.cvbtn{display:inline-flex;align-items:center;min-height:36px;padding:0 14px;background:var(--orange);color:#16130f;border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge);text-decoration:none;font-weight:700}
+.cvbtn{display:inline-flex;align-items:center;min-height:44px;padding:0 14px;background:var(--orange);color:#16130f;border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge);text-decoration:none;font-weight:700}
 @media (hover:hover){.cvbtn:hover{background:var(--sun);color:#16130f}}
 .cvbtn:active{translate:2px 2px;box-shadow:1px 1px 0 var(--edge)}
 #menu{display:none}
@@ -143,8 +143,8 @@ html{--sb-thumb:var(--cobalt);--sb-track:var(--win-2);scrollbar-color:var(--sb-t
 .w-about{grid-column:1/span 7;grid-row:1/span 2;z-index:2}
 .w-photo{grid-column:8/span 5;grid-row:1;rotate:1.5deg;z-index:3;max-width:440px;justify-self:end}
 .w-term{grid-column:7/span 5;grid-row:2;margin-top:-70px;rotate:-1.2deg;z-index:4}
-.hello{font:600 15px/1.4 var(--pix);color:var(--ink-3);margin-bottom:14px}
-.hello b{background:var(--sun);color:#16130f;padding:2px 8px;border:2px solid var(--edge);font-weight:700}
+.avail{display:flex;align-items:center;gap:10px;margin-top:20px;font:600 15px/1.4 var(--pix);color:var(--ink-2)}
+.avail i{width:10px;height:10px;flex:none;background:var(--mint);border:2px solid var(--edge)}
 h1.name{font:700 clamp(3rem,1.6rem + 5.4vw,6.4rem)/.9 var(--pix);letter-spacing:-.02em}
 h1.name span{display:block}
 h1.name .o{color:var(--cobalt)}
@@ -181,6 +181,7 @@ h1.name .o{color:var(--cobalt)}
 .tick-pause{display:none;position:absolute;right:0;top:0;bottom:0;z-index:1;align-items:center;gap:8px;padding:0 16px 0 22px;border:0;border-left:2px solid var(--edge);background:var(--accent-solid-2);color:#fff;font:600 15px/1 var(--pix);cursor:pointer;box-shadow:-18px 0 18px -6px var(--accent-solid)}
 @media (hover:hover){.tick-pause:hover{background:var(--sun);color:#16130f}}
 @media (prefers-reduced-motion:no-preference){.tick-pause{display:inline-flex}}
+.tick-pause:focus-visible{outline:3px solid #fff;outline-offset:-6px}
 .ticker ul{display:flex;gap:0}
 .ticker li{padding:0 22px;white-space:nowrap;display:flex;align-items:center;gap:22px}
 .ticker li::after{content:"";width:9px;height:9px;background:var(--sun);rotate:45deg}
@@ -349,17 +350,8 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
 /* scroll-driven effects: native CSS, decorative, so no fallback where unsupported */
 @media (prefers-reduced-motion:no-preference){
   @supports ((animation-timeline:view()) and (animation-range:entry)){
-    @keyframes rise-in{from{translate:0 90px;scale:.94;opacity:0}}
-    @keyframes row-in{from{translate:0 22px;opacity:0}}
-    @keyframes focus-in{from{translate:0 26px;opacity:0;filter:blur(6px)}}
-    @keyframes drift{from{scale:1.18;translate:0 -5%}to{scale:1.08;translate:0 5%}}
     @keyframes fill-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
     @keyframes part{to{translate:0 var(--part);opacity:.35}}
-    section.s .win:not(:has(.log)),.contact .win{animation:rise-in linear backwards;animation-timeline:view();animation-range:entry 0 entry 340px}
-    .job,.lv-g,.win:not(.orbit) .log li{animation:row-in linear backwards;animation-timeline:view();animation-range:entry 0 entry 160px}
-    .trophies li,.inbox li,.edu li,.kit>div,.stamps li{animation:focus-in linear backwards;animation-timeline:view();animation-range:entry 0 entry 180px}
-    .shot{view-timeline:--shot}
-    .shot img{animation:drift linear both;animation-timeline:--shot}
     .fx{animation:fill-x linear both;animation-timeline:scroll(root)}
     .desk{view-timeline:--desk}
     .w-about{--part:-6%}.w-photo{--part:-22%}.w-term{--part:-45%}
@@ -394,14 +386,14 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
     <article class="win on w-about h-card">
       <div class="tb" aria-hidden="true"><i class="x"></i><span class="ttl">about_me.txt</span><i></i></div>
       <div class="wb">
-        <p class="hello"><b>Open to</b> partnerships and speaking</p>
-        <h1 class="name p-name" id="h-name"><span>Shahriar</span><span class="o">Azad Evan</span></h1>
+        <h1 class="name p-name" id="h-name"><span>Shahriar</span> <span class="o">Azad Evan</span></h1>
         <p class="role"><span class="p-job-title">Community &amp; Program Manager</span> based in <span class="p-locality">Dhaka</span>, <span class="p-country-name">Bangladesh</span>.</p>
         <p class="pitch p-note">I design and run free technology programs for students across Bangladesh. As organizer of <b>Machine Learning Bangladesh</b>, a volunteer AI community of <b>7,000+ members</b>, I led <b>11 hackathons across five cities</b> in 2026 with MLH, Google for Developers and the Gemma team.</p>
         <div class="ctas">
           <a class="btn go u-email" href="mailto:shahriar@sarc.edu.bd"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20v14H2V5Zm2 2v1h1v1h2v1h2v1h2v1h2v-1h2v-1h2V9h2V8h1V7H4Zm16 3h-1v1h-2v1h-2v1h-2v1h-2v-1H9v-1H7v-1H5v-1H4v7h16v-7Z" fill="currentColor"/></svg>Email me</a>
           <a class="btn" href="resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 3h2v10h2v-2h2v2h-2v2h-2v2h-2v-2H9v-2H7v-2h2v2h2V3ZM4 19h16v2H4v-2Z" fill="currentColor"/></svg>Download résumé</a>
         </div>
+        <p class="avail"><i aria-hidden="true"></i>Open to partnerships and speaking</p>
       </div>
     </article>
 
@@ -502,7 +494,7 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
         <div class="wb">
           <p class="meta">Kaggle competition · Sep – Oct 2026 · Host</p>
           <h3>Kaggle Community Olympiad: Dhaka Breath Index</h3>
-          <p>A forecasting competition on PM2.5 air pollution across Bangladeshi cities. Notebook-only submissions with documented reasoning filtered out unedited AutoML and LLM templates, so the rankings reflect genuine modelling work.</p>
+          <p>A forecasting competition on PM2.5 air pollution across Bangladeshi cities. Notebook-only submissions with documented reasoning filtered out unedited AutoML and LLM templates, so the rankings reflect real modelling work.</p>
           <dl class="nums"><div><dt>entrants</dt><dd>72</dd></div><div><dt>teams</dt><dd>26</dd></div><div><dt>submissions</dt><dd>333</dd></div></dl>
           <p class="lnk"><a href="https://www.kaggle.com/competitions/kaggle-community-olympiad-dhaka-breath-index" target="_blank" rel="noopener">Dhaka Breath Index on Kaggle</a></p>
         </div>
@@ -678,7 +670,7 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
         <h2 id="h-contact">Let's work together.</h2>
         <p class="msg">Whether it's a partnership, a sponsorship or a speaking invitation, email is the fastest way to reach me.</p>
         <div class="ctas">
-          <a class="btn go" href="mailto:shahriar@sarc.edu.bd">Send email</a>
+          <a class="btn go" href="mailto:shahriar@sarc.edu.bd">Email me</a>
           <a class="btn" href="resume.html">View résumé</a>
         </div>
         <ul class="social"><li><a href="https://www.linkedin.com/in/msaevan101" rel="me noopener" target="_blank" aria-label="LinkedIn, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.4c0-3.06-1.63-4.48-3.8-4.48a3.3 3.3 0 0 0-2.98 1.64V8.5h-3.38V20h3.38v-6.06c0-1.6.3-3.15 2.29-3.15 1.96 0 1.99 1.83 1.99 3.25V20h3.38v-6.6Z" fill="currentColor"/></svg></a></li><li><a href="https://www.facebook.com/shahriarazadevan" rel="me noopener" target="_blank" aria-label="Facebook, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.56V4.63a20.9 20.9 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.9v2.15H7.92v2.94h2.54V21h3.04Z" fill="currentColor"/></svg></a></li><li><a href="https://www.instagram.com/msaevan101" rel="me noopener" target="_blank" aria-label="Instagram, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a></li><li><a href="https://x.com/msaevan101" rel="me noopener" target="_blank" aria-label="X, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.42 4.74H5.6l11.07 14.43Z" fill="currentColor"/></svg></a></li><li><a href="https://www.kaggle.com/msaevan" rel="me noopener" target="_blank" aria-label="Kaggle, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.4 21.1c-.04.13-.17.2-.39.2h-2.6a.6.6 0 0 1-.48-.24l-4.3-5.48-1.2 1.14v4.2c0 .25-.13.38-.38.38H6.04c-.25 0-.38-.13-.38-.38V3.1c0-.25.13-.38.38-.38h2.01c.25 0 .38.13.38.38v10.38l5.15-5.2a.6.6 0 0 1 .46-.22h2.69c.17 0 .27.07.32.21.04.16.03.27-.05.33l-5.45 5.27 5.68 6.95c.1.1.12.2.07.29Z" fill="currentColor"/></svg></a></li></ul>

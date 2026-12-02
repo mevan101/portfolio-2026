@@ -14,4 +14,4 @@ OWN-WORLD: A cream desk with a dot dither, cream windows with 2px ink borders an
 STORY: A real organizer at national scale. Proof is in the terminal stats, the program windows and the press inbox.
 FIRST VIEWPORT: about_me.txt on the left holds the name in pixel type, the pitch and two bevelled buttons. washington_dc.jpg is tilted on the right with a "42 events" sticker. The terminal overlaps the photo window and types out the stats.
 FORM: pinned by the owner ("retro vibe"), seed: none (pinned).
-SIGNATURE: The terminal types its stats once, and hero windows can be dragged on desktop. The Dhaka clock is in the menu bar.
+SIGNATURE: One authored scroll moment: the Journey dial, where the years orbit a ring and the current year is centred. The hero enters once; the terminal lists its stats; the Dhaka clock sits in the menu bar. No per-section scroll reveals.
