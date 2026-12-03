@@ -251,7 +251,7 @@ section.s{padding:clamp(64px,8vw,112px) 0}
 .trophies li{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;align-items:center;padding:12px 0;border-bottom:1px dashed color-mix(in oklab,var(--ink) 30%,transparent)}
 .trophies li:last-child{border-bottom:0}
 .badge{width:52px;height:52px;display:grid;place-items:center;border:2px solid var(--edge);background:var(--sun);color:#16130f;font:400 18px/1 var(--vt);text-align:center;box-shadow:2px 2px 0 var(--edge)}
-.trophies li:nth-child(3n+2) .badge{background:var(--orange)}.trophies li:nth-child(3n) .badge{background:var(--mint)}
+
 .trophies strong{display:block}
 .trophies li>div>span{color:var(--ink-2);font-size:15px}
 .inbox li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 16px;padding:14px 0;border-bottom:1px dashed color-mix(in oklab,var(--ink) 30%,transparent)}
@@ -291,7 +291,26 @@ section.s{padding:clamp(64px,8vw,112px) 0}
 .stamps .pl{font-size:14px;color:var(--ink-2);line-height:1.3}
 .stamps .yr{font:400 22px/1 var(--vt);color:color-mix(in oklab,var(--ink-c) 55%,var(--ink))}
 @media (max-width:860px){.stamps{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}}
-@media (max-width:600px){.stamps li{grid-template-columns:minmax(0,1fr);padding:12px}.stamps .cc{grid-row:auto;width:40px;height:40px;font-size:16px;margin-bottom:6px}.stamps strong{font-size:16px}}
+@media (max-width:600px){.stamps li{grid-template-columns:minmax(0,1fr);padding:12px}.stamps .flag{grid-row:auto;width:44px;height:33px;margin-bottom:6px}.stamps strong{font-size:16px}}
+
+/* logos: always on a cream sticker so every mark reads in both themes */
+.ticker .row{padding:10px 0;will-change:transform}
+.ticker li{margin:0 8px;gap:8px;background:#fffaf0;color:#16130f;border:2px solid var(--edge);box-shadow:3px 3px 0 var(--edge);padding:6px 12px;font:600 15px/1 var(--pix);height:42px}
+.ticker li::after{display:none}
+.ticker li img{display:block;flex:none}
+.badge{width:76px;height:56px;background:#fffaf0!important;padding:6px}
+.badge img{max-width:100%;max-height:100%;object-fit:contain}
+.trophies li{grid-template-columns:80px minmax(0,1fr)}
+.inbox .from{display:flex;align-items:center;flex-wrap:wrap;gap:6px 12px;min-height:30px}
+.inbox .from img{display:block;flex:none;background:#fffaf0;padding:3px 6px;border:1px solid var(--edge);box-sizing:content-box}
+.edu li{display:grid;grid-template-columns:72px minmax(0,1fr);column-gap:16px}
+.edu li>*{grid-column:2}
+.edu li>.elogo{grid-column:1;grid-row:1/span 3;align-self:start;width:72px;height:56px;display:grid;place-items:center;background:#fffaf0;border:2px solid var(--edge);box-shadow:2px 2px 0 var(--edge);padding:5px}
+.elogo img{max-width:100%;max-height:100%;object-fit:contain}
+.stamps .flag{grid-row:1/4;width:52px;height:39px;border:2px solid var(--edge);box-shadow:2px 2px 0 var(--ink-c);object-fit:cover;background:#fff}
+.chips.tools li{display:inline-flex;align-items:center;gap:7px}
+.chips.tools img{flex:none;background:#fffaf0;padding:2px;border:1px solid var(--edge);box-sizing:content-box}
+.chips.tools .wm img{padding:2px 4px}
 
 /* contact: compose window */
 .contact{padding:clamp(64px,8vw,112px) 0 clamp(72px,9vw,120px)}
@@ -422,9 +441,9 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
   <button class="tick-pause" type="button" id="tickp"><span>Pause</span><span class="sr"> partner list</span></button>
   <div class="row">
     <p>In partnership with</p>
-    <ul><li>Google for Developers</li><li>Google DeepMind (Gemma)</li><li>Kaggle</li><li>Major League Hacking</li><li>HerWILL</li><li>EMK Center</li><li>GDG Dhaka</li></ul>
+    <ul><li><img src="logos/web/google-developers.svg" alt="" width="36" height="18" decoding="async"><span>Google for Developers</span></li><li><img src="logos/web/deepmind.svg" alt="" width="22" height="22" decoding="async"><span>Google DeepMind (Gemma)</span></li><li><img src="logos/web/kaggle.svg" alt="Kaggle" width="53" height="22" decoding="async"></li><li><img src="logos/web/mlh.svg" alt="Major League Hacking" width="50" height="22" decoding="async"></li><li><img src="logos/web/herwill.png" alt="HerWILL" width="75" height="28" decoding="async"></li><li><img src="logos/web/emk-center.png" alt="" width="18" height="30" decoding="async"><span>EMK Center</span></li><li><img src="logos/web/gdg.svg" alt="Google Developer Groups" width="119" height="16" decoding="async"><span>Dhaka</span></li></ul>
     <p aria-hidden="true">In partnership with</p>
-    <ul aria-hidden="true"><li>Google for Developers</li><li>Google DeepMind (Gemma)</li><li>Kaggle</li><li>Major League Hacking</li><li>HerWILL</li><li>EMK Center</li><li>GDG Dhaka</li></ul>
+    <ul aria-hidden="true"><li><img src="logos/web/google-developers.svg" alt="" width="36" height="18" decoding="async"><span>Google for Developers</span></li><li><img src="logos/web/deepmind.svg" alt="" width="22" height="22" decoding="async"><span>Google DeepMind (Gemma)</span></li><li><img src="logos/web/kaggle.svg" alt="" width="53" height="22" decoding="async"></li><li><img src="logos/web/mlh.svg" alt="" width="50" height="22" decoding="async"></li><li><img src="logos/web/herwill.png" alt="" width="75" height="28" decoding="async"></li><li><img src="logos/web/emk-center.png" alt="" width="18" height="30" decoding="async"><span>EMK Center</span></li><li><img src="logos/web/gdg.svg" alt="" width="119" height="16" decoding="async"><span>Dhaka</span></li></ul>
   </div>
 </div>
 
@@ -597,12 +616,12 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
         <div class="wb">
           <h3 class="sr">Awards and scholarships</h3>
           <ul class="trophies">
-            <li><span class="badge" aria-hidden="true">24<br>25</span><div><strong>Community College Initiative Scholar</strong><span>U.S. Department of State full scholarship, nominated by the U.S. Embassy Dhaka. 2024 – 25.</span></div></li>
-            <li><span class="badge" aria-hidden="true">2025</span><div><strong>Platinum Eagle Leadership Award</strong><span>Highest tier of Kirkwood Community College's Eagle Leadership Program. 2025.</span></div></li>
-            <li><span class="badge" aria-hidden="true">3rd</span><div><strong>3rd Place, CICA AI Art Competition</strong><span>CICA and Azerbaijan's Ministry of Youth and Sports. 260+ entries from across Asia. 2025.</span></div></li>
-            <li><span class="badge" aria-hidden="true">2025</span><div><strong>Dean's List</strong><span>Kirkwood Community College. 2025.</span></div></li>
-            <li><span class="badge" aria-hidden="true">2021</span><div><strong>Community Champion</strong><span>Google Crowdsource, nominated by community members. 2021.</span></div></li>
-            <li><span class="badge" aria-hidden="true">★</span><div><strong>Star Fellow</strong><span>Awareness360. Recognised for youth awareness work.</span></div></li>
+            <li><span class="badge" aria-hidden="true"><img src="logos/web/cci.png" alt="" width="53" height="44" loading="lazy" decoding="async"></span><div><strong>Community College Initiative Scholar</strong><span>U.S. Department of State full scholarship, nominated by the U.S. Embassy Dhaka. 2024 – 25.</span></div></li>
+            <li><span class="badge" aria-hidden="true"><img src="logos/web/kirkwood.png" alt="" width="65" height="18" loading="lazy" decoding="async"></span><div><strong>Platinum Eagle Leadership Award</strong><span>Highest tier of Kirkwood Community College's Eagle Leadership Program. 2025.</span></div></li>
+            <li><span class="badge" aria-hidden="true"><img src="logos/web/cica.png" alt="" width="39" height="44" loading="lazy" decoding="async"></span><div><strong>3rd Place, CICA AI Art Competition</strong><span>CICA and Azerbaijan's Ministry of Youth and Sports. 260+ entries from across Asia. 2025.</span></div></li>
+            <li><span class="badge" aria-hidden="true"><img src="logos/web/kirkwood.png" alt="" width="65" height="18" loading="lazy" decoding="async"></span><div><strong>Dean's List</strong><span>Kirkwood Community College. 2025.</span></div></li>
+            <li><span class="badge" aria-hidden="true"><img src="logos/web/google-crowdsource.png" alt="" width="47" height="40" loading="lazy" decoding="async"></span><div><strong>Community Champion</strong><span>Google Crowdsource, nominated by community members. 2021.</span></div></li>
+            <li><span class="badge" aria-hidden="true"><img src="logos/web/awareness360.png" alt="" width="48" height="44" loading="lazy" decoding="async"></span><div><strong>Star Fellow</strong><span>Awareness360. Recognised for youth awareness work.</span></div></li>
           </ul>
         </div>
       </div>
@@ -611,10 +630,10 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
         <div class="wb">
           <h3 class="sr">In the press</h3>
           <ul class="inbox">
-            <li><span class="from">Dhaka Tribune</span><span class="dt">Oct 2026</span><a class="t" href="https://www.dhakatribune.com/bangladesh/foreign-affairs/422008/a-new-chapter-in-bangladesh%E2%80%93russia-digital" target="_blank" rel="noopener">Bangladesh delegation joins global digital forum in Russia</a><p>Names me in the 19-member Bangladeshi delegation to the second Global Digital Forum in Moscow.</p></li>
-            <li><span class="from">The Business Standard</span><span class="dt">Nov 2025</span><a class="t" href="https://www.tbsnews.net/bangladesh/bangladeshi-youth-wins-top-spot-cica-artificial-intelligence-art-competition-1284891" target="_blank" rel="noopener">Bangladeshi youth wins top spot in CICA Artificial Intelligence Art Competition</a></li>
-            <li><span class="from">The Daily Star, The Business Standard</span><span class="dt">Sep 2026</span><a class="t" href="https://www.thedailystar.net/business/news/herfinance-crowned-champion-tech-her-hackathon-2026-4286956" target="_blank" rel="noopener">HerFinance crowned champion at Tech for Her Hackathon 2026</a><p class="also">Also in <a href="https://www.tbsnews.net/economy/corporates/herfinance-crowned-champion-herwills-tech-her-hackathon-2026-1558386" target="_blank" rel="noopener">The Business Standard</a>.</p></li>
-            <li><span class="from">Google Developers Blog</span><span class="dt">2024</span><a class="t" href="https://developers.googleblog.com/en/ml-olympiad-2024-globally-distributed-ml-competitions-by-google-ml-community/" target="_blank" rel="noopener">ML Olympiad 2024: globally distributed ML competitions by the Google ML community</a><p>Lists the CO₂ Emissions Prediction Challenge and its hosts.</p></li>
+            <li><span class="from"><img src="logos/web/dhaka-tribune.png" alt="Dhaka Tribune" width="131" height="25" loading="lazy" decoding="async"></span><span class="dt">Oct 2026</span><a class="t" href="https://www.dhakatribune.com/bangladesh/foreign-affairs/422008/a-new-chapter-in-bangladesh%E2%80%93russia-digital" target="_blank" rel="noopener">Bangladesh delegation joins global digital forum in Russia</a><p>Names me in the 19-member Bangladeshi delegation to the second Global Digital Forum in Moscow.</p></li>
+            <li><span class="from"><img src="logos/web/the-business-standard.svg" alt="The Business Standard" width="72" height="38" loading="lazy" decoding="async"></span><span class="dt">Nov 2025</span><a class="t" href="https://www.tbsnews.net/bangladesh/bangladeshi-youth-wins-top-spot-cica-artificial-intelligence-art-competition-1284891" target="_blank" rel="noopener">Bangladeshi youth wins top spot in CICA Artificial Intelligence Art Competition</a></li>
+            <li><span class="from"><img src="logos/web/the-daily-star.svg" alt="The Daily Star" width="109" height="25" loading="lazy" decoding="async"><img src="logos/web/the-business-standard.svg" alt="The Business Standard" width="72" height="38" loading="lazy" decoding="async"></span><span class="dt">Sep 2026</span><a class="t" href="https://www.thedailystar.net/business/news/herfinance-crowned-champion-tech-her-hackathon-2026-4286956" target="_blank" rel="noopener">HerFinance crowned champion at Tech for Her Hackathon 2026</a><p class="also">Also in <a href="https://www.tbsnews.net/economy/corporates/herfinance-crowned-champion-herwills-tech-her-hackathon-2026-1558386" target="_blank" rel="noopener">The Business Standard</a>.</p></li>
+            <li><span class="from"><img src="logos/web/google-developers.svg" alt="" width="32" height="16" loading="lazy" decoding="async">Google Developers Blog</span><span class="dt">2024</span><a class="t" href="https://developers.googleblog.com/en/ml-olympiad-2024-globally-distributed-ml-competitions-by-google-ml-community/" target="_blank" rel="noopener">ML Olympiad 2024: globally distributed ML competitions by the Google ML community</a><p>Lists the CO₂ Emissions Prediction Challenge and its hosts.</p></li>
           </ul>
         </div>
       </div>
@@ -634,9 +653,9 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
         <div class="wb">
           <h3 class="sr">Education</h3>
           <ul class="edu">
-            <li><strong>United International University</strong><p class="when">2023 – 2029 (expected)</p><p>B.Sc. in Computer Science &amp; Engineering, Dhaka</p></li>
-            <li><strong>Kirkwood Community College</strong><p class="when">Aug 2024 – May 2025</p><p>Certificate in Project Management, Cedar Rapids, Iowa. Community College Initiative scholar. Dean's List, GPA above 3.33, 75.5 hours of community service.</p></li>
-            <li><strong>Government Shah Abdur Rouf College</strong><p class="when">2019 – 2022</p><p>Higher Secondary Certificate, Science, Rangpur</p></li>
+            <li><span class="elogo" aria-hidden="true"><img src="logos/web/uiu.png" alt="" width="99" height="30" loading="lazy" decoding="async"></span><strong>United International University</strong><p class="when">2023 – 2029 (expected)</p><p>B.Sc. in Computer Science &amp; Engineering, Dhaka</p></li>
+            <li><span class="elogo" aria-hidden="true"><img src="logos/web/kirkwood.png" alt="" width="62" height="17" loading="lazy" decoding="async"></span><strong>Kirkwood Community College</strong><p class="when">Aug 2024 – May 2025</p><p>Certificate in Project Management, Cedar Rapids, Iowa. Community College Initiative scholar. Dean's List, GPA above 3.33, 75.5 hours of community service.</p></li>
+            <li><span class="elogo" aria-hidden="true"><img src="logos/web/sarc.png" alt="" width="44" height="44" loading="lazy" decoding="async"></span><strong>Government Shah Abdur Rouf College</strong><p class="when">2019 – 2022</p><p>Higher Secondary Certificate, Science, Rangpur</p></li>
           </ul>
         </div>
       </div>
@@ -644,7 +663,7 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
         <div class="tb" aria-hidden="true"><i class="x"></i><span class="ttl">skills.cfg</span><i></i></div>
         <div class="wb kit">
           <div><h3>Expertise</h3><ul class="chips"><li>Community management</li><li>Program management</li><li>Event management</li><li>Hackathon design</li><li>Kaggle competitions</li><li>Developer relations</li><li>Partnerships and sponsorships</li><li>Volunteer management</li><li>Digital campaigns</li></ul></div>
-          <div><h3>Tools</h3><ul class="chips"><li>Kaggle</li><li>Devpost</li><li>Bevy</li><li>Luma</li><li>Meetup</li><li>Discord</li><li>Slack</li><li>Notion</li><li>Airtable</li><li>Eventbrite</li><li>Microsoft Project</li><li>Google Workspace</li><li>Canva</li><li>Agile and Scrum</li></ul></div>
+          <div><h3>Tools</h3><ul class="chips tools"><li class="wm"><img src="logos/web/kaggle.svg" alt="Kaggle" width="36" height="15" loading="lazy" decoding="async"></li><li><img src="logos/web/t-devpost.svg" alt="" width="18" height="16" loading="lazy" decoding="async">Devpost</li><li><img src="logos/web/t-bevy.svg" alt="" width="21" height="16" loading="lazy" decoding="async">Bevy</li><li><img src="logos/web/t-luma.svg" alt="" width="16" height="16" loading="lazy" decoding="async">Luma</li><li><img src="logos/web/t-meetup.svg" alt="" width="17" height="16" loading="lazy" decoding="async">Meetup</li><li><img src="logos/web/t-discord.svg" alt="" width="20" height="16" loading="lazy" decoding="async">Discord</li><li><img src="logos/web/t-slack.svg" alt="" width="16" height="16" loading="lazy" decoding="async">Slack</li><li><img src="logos/web/t-notion.svg" alt="" width="15" height="16" loading="lazy" decoding="async">Notion</li><li><img src="logos/web/t-airtable.svg" alt="" width="19" height="16" loading="lazy" decoding="async">Airtable</li><li><img src="logos/web/t-eventbrite.svg" alt="" width="16" height="16" loading="lazy" decoding="async">Eventbrite</li><li><img src="logos/web/t-microsoft-project.png" alt="" width="18" height="16" loading="lazy" decoding="async">Microsoft Project</li><li><img src="logos/web/t-google-workspace.svg" alt="" width="16" height="16" loading="lazy" decoding="async">Google Workspace</li><li><img src="logos/web/t-canva.svg" alt="" width="16" height="16" loading="lazy" decoding="async">Canva</li><li>Agile and Scrum</li></ul></div>
           <div><h3>Languages</h3><p>Bengali (native) · English (fluent) · Hindi (conversational)</p></div>
         </div>
       </div>
@@ -652,7 +671,7 @@ footer .credit{flex-basis:100%;font:400 14px/1.4 var(--sans);color:var(--ink-3)}
         <div class="tb" aria-hidden="true"><i class="x"></i><span class="ttl">passport.dat</span><i></i></div>
         <div class="wb">
           <div class="tv-h"><h3>Travel</h3><p><b>8 countries</b>, 9 trips since 2022</p></div>
-          <ol class="stamps"><li><span class="cc" aria-hidden="true">SG</span><strong>Singapore</strong><span class="yr">2022</span></li><li><span class="cc" aria-hidden="true">IN</span><strong>India</strong><span class="yr">2023</span></li><li><span class="cc" aria-hidden="true">GB</span><strong>United Kingdom</strong><span class="pl">London and Wales</span><span class="yr">2023</span></li><li><span class="cc" aria-hidden="true">US</span><strong>United States</strong><span class="pl">Iowa and Washington, D.C.</span><span class="yr">2024</span></li><li><span class="cc" aria-hidden="true">QA</span><strong>Qatar</strong><span class="yr">2024</span></li><li><span class="cc" aria-hidden="true">AZ</span><strong>Azerbaijan</strong><span class="yr">2025</span></li><li><span class="cc" aria-hidden="true">QA</span><strong>Qatar</strong><span class="yr">2025</span></li><li><span class="cc" aria-hidden="true">RU</span><strong>Russia</strong><span class="pl">Moscow</span><span class="yr">2026</span></li><li><span class="cc" aria-hidden="true">LK</span><strong>Sri Lanka</strong><span class="yr">2026</span></li></ol>
+          <ol class="stamps"><li><img class="flag" src="logos/web/flags/sg.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Singapore</strong><span class="yr">2022</span></li><li><img class="flag" src="logos/web/flags/in.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>India</strong><span class="yr">2023</span></li><li><img class="flag" src="logos/web/flags/gb.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>United Kingdom</strong><span class="pl">London and Wales</span><span class="yr">2023</span></li><li><img class="flag" src="logos/web/flags/us.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>United States</strong><span class="pl">Iowa and Washington, D.C.</span><span class="yr">2024</span></li><li><img class="flag" src="logos/web/flags/qa.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Qatar</strong><span class="yr">2024</span></li><li><img class="flag" src="logos/web/flags/az.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Azerbaijan</strong><span class="yr">2025</span></li><li><img class="flag" src="logos/web/flags/qa.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Qatar</strong><span class="yr">2025</span></li><li><img class="flag" src="logos/web/flags/ru.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Russia</strong><span class="pl">Moscow</span><span class="yr">2026</span></li><li><img class="flag" src="logos/web/flags/lk.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Sri Lanka</strong><span class="yr">2026</span></li></ol>
         </div>
       </div>
     </div>

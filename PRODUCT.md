@@ -83,8 +83,9 @@ He is a volunteer organizer who runs programs at national scale, in public and o
   - Hotlinked event photos from mlbangladesh.org and cedar-initiative.org: Hacktoberfest Dhaka group, Gemma, DIU, Tech For Her, CS Ed Week.
 - **Absent, do not fabricate:**
   - testimonials or quotes;
-  - partner logos as image files (use names);
   - any count not listed above.
+
+- **Logos (added 2026-12):** official marks in `logos/` (sources in `logos/SOURCES.md`), web copies in `logos/web/`. Used only where the page already states the relationship: partner strip, award badges, press senders, education, travel flags, tools. YSALI, Freedom Fellows and Webflow logos are on file but not shown until the owner says what each was.
 
 ## Product Principles
 
