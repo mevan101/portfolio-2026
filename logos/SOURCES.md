@@ -10,11 +10,17 @@ partnerships, programmes and coverage on msaevan.com. None is wired into the sit
 - hacktoberfest.svg: inline SVG from hacktoberfest.com header (recoloured from white to ink)
 - gdg.svg: gdg.community.dev header (res.cloudinary.com/startup-grind/.../GDG-Lockup-1Line-Black)
 - herwill.png: herwill.org header (static.wixstatic.com)
-- emk-center.png: emkcenter.org header (60x100, low resolution: ask EMK for a vector)
+- emk-center.png: EMK lockup from devex.com's EMK profile (res.cloudinary.com), cropped to the EMK mark and grey background removed (116x192; emkcenter.org's own file is only 60x100)
+- gemma-color.svg: lobehub/lobe-icons (MIT), packages/static-svg/icons/gemma-color.svg
 
 ## programs/ (programs attended)
 - global-digital-forum.svg: gdfconf.com/public/assets/logo.svg
-- cica.png: s-cica.org/images/logo_main4.png (91x80, low resolution)
+- cica.png: Wikimedia Commons, File:Conference_on_Interaction_and_Confidence-Building_Measures_in_Asia_logo.svg (rendered via a page capture, white background removed; 564x639)
+- ysali.png: unomaha.edu YSALI partner lockup, cropped to the YSALI mark only (U.S. flag and State Department seal left out)
+- cci.png: bluegrass.kctcs.edu CCI lockup, cropped to the CCI ring emblem only (80x67 at source: soft when enlarged)
+- google-crowdsource.png: Google Play app icon (play-lh.googleusercontent.com)
+- awareness360.png: awareness360.org.my header logo
+- iamremarkable.png: white wordmark lifted from the rmrkblty.org/iamremarkable hero and recoloured to their ink #18182D
 - preneur-lab.png: preneurlab.org (organiser of Freedom Fellows; no separate Freedom Fellows logo found)
 - angelhack.svg: angelhack.com
 - codecademy.svg, webflow.svg: Simple Icons 16.39.0
@@ -34,12 +40,21 @@ partnerships, programmes and coverage on msaevan.com. None is wired into the sit
 - kaggle, devpost, bevy, meetup, discord, notion, airtable, googledocs, googlesheets,
   googleslides: Simple Icons 16.39.0
 - slack-color, eventbrite-color, microsoft-color, google-workspace-color: @iconify-json/logos 1.2.4
+- canva.svg: pheralb/svgl (MIT)
+- microsoft-project.png: Wikimedia Commons, File:Microsoft_Project_(2019–present).svg (page capture, white background removed)
 - luma.svg: luma.com header mark
 
 ## flags/
 - bd, sg, in, gb, us, qa, az, ru, lk: npm `flag-icons` 7.2.3 (MIT), 4:3
 
+## Background removal
+Flat backgrounds touching the image edge were made transparent with soft, un-matted edges;
+white areas inside a logo (for example the P in Microsoft Project) are kept.
+
 ## Not found yet
-- YSALI and CCI: no clean official logo file reachable (state.gov blocks automated access);
-  the U.S. Department of State seal is legally restricted and is deliberately not included.
-- Canva, Microsoft Project, Google Crowdsource, #IAmRemarkable, Awareness360, Gemma: not fetched.
+- Freedom Fellows: no standalone logo published (only posters); programs/preneur-lab.png is its organiser.
+- The U.S. Department of State seal is legally restricted and deliberately left out.
+
+## Dark backgrounds
+Single-colour dark marks (GitHub, JetBrains, Notion, Luma, Bevy, HerWILL, Hacktoberfest, Codecademy,
+Preneur Lab, #IAmRemarkable, AngelHack wordmark) disappear on navy; use a light variant in dark mode.
