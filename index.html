@@ -25,7 +25,7 @@
 <meta property="og:title" content="Shahriar Azad Evan – Community &amp; Program Manager">
 <meta property="og:description" content="Organizer of Machine Learning Bangladesh (7,000+ members) and founder of Cedar Initiative. 11 hackathons in five cities in 2026.">
 <meta property="og:url" content="https://msaevan.com/">
-<meta property="og:image" content="https://msaevan.com/og-card.png?v=2026-12b">
+<meta property="og:image" content="https://msaevan.com/og-card.png?v=2026-12c">
 <meta property="og:image:alt" content="Shahriar Azad Evan, community and program manager in Dhaka">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -54,7 +54,6 @@
 @font-face{font-family:"Google Sans Flex";src:url(fonts/google-sans-flex.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 
 /* Light blue: soft sky gradients, navy ink, thin linear details. Drawings sit on a pale sky card in both themes. */
-@property --spin{syntax:"<angle>";inherits:false;initial-value:0deg}
 :root{
   --bg:#f6f9ff;--bg-2:#edf3fe;--card:#ffffff;--paper:linear-gradient(160deg,#eef5ff 0%,#f8fbff 55%,#eef0ff 100%);
   --ink:#0f1b33;--ink-2:#3a4966;--ink-3:#55637e;--hair:#dfe7f5;--line:#0f1b33;
@@ -149,11 +148,13 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .portrait{position:relative;max-width:440px;justify-self:end;width:100%;margin-right:clamp(0px,2vw,24px)}
 .portrait .glow{position:absolute;inset:-12% -14%;z-index:0;background:radial-gradient(closest-side,rgba(79,155,255,.45),rgba(185,178,255,.25) 60%,transparent);filter:blur(10px)}
 .portrait .orbits{position:absolute;z-index:0;left:50%;top:50%;width:150%;max-width:none;translate:-50% -50%;color:var(--sky);pointer-events:none}
-.portrait .arch{position:relative;z-index:1;padding:6px;border-radius:999px 999px 34px 34px;background:conic-gradient(from var(--spin) at 50% 45%,#2f6feb,#7eaef7,#b9b2ff,#cfe1ff,#2f6feb);box-shadow:0 30px 60px -30px rgba(47,111,235,.55)}
-.portrait .arch img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:999px 999px 28px 28px;background:var(--ice)}
+.portrait .arch{position:relative;z-index:1;padding:10px;border-radius:40px;background:linear-gradient(160deg,rgba(255,255,255,.85),rgba(255,255,255,.45));border:1px solid rgba(255,255,255,.95);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 2px rgba(15,27,51,.05),0 40px 80px -40px rgba(47,111,235,.55)}
+.portrait .arch img{width:100%;aspect-ratio:4/5;object-fit:cover;object-position:50% 28%;border-radius:30px;background:var(--ice)}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .portrait .arch{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border-color:rgba(255,255,255,.14);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}
+@media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .portrait .arch{background:linear-gradient(160deg,rgba(255,255,255,.12),rgba(255,255,255,.04));border-color:rgba(255,255,255,.14);box-shadow:0 40px 80px -40px rgba(0,0,0,.8)}}
 .doodle{position:absolute;z-index:2;pointer-events:none}
 .d1{width:52px;left:-30px;top:16%}
-.d2{width:36px;right:-14px;top:2%}
+.d2{width:30px;right:-34px;top:-4%}
 .badge-42{position:absolute;z-index:3;left:-34px;bottom:12%;display:flex;align-items:center;gap:12px;padding:12px 18px 12px 12px;border-radius:20px;background:color-mix(in srgb,var(--card) 88%,transparent);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border:1px solid var(--hair);box-shadow:var(--shadow);color:var(--ink-2);font-weight:600;font-size:.85rem;line-height:1.2}
 .badge-42 b{display:grid;place-items:center;width:48px;height:48px;border-radius:14px;background:linear-gradient(135deg,#1d4fc4,#2f6feb 55%,#5a4fd6);color:#fff;font-size:1.25rem;font-weight:750;letter-spacing:-.02em}
 
@@ -386,13 +387,11 @@ footer .credit{flex-basis:100%;font-size:.85rem}
     @keyframes fill-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
     @keyframes settle{from{opacity:0;transform:translateY(28px) scale(.97)}to{opacity:1;transform:none}}
     @keyframes turn{to{rotate:120deg}}
-    @keyframes spin{to{--spin:240deg}}
     .fx{animation:fill-x linear both;animation-timeline:scroll(root)}
     .log{view-timeline:--log}
     .log .rail{animation:fill-y linear both;animation-timeline:--log;animation-range:entry 40% exit -10%}
     .ill img,.p-ill img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 75%}
-    /* the ring and orbits turn as you scroll, never on their own */
-    .portrait .arch{animation:spin linear both;animation-timeline:scroll(root);animation-range:0 120vh}
+    /* the orbits turn as you scroll, never on their own */
     .portrait .orbits{animation:turn linear both;animation-timeline:scroll(root);animation-range:0 120vh}
   }
 }
