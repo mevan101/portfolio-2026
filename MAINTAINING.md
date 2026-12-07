@@ -73,7 +73,7 @@ Headline numbers appear in several places. Update all of them together:
 - Trim the image tight to the mark and save it at 56px tall as `logos/web/p-name.png`.
 - Write the company name as its alt text.
 - Note where it came from in `logos/SOURCES.md`.
-- Program partners go in the top row (`ul.t1`) and event sponsors in the second row (`ul.t2`).
+- Program partners go in the top row (`ul.t1`). Past event sponsors, supporters and companies the owner has worked with go in the second row (`ul.t2`).
 
 **Add a photo.**
 - Self-host it in `photos/`. Save two sizes: 600px wide, and roughly 1200px wide named `@2x`.
