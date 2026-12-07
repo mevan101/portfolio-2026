@@ -94,7 +94,22 @@ Headline numbers appear in several places. Update all of them together:
   - Photos open up as they scroll into view.
   - The Journey rail fills as you read.
   - The theme switch spreads from the toggle.
+  - The character walks, waves and jumps (see below).
   - All of it is switched off for visitors who ask their device for reduced motion. Don't add more.
+
+## The character
+
+The little drawn character in Journey, Contact and the 404 page is an original line drawing of the owner. It lives in `js/buddy.js` as SVG built in code, with joints at the hips, knees, shoulders and elbows.
+
+- **Journey (`data-buddy="journey"`):**
+  - The scenery has one scene per year, 280 units apart, in this order: Pirganj home, college, Dhaka, community meetup, the flight, Iowa, hack day.
+  - The character walks while the page scrolls, turns around when you scroll back up, and the caption shows the year in view.
+  - When you add a year to the Journey list, add a scene for it in `scenery()` (copy one of the `<g transform="translate(...)">` blocks and move it 280 further right).
+- **Contact (`data-buddy="contact"`):** waves every few seconds. It does the split jump when the card comes into view, when you hover or focus "Email me", or when you tap the character.
+- **404 page (`data-buddy="lost"`):** looks around.
+- **Colours:** come from `--bl` (lines), `--bf` (fills), `--bh` (hair and shorts) and `--ba` (blue accent) in `index.html`, with dark-mode values beside the other dark colours.
+- **Fallback:** without JavaScript, the old drawings in `illustrations/` show instead.
+- **Reduced motion:** the character stands still.
 
 ## Deploying
 
