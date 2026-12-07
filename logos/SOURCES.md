@@ -58,3 +58,8 @@ white areas inside a logo (for example the P in Microsoft Project) are kept.
 ## Dark backgrounds
 Single-colour dark marks (GitHub, JetBrains, Notion, Luma, Bevy, HerWILL, Hacktoberfest, Codecademy,
 Preneur Lab, #IAmRemarkable, AngelHack wordmark) disappear on navy; use a light variant in dark mode.
+
+## ML Bangladesh partners (added 2026-12-07)
+- `partners/mlbangladesh/*.png`: downloaded from mlbangladesh.org/partners/ (the partner and sponsor marks ML Bangladesh publishes on its own site). Web copies are `web/p-<name>.png`, trimmed and resized to 56px tall.
+- `web/preneur-lab-mark.png`: the round mark cropped from `programs/preneur-lab.png`, used for the Freedom Fellows award (Preneur Lab publishes no separate Freedom Fellows logo).
+- `web/webflow.svg`: copy of `programs/webflow.svg` (Simple Icons), used for the Global Maker Day Hackathon award.

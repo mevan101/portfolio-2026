@@ -89,7 +89,7 @@ He is a volunteer organizer who runs programs at national scale, in public and o
   - testimonials or quotes;
   - any count not listed above.
 
-- **Logos (added 2026-12):** official marks in `logos/` (sources in `logos/SOURCES.md`), web copies in `logos/web/`. Used only where the page already states the relationship: partner strip, award badges, press senders, education, travel flags, tools. YSALI, Freedom Fellows and Webflow logos are on file but not shown until the owner says what each was.
+- **Logos (added 2026-12):** official marks in `logos/` (sources in `logos/SOURCES.md`), web copies in `logos/web/`. Used only where the page already states the relationship (the partner wall also carries the sponsor marks ML Bangladesh publishes at mlbangladesh.org/partners): partner strip, award badges, press senders, education, travel flags, tools. YSALI, Freedom Fellows and Webflow logos are on file but not shown until the owner says what each was.
 
 ## Product Principles
 
