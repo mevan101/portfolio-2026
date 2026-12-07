@@ -26,10 +26,11 @@
       .from(name.lines, { yPercent: 110, duration: 1.1, stagger: 0.09, ease: 'expo.out' }, 0.1)
       .from(qa('.hero [data-in]:not(.hi):not(.stats)'), { y: 18, autoAlpha: 0, stagger: 0.07 }, 0.35)
       .from(p, { y: 28, autoAlpha: 0, duration: 1 }, 0.15)
-      .from(q('.blob', p), { scale: 0.6, rotate: -12, duration: 1.3, ease: 'elastic.out(1, 0.6)' }, 0.25)
+      .from(q('.glow', p), { scale: 0.5, autoAlpha: 0, duration: 1.6, ease: 'expo.out' }, 0.2)
+           .from(q('.orbits', p), { scale: 0.7, autoAlpha: 0, duration: 1.6, ease: 'expo.out' }, 0.3)
       .from(q('.arch img', p), { scale: 1.1, duration: 1.6, ease: 'expo.out' }, 0.15)
       .from(qa('.doodle', p), { scale: 0, rotate: -40, transformOrigin: '50% 50%', stagger: 0.08, duration: 0.6, ease: bounce }, 0.75)
-      .from(q('.badge-42', p), { scale: 0, rotate: -30, duration: 0.7, ease: bounce }, 0.9)
+      .from(q('.badge-42', p), { y: 16, scale: 0.9, autoAlpha: 0, duration: 0.8, ease: bounce }, 0.9)
       .from(qa('.stats > div'), { y: 22, autoAlpha: 0, stagger: 0.07, duration: 0.8 }, 0.55);
     release();
   }
