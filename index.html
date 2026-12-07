@@ -77,14 +77,14 @@
   --blue:#8cbcff;--blue-2:#a8ccff;--grad:linear-gradient(90deg,#5d9cf5,#a8ccff);
   --sky-ground:linear-gradient(180deg,#132a52 0%,#0f1e3d 45%,#0b1324 100%);
   --link:#8cbcff;--btn:#eaf0fc;--btn-ink:#0b1324;color-scheme:dark}
-  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) [data-buddy]{--bl:#dde7fa;--bf:#142240;--bh:#060c1a;--ba:#2c5bb3;--bp:#6e3546}}
+  :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .evan{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}}
 :root:has(> head > meta[name="color-scheme"][content="dark"]){
   --bg:#0b1324;--bg-2:#111c33;--card:#101a30;--paper:#e8f0fd;
   --ink:#eaf0fc;--ink-2:#c3cee4;--ink-3:#9eacc8;--hair:#22304d;--line:#eaf0fc;
   --blue:#8cbcff;--blue-2:#a8ccff;--grad:linear-gradient(90deg,#5d9cf5,#a8ccff);
   --sky-ground:linear-gradient(180deg,#132a52 0%,#0f1e3d 45%,#0b1324 100%);
   --link:#8cbcff;--btn:#eaf0fc;--btn-ink:#0b1324;color-scheme:dark}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) [data-buddy]{--bl:#dde7fa;--bf:#142240;--bh:#060c1a;--ba:#2c5bb3;--bp:#6e3546}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .evan{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}
 :root:has(> head > meta[name="color-scheme"][content="dark"]) .split .ill{background:var(--bg-2);border:1px solid var(--hair)}
 @media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .split .ill{background:var(--bg-2);border:1px solid var(--hair)}}
 
@@ -240,49 +240,35 @@ html{accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:color-mix(
 .split .side{position:sticky;top:100px}
 .split .side .ill{margin-top:28px}
 
-/* the character: an original Notion-style drawing of the owner, rigged in js/buddy.js */
-[data-buddy]{--bl:#14223f;--bf:#fff;--bh:#14223f;--ba:#7eaef7;--bp:#ffc2cc}
-.bsv{display:block;width:100%;height:auto}
-.bsv .th,.bsv .kn,.bsv .ua,.bsv .fa{transform-origin:0 0}
-.bsv .rig{transform-origin:104px 239px}
+/* the character: Notion-style drawings of the owner, drawn in Figma (illustrations/evan/) */
+.evan{display:block;height:auto;max-width:100%;mix-blend-mode:multiply}
+.sh .spot{justify-self:end;align-self:end;margin-bottom:-6px}
+.sh .spot .evan{height:clamp(128px,14vw,176px);width:auto}
+.sh .spot .evan.wide{height:clamp(120px,13vw,160px)}
+.split .side .evan{height:170px;width:auto;margin-top:32px}
 .scene{aspect-ratio:auto;display:block;padding:14px 14px 12px}
-.scene .bsv{overflow:hidden;border-radius:calc(var(--r) - 10px)}
-.scene .cap{display:flex;gap:10px;align-items:baseline;margin-top:10px;padding-inline:4px;font-size:.9rem;color:var(--ink-2);min-height:1.5em}
+.scene .frames{display:grid;aspect-ratio:16/10;place-items:center}
+.scene .frames .evan{grid-area:1/1;width:auto;height:auto;max-width:96%;max-height:96%;opacity:0;translate:0 8px;transition:opacity .4s var(--ease),translate .5s var(--ease)}
+.scene .frames .evan.on{opacity:1;translate:0 0}
+.scene .cap{display:flex;gap:10px;align-items:baseline;margin-top:6px;padding-inline:4px;font-size:.9rem;color:var(--ink-2);min-height:1.5em}
 .scene .cap b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
-.walker .rig{transition:scale .25s var(--ease)}
-.walker.back .rig{scale:-1 1}
-@keyframes b-th{0%,100%{rotate:-24deg}50%{rotate:22deg}}
-@keyframes b-kn{0%,100%{rotate:0deg}40%{rotate:5deg}55%{rotate:22deg}72%{rotate:58deg}90%{rotate:14deg}}
-@keyframes b-ua{0%,100%{rotate:22deg}50%{rotate:-24deg}}
-@keyframes b-fa{0%,100%{rotate:-8deg}50%{rotate:-34deg}}
-@keyframes b-bob{0%,100%{translate:0 0}50%{translate:0 -3px}}
-.walker .th,.walker .kn,.walker .ua,.walker .fa{animation:.84s linear infinite paused}
-.walker .rig{animation:b-bob .42s ease-in-out infinite paused}
-.walker .th.fr,.walker .th.bk{animation-name:b-th}.walker .kn{animation-name:b-kn}
-.walker .ua.fr,.walker .ua.bk{animation-name:b-ua}.walker .fa{animation-name:b-fa}
-.walker .th.bk,.walker .th.bk .kn,.walker .ua.bk,.walker .ua.bk .fa{animation-delay:-.42s}
-.walker.walking .th,.walker.walking .kn,.walker.walking .ua,.walker.walking .fa,.walker.walking .rig{animation-play-state:running}
-.waver{cursor:pointer;overflow:visible}
-.waver .rig{scale:-1 1}
-@keyframes b-wave{0%,58%,100%{rotate:0deg}9%,48%{rotate:-152deg}}
-@keyframes b-wv{0%,9%,58%,100%{rotate:-6deg}15%,27%,39%{rotate:-58deg}21%,33%,45%{rotate:-14deg}}
-.waver .ua.fr{animation:b-wave 4.6s var(--ease) infinite}
-.waver .ua.fr .fa{animation:b-wv 4.6s ease-in-out infinite}
-@keyframes b-jr{0%{translate:0 0}16%{translate:0 6px}44%,56%{translate:0 -50px}82%{translate:0 0}90%{translate:0 4px}100%{translate:0 0}}
-@keyframes b-jtf{0%,100%{rotate:0deg}16%{rotate:-16deg}44%,56%{rotate:-64deg}84%{rotate:-8deg}}
-@keyframes b-jkf{0%,100%{rotate:0deg}16%{rotate:34deg}44%,56%{rotate:70deg}84%{rotate:10deg}}
-@keyframes b-jtb{0%,100%{rotate:0deg}16%{rotate:-10deg}44%,56%{rotate:52deg}84%{rotate:6deg}}
-@keyframes b-jkb{0%,100%{rotate:0deg}16%{rotate:30deg}44%,56%{rotate:64deg}84%{rotate:10deg}}
-@keyframes b-jaf{0%,100%{rotate:0deg}16%{rotate:24deg}44%,56%{rotate:-162deg}86%{rotate:-10deg}}
-@keyframes b-jab{0%,100%{rotate:0deg}16%{rotate:24deg}44%,56%{rotate:160deg}86%{rotate:8deg}}
-@keyframes b-jfa{0%,100%{rotate:0deg}44%,56%{rotate:-18deg}}
-.bsv.jump .rig{animation:b-jr 1.1s cubic-bezier(.3,.7,.35,1) both}
-.bsv.jump .th.fr{animation:b-jtf 1.1s var(--ease) both}.bsv.jump .th.fr .kn{animation:b-jkf 1.1s var(--ease) both}
-.bsv.jump .th.bk{animation:b-jtb 1.1s var(--ease) both}.bsv.jump .th.bk .kn{animation:b-jkb 1.1s var(--ease) both}
-.bsv.jump .ua.fr{animation:b-jaf 1.1s var(--ease) both}.bsv.jump .ua.bk{animation:b-jab 1.1s var(--ease) both}
-.bsv.jump .ua.fr .fa,.bsv.jump .ua.bk .fa{animation:b-jfa 1.1s var(--ease) both}
-#contact .panel [data-buddy]{--bl:#14223f;--bf:#fff;--bh:#14223f;--ba:#7eaef7}
-@media (prefers-reduced-motion:reduce){.bsv *{animation:none!important;transition:none!important}}
+.contact .ill.hi{display:grid;aspect-ratio:auto;padding:clamp(12px,2vw,24px)}
+.contact .hi .evan{grid-area:1/1;width:auto;height:clamp(200px,24vw,300px);justify-self:center;transition:opacity .25s var(--ease)}
+.contact .hi .hop{opacity:0}
+.panel:has(.go:hover,.go:focus-visible) .hi .hello{opacity:0}
+.panel:has(.go:hover,.go:focus-visible) .hi .hop{opacity:1;animation:evan-hop .9s var(--ease) infinite}
+#contact .evan{filter:none;mix-blend-mode:multiply}
+footer .w{padding-right:120px}
+footer .lunch{position:absolute;right:var(--g);bottom:100%;height:92px;width:auto;margin-bottom:-1px}
+@keyframes evan-hop{0%,100%{transform:none}45%{transform:translateY(-14px)}70%{transform:translateY(0) scaleY(.97)}}
+@keyframes evan-in{from{opacity:0;translate:0 18px}to{opacity:1;translate:0 0}}
+@keyframes evan-walk-in{0%{opacity:0;translate:-90px 0;rotate:-2deg}15%{opacity:1}25%{rotate:2deg}45%{rotate:-2deg}65%{rotate:2deg}85%{rotate:-1deg}100%{opacity:1;translate:0 0;rotate:0deg}}
+@media (prefers-reduced-motion:no-preference){
+  #recognition .spot{transform-origin:50% 100%}
+  #recognition .spot.go{animation:evan-hop 1s var(--ease) .4s 2 both}
+  #recognition .spot:hover{animation:evan-hop .9s var(--ease) infinite}
+}
+@media (prefers-reduced-motion:reduce){.scene .frames .evan{transition:none;translate:none}}
 
 /* journey */
 .log{position:relative}
@@ -421,7 +407,8 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   #journey .side{display:contents}
   #journey .side h2,#journey .side .lede{grid-column:1}
   #journey .scene{position:sticky;top:76px;z-index:3;max-width:none;margin:22px 0 22px;padding:10px 10px 8px;box-shadow:0 8px 24px -12px rgba(15,27,51,.25)}
-  #journey .scene .bsv{height:150px}
+  #journey .scene .frames{aspect-ratio:auto;grid-template-rows:140px}
+  #journey .scene .frames .evan{max-height:136px;max-width:100%}
   .rec{grid-template-columns:1fr}
   .stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .props .edu-c,.props .kit-c{grid-column:span 12}
@@ -448,6 +435,8 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 .pre .hero [data-in],.pre .portrait{visibility:hidden}
 @media (prefers-reduced-motion:no-preference){
   @supports ((animation-timeline:view()) and (animation-range:entry)){
+    .sh .spot .evan,.split .side>.evan,footer .lunch{animation:evan-in linear both;animation-timeline:view();animation-range:entry 5% cover 30%}
+    #now .spot .evan{transform-origin:50% 100%;animation:evan-walk-in linear both;animation-timeline:view();animation-range:entry 0% cover 40%}
     @keyframes fill-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
     @keyframes fill-y{from{transform:scaleY(0)}to{transform:scaleY(1)}}
     .fx{animation:fill-x linear both;animation-timeline:scroll(root)}
@@ -526,11 +515,12 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 <!-- ===== RECENTLY: newest first; keep three cards (one tall photo card, one wide photo card, one text card) ===== -->
 <section class="s" id="now" aria-labelledby="h-now">
   <div class="w">
-    <div class="sh solo">
+    <div class="sh">
       <div>
         <h2 id="h-now">Recently</h2>
         <p class="lede">A leadership program in Colombo, Hacktoberfest in three cities, and a seat at a digital forum in Moscow.</p>
       </div>
+      <div class="spot" aria-hidden="true"><img class="evan" src="illustrations/evan/evan-walk.svg" alt="" width="267" height="450" loading="lazy" decoding="async"></div>
     </div>
     <div class="now">
       <article class="card tall">
@@ -564,11 +554,12 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 <!-- ===== PROGRAMS: cards span 12 (p-wide) or 6 (p-6); keep the 6s in pairs ===== -->
 <section class="s" id="work" aria-labelledby="h-work">
   <div class="w">
-    <div class="sh solo">
+    <div class="sh">
       <div>
         <h2 id="h-work">Programs</h2>
         <p class="lede">Hackathons, Kaggle competitions and community programs, with the outcomes each delivered. Most were volunteer-run and free to every participant.</p>
       </div>
+      <div class="spot" aria-hidden="true"><img class="evan" src="illustrations/evan/evan-present.svg" alt="" width="402" height="402" loading="lazy" decoding="async"></div>
     </div>
     <div class="progs">
       <article class="card prog p-wide">
@@ -644,7 +635,15 @@ footer .credit{flex-basis:100%;font-size:.85rem}
     <div class="side">
       <h2 id="h-journey">Journey</h2>
       <p class="lede" style="color:var(--ink-2);margin-top:14px">From one district in Rangpur to national programs, and from Dhaka to Iowa and back.</p>
-      <div class="ill scene" data-buddy="journey"><img src="illustrations/journey.svg" alt="" width="800" height="560" loading="lazy" decoding="async"></div>
+      <div class="ill scene" data-evan="journey" aria-hidden="true"><div class="frames">
+        <img class="evan on" data-y="2020" src="illustrations/evan/evan-j2020.svg" alt="" width="693" height="438" loading="lazy" decoding="async">
+        <img class="evan" data-y="2021" src="illustrations/evan/evan-j2021.svg" alt="" width="621" height="376" loading="lazy" decoding="async">
+        <img class="evan" data-y="2022" src="illustrations/evan/evan-j2022.svg" alt="" width="687" height="404" loading="lazy" decoding="async">
+        <img class="evan" data-y="2023" src="illustrations/evan/evan-j2023.svg" alt="" width="607" height="391" loading="lazy" decoding="async">
+        <img class="evan" data-y="2024" src="illustrations/evan/evan-j2024.svg" alt="" width="514" height="410" loading="lazy" decoding="async">
+        <img class="evan" data-y="2025" src="illustrations/evan/evan-j2025.svg" alt="" width="620" height="366" loading="lazy" decoding="async">
+        <img class="evan" data-y="2026" src="illustrations/evan/evan-j2026.svg" alt="" width="618" height="369" loading="lazy" decoding="async">
+      </div><p class="cap"><b>2020</b><span>Pirganj, Rangpur</span></p></div>
     </div>
     <ol class="log">
       <li><span class="yr">2020</span><div><h3>Getting started with Google Crowdsource.</h3><p class="pl">Pirganj, Rangpur</p><p>Became a Google Crowdsource Influencer, hosting training events and onboarding new contributors.</p></div></li>
@@ -664,6 +663,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
     <div class="side">
       <h2 id="h-exp">Experience</h2>
       <p class="lede" style="color:var(--ink-2);margin-top:14px">Community leadership alongside roles in startups, nonprofits and economic development.</p>
+      <img class="evan" src="illustrations/evan/evan-laptop.svg" alt="" width="372" height="383" loading="lazy" decoding="async">
     </div>
     <div class="groups">
       <div class="card group"><h3>Community leadership</h3>
@@ -710,11 +710,12 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 <!-- ===== RECOGNITION: awards (most important first) and press ===== -->
 <section class="s" id="recognition" aria-labelledby="h-rec">
   <div class="w">
-    <div class="sh solo">
+    <div class="sh">
       <div>
         <h2 id="h-rec">Recognition</h2>
         <p class="lede">Scholarships, leadership honours and coverage of the programs I've run.</p>
       </div>
+      <div class="spot" aria-hidden="true"><img class="evan hop" src="illustrations/evan/evan-hop.svg" alt="" width="247" height="432" loading="lazy" decoding="async"></div>
     </div>
     <div class="rec">
       <div class="card">
@@ -746,11 +747,12 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 <!-- ===== BACKGROUND: education, skills, tools, languages, travel ===== -->
 <section class="s tint" id="background" aria-labelledby="h-bg">
   <div class="w">
-    <div class="sh solo">
+    <div class="sh">
       <div>
         <h2 id="h-bg">Background</h2>
         <p class="lede">Computer science in Dhaka, project management in Iowa, and eight countries since 2022.</p>
       </div>
+      <div class="spot" aria-hidden="true"><img class="evan" src="illustrations/evan/evan-read.svg" alt="" width="381" height="356" loading="lazy" decoding="async"></div>
     </div>
     <div class="props">
       <div class="card edu-c">
@@ -789,13 +791,14 @@ footer .credit{flex-basis:100%;font-size:.85rem}
         <p class="to"><a href="mailto:shahriar@sarc.edu.bd">shahriar@sarc.edu.bd</a></p>
         <ul class="social"><li><a href="https://www.linkedin.com/in/msaevan101" rel="me noopener" target="_blank" aria-label="LinkedIn, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.4c0-3.06-1.63-4.48-3.8-4.48a3.3 3.3 0 0 0-2.98 1.64V8.5h-3.38V20h3.38v-6.06c0-1.6.3-3.15 2.29-3.15 1.96 0 1.99 1.83 1.99 3.25V20h3.38v-6.6Z" fill="currentColor"/></svg></a></li><li><a href="https://www.facebook.com/shahriarazadevan" rel="me noopener" target="_blank" aria-label="Facebook, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.56V4.63a20.9 20.9 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.9v2.15H7.92v2.94h2.54V21h3.04Z" fill="currentColor"/></svg></a></li><li><a href="https://www.instagram.com/msaevan101" rel="me noopener" target="_blank" aria-label="Instagram, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a></li><li><a href="https://x.com/msaevan101" rel="me noopener" target="_blank" aria-label="X, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.42 4.74H5.6l11.07 14.43Z" fill="currentColor"/></svg></a></li><li><a href="https://www.kaggle.com/msaevan" rel="me noopener" target="_blank" aria-label="Kaggle, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.4 21.1c-.04.13-.17.2-.39.2h-2.6a.6.6 0 0 1-.48-.24l-4.3-5.48-1.2 1.14v4.2c0 .25-.13.38-.38.38H6.04c-.25 0-.38-.13-.38-.38V3.1c0-.25.13-.38.38-.38h2.01c.25 0 .38.13.38.38v10.38l5.15-5.2a.6.6 0 0 1 .46-.22h2.69c.17 0 .27.07.32.21.04.16.03.27-.05.33l-5.45 5.27 5.68 6.95c.1.1.12.2.07.29Z" fill="currentColor"/></svg></a></li></ul>
       </div>
-      <div class="ill" data-buddy="contact"><img src="illustrations/hello.svg" alt="" width="800" height="560" loading="lazy" decoding="async"></div>
+      <div class="ill hi" aria-hidden="true"><img class="evan hello" src="illustrations/evan/evan-hello.svg" alt="" width="299" height="416" loading="lazy" decoding="async"><img class="evan hop" src="illustrations/evan/evan-hop.svg" alt="" width="247" height="432" loading="lazy" decoding="async"></div>
     </div>
   </div>
 </section>
 
 <footer>
   <div class="w">
+    <img class="evan lunch" src="illustrations/evan/evan-eat.svg" alt="" width="337" height="375" loading="lazy" decoding="async">
     <span>© 2026 Md Shahriar Azad Evan · Dhaka, Bangladesh</span>
     <nav aria-label="Footer"><a href="resume.html">Résumé</a><a href="resume.pdf" download>PDF</a><a href="#top">Back to top</a></nav>
     <p class="credit">Event photos: Machine Learning Bangladesh and Cedar Initiative. Illustrations made for this site.</p>
@@ -831,7 +834,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   document.querySelectorAll('img[data-ext]').forEach(function(i){function gone(){var c=i.closest('.prog,.feat');if(c)c.classList.add('nophoto')}i.addEventListener('error',gone);if(i.complete&&i.naturalWidth===0&&i.src)gone()});
 })();
 </script>
-<script src="js/buddy.js"></script>
+<script src="js/evan.js"></script>
 <script src="js/gsap.min.js"></script>
 <script src="js/SplitText.min.js"></script>
 <script src="js/motion.js"></script>

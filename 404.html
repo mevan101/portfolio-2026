@@ -8,11 +8,8 @@ h1{font-size:clamp(2.2rem,6vw,3.4rem);letter-spacing:-.03em;line-height:1.05;mar
 a{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:999px;background:var(--btn);color:var(--btn-ink);font-weight:600;text-decoration:none}
 a:focus-visible{outline:3px solid #1f5bd6;outline-offset:3px}
 main{text-align:center}main a{margin:0 auto}
-[data-buddy]{--bl:#14223f;--bf:#fff;--bh:#14223f;--ba:#7eaef7;width:min(240px,60vw);margin:0 auto 8px}
-@media (prefers-color-scheme:dark){[data-buddy]{--bl:#dde7fa;--bf:#142240;--bh:#060c1a;--ba:#2c5bb3}}
-.bsv{display:block;width:100%;height:auto;overflow:visible}
-.bsv .th,.bsv .kn,.bsv .ua,.bsv .fa{transform-origin:0 0}.bsv .rig{transform-origin:104px 239px}
-.lost .ua.fr{rotate:-38deg}.lost .ua.fr .fa{rotate:-120deg}
-@keyframes look{0%,45%{scale:1 1}50%,95%{scale:-1 1}}
-@media (prefers-reduced-motion:no-preference){.lost .rig{animation:look 4s steps(1) infinite}}</style></head>
-<body><main><div data-buddy="lost" aria-hidden="true"></div><h1>This page isn’t here.</h1><p>The link may be old, or the address has a typo.</p><a href="/">Go to msaevan.com</a></main><script src="/js/buddy.js"></script></body></html>
+.evan{display:block;height:clamp(180px,30vh,260px);width:auto;margin:0 auto 12px;mix-blend-mode:multiply;transform-origin:50% 100%}
+@media (prefers-color-scheme:dark){.evan{filter:invert(1) hue-rotate(180deg);mix-blend-mode:screen}}
+@keyframes look{0%,40%{transform:none}50%,90%{transform:scaleX(-1)}}
+@media (prefers-reduced-motion:no-preference){.evan{animation:look 5s steps(1) infinite}}</style></head>
+<body><main><img class="evan" src="/illustrations/evan/evan-lost.svg" alt="" width="352" height="425"><h1>This page isn’t here.</h1><p>The link may be old, or the address has a typo.</p><a href="/">Go to msaevan.com</a></main></body></html>

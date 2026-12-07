@@ -102,4 +102,8 @@ He is a volunteer organizer who runs programs at national scale, in public and o
 ## Accessibility & Inclusion
 
 WCAG AA contrast in both themes, full keyboard access, reduced-motion parity, and semantic structure readable by screen readers and ATS parsers.
-  - Dec 2026, character: the owner asked for Notion-style cartoon characters that look like them, walking and jumping around the site (reference: notioly.com style; nothing copied). One original rigged character in js/buddy.js: dark wavy hair, stubble, closed happy eye, white tee, navy shorts, sneakers. It walks through the Journey years with scroll, waves and does the YSALI split jump in Contact, and looks around on the 404. The two static drawings stay as no-JS fallbacks.
+  - Dec 2026, character: the owner asked for Notion-style drawings that look like them in as many places as possible: eating, working on a laptop, walking, jumping. The drawings were made in Figma in the Notion/Notioly manner (profile heads, a solid black hair shape, wide black trousers, loose white shirt, wobbly ink; nothing copied) and kept to the owner's own guidance:
+    - Likeness from their photos, with the hair averaged because it changes: medium-length, thick, straight to slightly wavy, swept forward with a fringe.
+    - Look young: a faint hint of stubble at most, no heavy beard, no toothy grin. They are in their early twenties.
+    - No star jumps or exaggerated poses; a small natural hop is the only jump.
+    - 15 frames, one per section (see MAINTAINING.md). Replaces the earlier code-rigged character.

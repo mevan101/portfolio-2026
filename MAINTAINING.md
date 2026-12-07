@@ -94,22 +94,29 @@ Headline numbers appear in several places. Update all of them together:
   - Photos open up as they scroll into view.
   - The Journey rail fills as you read.
   - The theme switch spreads from the toggle.
-  - The character walks, waves and jumps (see below).
+  - The character walks in, hops and swaps scenes in Journey (see below).
   - All of it is switched off for visitors who ask their device for reduced motion. Don't add more.
 
 ## The character
 
-The little drawn character in Journey, Contact and the 404 page is an original line drawing of the owner. It lives in `js/buddy.js` as SVG built in code, with joints at the hips, knees, shoulders and elbows.
+The drawings of the owner are Notion-style illustrations made in Figma, one SVG per pose in `illustrations/evan/`. They are plain images, so you can swap one by replacing its file.
 
-- **Journey (`data-buddy="journey"`):**
-  - The scenery has one scene per year, 280 units apart, in this order: Pirganj home, college, Dhaka, community meetup, the flight, Iowa, hack day.
-  - The character walks while the page scrolls, turns around when you scroll back up, and the caption shows the year in view.
-  - When you add a year to the Journey list, add a scene for it in `scenery()` (copy one of the `<g transform="translate(...)">` blocks and move it 280 further right).
-- **Contact (`data-buddy="contact"`):** waves every few seconds. It does the split jump when the card comes into view, when you hover or focus "Email me", or when you tap the character.
-- **404 page (`data-buddy="lost"`):** looks around.
-- **Colours:** come from `--bl` (lines), `--bf` (fills), `--bh` (hair and shorts) and `--ba` (blue accent) in `index.html`, with dark-mode values beside the other dark colours.
-- **Fallback:** without JavaScript, the old drawings in `illustrations/` show instead.
-- **Reduced motion:** the character stands still.
+| Where | File |
+|---|---|
+| Recently (walks in as you scroll) | `evan-walk.svg` |
+| Programs | `evan-present.svg` |
+| Journey, one per year | `evan-j2020.svg` to `evan-j2026.svg` |
+| Experience | `evan-laptop.svg` |
+| Recognition (hops when it comes into view) | `evan-hop.svg` |
+| Background | `evan-read.svg` |
+| Contact (hops while you point at "Email me") | `evan-hello.svg`, `evan-hop.svg` |
+| Footer | `evan-eat.svg` |
+| 404 page | `evan-lost.svg` |
+
+- **Journey:** `js/evan.js` shows the drawing for the year being read and puts its place under it. When you add a year, add `evan-jYEAR.svg` and a matching `<img data-y="YEAR">` inside `.frames` in `#journey`.
+- **New drawings:** export the frame from Figma as SVG into `illustrations/evan/`, then run `node scripts/evan-svg.cjs`. It removes the white backdrop, crops to the drawing and sets the ink to the site's navy. Copy the size it prints into the `width` and `height` of the `<img>`.
+- **Dark mode:** the same files are inverted with CSS, so there is nothing to export twice.
+- **Reduced motion:** the drawings stay still.
 
 ## Deploying
 
