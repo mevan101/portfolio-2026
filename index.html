@@ -123,8 +123,8 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 /* buttons: one pair, they step on hover and press on click */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--hair);background:var(--card);color:var(--ink);font:600 1rem/1 inherit;text-decoration:none;transition:transform .2s var(--ease),background-color .2s,border-color .2s;touch-action:manipulation}
 .btn svg{width:20px;height:20px}
-.btn.go{background:#1f5bd6;color:#fff;border-color:#1f5bd6}
-@media (hover:hover){.btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,var(--hair))}.btn.go:hover{background:#1a4ebb;border-color:#1a4ebb}}
+.btn.go{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+@media (hover:hover){.btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,var(--hair))}.btn.go:hover{background:color-mix(in srgb,var(--btn) 86%,var(--blue));border-color:color-mix(in srgb,var(--btn) 86%,var(--blue))}}
 .btn:active{transform:translateY(0) scale(.98)}
 
 /* hero: the light blue gradient is the ground, the photo is plain */
@@ -134,6 +134,7 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .name{font-size:clamp(3rem,7vw,5.6rem);line-height:1;letter-spacing:-.045em;font-weight:760}
 .name span{display:block}
 .role{font-size:clamp(1.2rem,2vw,1.4rem);font-weight:600;margin-top:26px;letter-spacing:-.01em}
+.role .nw{white-space:nowrap}
 .pitch{color:var(--ink-2);margin-top:14px;max-width:34em}
 .pitch b{color:var(--ink);font-weight:650}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
@@ -152,9 +153,13 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 /* partners: a still row of real logos */
 .partners{border-block:1px solid var(--hair);background:var(--card)}
 .partners .w{padding-block:20px 22px}
-.partners p{color:var(--ink-3);font-weight:600;font-size:.9rem;margin-bottom:12px}
-.partners ul{display:grid;grid-template-columns:repeat(auto-fill,minmax(148px,1fr));gap:10px}
-.partners li{display:flex;align-items:center;justify-content:center;gap:8px;height:64px;padding:8px 14px;border-radius:var(--r-s);background:#fff;color:#0f1b33;font-weight:600;font-size:.88rem;white-space:nowrap;border:1px solid #dde6f3}
+.partners .w{display:grid;gap:18px}
+.partners p{color:var(--ink-3);font-weight:600;font-size:.9rem;margin-bottom:10px}
+.partners ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.partners li{display:flex;align-items:center;justify-content:center;gap:8px;height:68px;padding:8px 14px;border-radius:var(--r-s);background:#fff;color:#0f1b33;font-weight:600;font-size:.88rem;white-space:nowrap;border:1px solid #dde6f3}
+.partners .t2{display:flex;flex-wrap:wrap;gap:8px}
+.partners .t2 li{height:40px;padding:6px 12px;font-size:.78rem;gap:6px}
+.partners .t2 img{width:auto;max-height:20px;max-width:96px}
 .partners li img{flex:none;max-width:100%;height:auto}
 .partners li.stack{flex-direction:column;gap:3px}
 
@@ -164,18 +169,22 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .s.tint+.s{padding-top:clamp(72px,10vw,120px)}
 .sh{display:grid;grid-template-columns:1fr minmax(240px,400px);gap:clamp(24px,5vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,48px)}
 .sh.solo{grid-template-columns:1fr}
-.sh.flip{grid-template-columns:minmax(240px,400px) 1fr}
-.sh.flip .ill{order:-1}
-.kick{font-weight:600;font-size:.95rem;color:var(--link);margin-bottom:12px}
 .s h2,.contact h2{font-size:clamp(2.2rem,4.6vw,3.4rem);letter-spacing:-.04em}
 .lede{color:var(--ink-2);margin-top:14px;max-width:36em;font-size:1.1rem}
 .ill{background:var(--paper);border-radius:var(--r);padding:10px;aspect-ratio:10/7;display:grid;place-items:center}
 .ill img{width:100%;height:auto}
+@media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .split .ill{background:var(--bg-2);border:1px solid var(--hair)}:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .split .ill img{filter:invert(1) hue-rotate(180deg) saturate(.9)}}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .split .ill{background:var(--bg-2);border:1px solid var(--hair)}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .split .ill img{filter:invert(1) hue-rotate(180deg) saturate(.9)}
 .card{background:var(--card);border:1px solid var(--hair);border-radius:var(--r)}
 .meta{font-size:.875rem;font-weight:600;color:var(--ink-3);letter-spacing:.01em}
 
 /* recently */
-.now{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.now{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.now .feat{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;padding:12px;gap:8px}
+.now .feat .shot{aspect-ratio:auto;height:100%;min-height:340px}
+.now .fb{padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px}
+.now .feat.nophoto{grid-template-columns:1fr}
 .now article{padding:26px;display:flex;flex-direction:column;gap:12px}
 .now .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 .now .chip{font-weight:650;font-size:.9rem;color:var(--ink-3)}
@@ -188,8 +197,6 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .now .lnk{margin-top:auto}
 
 /* programs */
-.band{border-radius:var(--r);overflow:hidden;margin-bottom:20px;background:var(--ice)}
-.band img{width:100%;height:auto;aspect-ratio:1600/610;object-fit:cover}
 .progs{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .prog{padding:12px;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s}
 @media (hover:hover){.prog:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 35%,var(--hair))}.prog:hover .shot img{transform:scale(1.025)}}
@@ -200,8 +207,7 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .shot img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
 .p-wide{grid-column:span 12;display:grid;grid-template-columns:1.1fr 1fr;gap:8px;align-items:center}
 .p-wide .shot{aspect-ratio:auto;height:100%;min-height:320px}
-.p-7{grid-column:span 7}.p-5{grid-column:span 5}.p-4{grid-column:span 4}
-.p-ill{grid-column:span 4;background:var(--paper);border-radius:var(--r);display:grid;place-items:center;padding:12px}
+.p-6{grid-column:span 6}
 .nums{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:6px;padding-top:14px;border-top:1px solid var(--hair)}
 .nums div{display:flex;flex-direction:column-reverse}
 .nums dd{font-size:1.5rem;font-weight:720;letter-spacing:-.02em;line-height:1.1;color:var(--ink)}
@@ -231,6 +237,14 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 
 /* experience */
 .groups{display:grid;gap:20px}
+.more{display:grid;gap:20px}
+.more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:56px;padding:12px 22px;border:1px dashed color-mix(in srgb,var(--ink) 22%,var(--hair));border-radius:var(--r);font-weight:650;color:var(--ink)}
+.more summary::-webkit-details-marker{display:none}
+.more summary::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s var(--ease)}
+.more[open] summary::before{transform:rotate(225deg) translate(-2px,-1px)}
+.more summary span{font-weight:500;color:var(--ink-3);font-size:.92rem}
+@media (hover:hover){.more summary:hover{border-style:solid;background:var(--card)}}
+.more summary b{font-weight:650}.more .so,.more[open] .sc{display:none}.more[open] .so{display:inline}
 .group{padding:8px 26px 14px}
 .group>h3{font-size:.9rem;font-weight:650;color:var(--link);padding:18px 0 6px;letter-spacing:0}
 .job{padding:18px 0;border-top:1px solid var(--hair);display:grid;grid-template-columns:1fr auto;gap:2px 20px}
@@ -249,6 +263,7 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .rec h3.t{font-size:1.25rem;margin-bottom:12px}
 .trophies li{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;padding:14px 0;border-top:1px solid var(--hair)}
 .trophies li:first-child{border-top:0}
+.trophies li:first-child strong{font-size:1.2rem}
 .tile{width:64px;height:64px;border-radius:var(--r-s);background:#fff;border:1px solid #dde6f3;display:grid;place-items:center;padding:8px}
 .tile img{max-width:100%;max-height:44px;width:auto;height:auto}
 .trophies strong{display:block;font-weight:650;letter-spacing:-.01em}
@@ -282,7 +297,7 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .tv-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .tv-h h3{margin:0}
 .tv-h p{color:var(--ink-2)}
-.stamps{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .stamps li{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--hair);border-radius:var(--r-s);background:var(--bg)}
 .stamps .flag{grid-row:1/4;width:44px;height:auto;border-radius:5px;box-shadow:0 0 0 1px rgba(15,27,51,.12)}
 .stamps strong{font-weight:650;line-height:1.25}
@@ -292,7 +307,6 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 /* contact: the second place the light blue gradient shows */
 .contact{padding:clamp(72px,10vw,128px) 0 clamp(40px,6vw,64px)}
 .panel{background:linear-gradient(160deg,#dce9ff 0%,#c8dcfd 100%);color:#0f1b33;border-radius:calc(var(--r) + 8px);display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,4vw,48px);align-items:center;padding:clamp(28px,5vw,64px)}
-.panel .kick{color:#1a4ebb}
 .panel .msg{margin-top:14px;font-size:1.1rem;max-width:30em;color:#2c3a57}
 .panel .to{margin-top:18px;font-weight:600}
 .panel .to a{color:#0f1b33}
@@ -326,17 +340,19 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stats div:nth-child(3){padding-left:0;border-left:0}
   .stats div:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);margin-top:22px}
-  .sh,.sh.flip{grid-template-columns:1fr}
-  .sh .ill,.sh.flip .ill{order:0;max-width:440px}
+  .sh{grid-template-columns:1fr}
   .now{grid-template-columns:1fr}
-  .p-7,.p-5,.p-4,.p-ill{grid-column:span 12}
+  .p-6{grid-column:span 12}
+  .now .feat{grid-template-columns:1fr}
+  .now .feat .shot{min-height:0;aspect-ratio:16/9}
   .p-wide{grid-template-columns:1fr}
   .p-wide .shot{min-height:0;aspect-ratio:16/10}
-  .p-ill{display:none}
   .split{grid-template-columns:minmax(0,1fr)}
   .split .side{position:static}
   .split .side .ill{max-width:440px}
   .rec{grid-template-columns:1fr}
+  .partners .t1{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .props .edu-c,.props .kit-c{grid-column:span 12}
   .panel{grid-template-columns:1fr}
   .panel .ill{max-width:420px}
@@ -346,10 +362,11 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   .logo .full{display:none}.logo .short{display:inline}
   .pill{padding:0 14px}
   .ctas .btn{flex:1 1 100%}
-  .partners ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.partners li{height:52px;padding:6px 8px;font-size:.78rem}
+  .partners .t1{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.partners .t1 li{height:52px;padding:6px 8px;font-size:.78rem}.partners .t2 li{height:36px;padding:5px 10px}.partners .t2 img{max-height:17px;max-width:84px}
   .stats div{padding-right:12px}.stats div+div{padding-left:16px}
   .job{grid-template-columns:1fr}.job .when{grid-column:1;grid-row:auto;text-align:left;padding-top:2px;white-space:normal}
   .group,.rec>div,.props>div,.now article{padding-inline:18px}
+  .now .feat{padding:10px}.now .fb{padding:14px 8px 10px}
   .log li{grid-template-columns:48px 1fr;gap:14px}.log .yr{width:48px;height:48px;font-size:.8rem}
   .log::before,.log .rail{left:23px}
   .stamps{grid-template-columns:1fr 1fr}
@@ -368,7 +385,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   }
 }
 @media (prefers-reduced-motion:reduce){.log .rail{transform:none}}
-@media print{.bar,.partners,.fx,.ill,.p-ill{display:none!important}.card,.log li>div{break-inside:avoid}}
+@media print{.bar,.partners,.fx,.ill,.more summary{display:none!important}.more>.group{display:block}.card,.log li>div{break-inside:avoid}}
 </style>
 </head>
 <body>
@@ -394,8 +411,8 @@ footer .credit{flex-basis:100%;font-size:.85rem}
     <div class="hero-grid">
       <div>
         <h1 class="name p-name" id="h-name"><span>Shahriar</span> <span class="o">Azad Evan</span></h1>
-        <p class="role" data-in><span class="p-job-title">Community &amp; Program Manager</span> based in <span class="p-locality">Dhaka</span>, <span class="p-country-name">Bangladesh</span>.</p>
-        <p class="pitch p-note" data-in>I design and run free technology programs for students across Bangladesh. As organizer of <b>Machine Learning Bangladesh</b>, a volunteer AI community of <b>7,000+ members</b>, I led <b>15 hackathons across five cities</b> in 2026 with MLH, Google for Developers and the Gemma team.</p>
+        <p class="role" data-in><span class="p-job-title">Community &amp; Program Manager</span> <span class="nw">based in <span class="p-locality">Dhaka</span>, <span class="p-country-name">Bangladesh</span>.</span></p>
+        <p class="pitch p-note" data-in>I design and run free technology programs for students across Bangladesh. As organizer of <a href="https://mlbangladesh.org" target="_blank" rel="noopener">Machine Learning Bangladesh</a>, a volunteer AI community of <b>7,000+ members</b>, I led <b>15 hackathons across five cities</b> in 2026 with MLH, Google for Developers and the Gemma team.</p>
         <div class="ctas" data-in>
           <a class="btn go u-email" href="mailto:shahriar@sarc.edu.bd"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>Email me</a>
           <a class="btn" href="resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download résumé</a>
@@ -419,8 +436,10 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 
 <div class="partners">
   <div class="w">
-    <p>Partners and sponsors of the programs I run</p>
-    <ul><li><img src="logos/web/p-google-for-developers.png" alt="Google for Developers" width="132" height="15" loading="lazy" decoding="async"></li><li><img src="logos/web/p-gemma.png" alt="Gemma, Google DeepMind" width="100" height="26" loading="lazy" decoding="async"></li><li><img src="logos/web/p-gemini.png" alt="Gemini" width="108" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/kaggle.svg" alt="Kaggle" width="58" height="24" decoding="async"></li><li><img src="logos/web/p-mlh.png" alt="Major League Hacking" width="71" height="30" loading="lazy" decoding="async"></li><li class="stack"><img src="logos/web/gdg.svg" alt="Google Developer Groups" width="112" height="15" decoding="async"><span>Dhaka</span></li><li><img src="logos/web/p-herwill.png" alt="HerWILL" width="86" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/emk-center.png" alt="" width="14" height="24" decoding="async"><span>EMK Center</span></li><li><img src="logos/web/p-digitalocean.png" alt="DigitalOcean" width="124" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-elevenlabs.png" alt="ElevenLabs" width="132" height="17" loading="lazy" decoding="async"></li><li><img src="logos/web/p-datacamp-donates.png" alt="DataCamp Donates" width="101" height="26" loading="lazy" decoding="async"></li><li><img src="logos/web/p-oreilly.png" alt="O’Reilly" width="122" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dev.png" alt="DEV Community" width="61" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-firecrawl.png" alt="Firecrawl" width="105" height="25" loading="lazy" decoding="async"></li><li><img src="logos/web/p-genspark.png" alt="Genspark" width="106" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-featherless.png" alt="Featherless" width="109" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-xyz.png" alt=".xyz" width="51" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-opendimension.png" alt="Open Dimension" width="94" height="28" loading="lazy" decoding="async"></li><li><img src="logos/web/p-chs-education.png" alt="CHS Education" width="85" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dianahost.png" alt="Diana Host" width="132" height="20" loading="lazy" decoding="async"></li><li><img src="logos/web/p-enhanfy.png" alt="Enhanfy" width="95" height="27" loading="lazy" decoding="async"></li></ul>
+    <div class="tier"><p>Program partners</p>
+    <ul class="t1"><li><img src="logos/web/p-google-for-developers.png" alt="Google for Developers" width="132" height="15" loading="lazy" decoding="async"></li><li><img src="logos/web/p-gemma.png" alt="Gemma, Google DeepMind" width="100" height="26" loading="lazy" decoding="async"></li><li><img src="logos/web/kaggle.svg" alt="Kaggle" width="58" height="24" decoding="async"></li><li><img src="logos/web/p-mlh.png" alt="Major League Hacking" width="71" height="30" loading="lazy" decoding="async"></li><li class="stack"><img src="logos/web/gdg.svg" alt="Google Developer Groups" width="112" height="15" decoding="async"><span>Dhaka</span></li><li><img src="logos/web/p-herwill.png" alt="HerWILL" width="86" height="30" loading="lazy" decoding="async"></li></ul></div>
+    <div class="tier"><p>Event sponsors and venues</p>
+    <ul class="t2"><li><img src="logos/web/p-gemini.png" alt="Gemini" width="108" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/emk-center.png" alt="" width="14" height="24" decoding="async"><span>EMK Center</span></li><li><img src="logos/web/p-digitalocean.png" alt="DigitalOcean" width="124" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-elevenlabs.png" alt="ElevenLabs" width="132" height="17" loading="lazy" decoding="async"></li><li><img src="logos/web/p-datacamp-donates.png" alt="DataCamp Donates" width="101" height="26" loading="lazy" decoding="async"></li><li><img src="logos/web/p-oreilly.png" alt="O’Reilly" width="122" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dev.png" alt="DEV Community" width="61" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-firecrawl.png" alt="Firecrawl" width="105" height="25" loading="lazy" decoding="async"></li><li><img src="logos/web/p-genspark.png" alt="Genspark" width="106" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-featherless.png" alt="Featherless" width="109" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-xyz.png" alt=".xyz" width="51" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-opendimension.png" alt="Open Dimension" width="94" height="28" loading="lazy" decoding="async"></li><li><img src="logos/web/p-chs-education.png" alt="CHS Education" width="85" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dianahost.png" alt="Diana Host" width="132" height="20" loading="lazy" decoding="async"></li><li><img src="logos/web/p-enhanfy.png" alt="Enhanfy" width="95" height="27" loading="lazy" decoding="async"></li></ul></div>
   </div>
 </div>
 
@@ -428,23 +447,25 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   <div class="w">
     <div class="sh solo">
       <div>
-        <p class="kick">Autumn 2026</p>
         <h2 id="h-now">Recently</h2>
         <p class="lede">A leadership program in Colombo, Hacktoberfest in three cities, and a seat at a digital forum in Moscow.</p>
       </div>
     </div>
     <div class="now">
+      <article class="card feat">
+        <div class="shot"><img data-ext src="https://mlbangladesh.org/about/hacktoberfest-dhaka-emk-2026.webp" alt="Group photo of participants and volunteers at Hacktoberfest Hack Day Dhaka, EMK Center, October 2026" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1600" height="610" sizes="(max-width:980px) 100vw, 640px"></div>
+        <div class="fb">
+          <span class="chip">Oct 2026</span>
+          <h3>Hacktoberfest in three cities</h3>
+          <p>Organized and supported Hacktoberfest hack days in Dhaka, Chattogram and Dinajpur. Hack Day Dhaka at the EMK Center was backed by Devin, ElevenLabs, HeyGen and Supabase and included a session on Gemma&nbsp;4. Dinajpur ran with the IEEE Computer Society chapter at HSTU.</p>
+          <ul class="where"><li>Dhaka</li><li>Chattogram</li><li>Dinajpur</li></ul>
+        </div>
+      </article>
       <article class="card">
         <div class="top"><span class="chip">Nov 2026</span><span class="lg"><img src="logos/web/ysali.png" alt="" width="52" height="44" loading="lazy" decoding="async"></span></div>
         <h3>YSALI 2026, Colombo</h3>
         <p>Selected for the Young South Asian Leaders Initiative, a U.S. Department of State program run by the University of Nebraska Omaha and the East-West Center. Joined its regional workshop in Colombo, Sri Lanka, on digital infrastructure and technology.</p>
         <ul class="where"><li>U.S. Department of State</li><li>UNO</li><li>East-West Center</li></ul>
-      </article>
-      <article class="card">
-        <div class="top"><span class="chip">Oct 2026</span><span class="lg"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true"><path d="M20 36s-11-11-11-19a11 11 0 0 1 22 0c0 8-11 19-11 19Z" fill="#7eaef7" stroke="#14223f" stroke-width="2.5" stroke-linejoin="round"/><circle cx="20" cy="17" r="4.5" fill="#fff" stroke="#14223f" stroke-width="2.5"/></svg></span></div>
-        <h3>Hacktoberfest in three cities</h3>
-        <p>Organized and supported Hacktoberfest hack days in Dhaka, Chattogram and Dinajpur. Hack Day Dhaka at the EMK Center was backed by Devin, ElevenLabs, HeyGen and Supabase and included a session on Gemma&nbsp;4. Dinajpur ran with the IEEE Computer Society chapter at HSTU.</p>
-        <ul class="where"><li>Dhaka</li><li>Chattogram</li><li>Dinajpur</li></ul>
       </article>
       <article class="card">
         <div class="top"><span class="chip">Oct 2026</span><span class="lg"><img src="logos/web/global-digital-forum.svg" alt="" width="148" height="32" loading="lazy" decoding="async"></span></div>
@@ -458,15 +479,12 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 
 <section class="s" id="work" aria-labelledby="h-work">
   <div class="w">
-    <div class="sh">
+    <div class="sh solo">
       <div>
-        <p class="kick">What I run</p>
         <h2 id="h-work">Programs</h2>
         <p class="lede">Hackathons, Kaggle competitions and community programs, with the outcomes each delivered. Most were volunteer-run and free to every participant.</p>
       </div>
-      <div class="ill"><img src="illustrations/hackathon.svg" alt="" width="1200" height="800" loading="lazy" decoding="async"></div>
     </div>
-    <figure class="band"><img data-ext src="https://mlbangladesh.org/about/hacktoberfest-dhaka-emk-2026.webp" alt="Group photo of participants and volunteers at Hacktoberfest Hack Day Dhaka, EMK Center, October 2026" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1600" height="610"></figure>
     <div class="progs">
       <article class="card prog p-wide">
         <div class="shot"><img data-ext src="https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/f4ac7ea3-04a1-4817-9a67-c2b3039abf6f.webp?width=1024&amp;height=640&amp;resize=cover&amp;quality=86" alt="Participants at Build With Gemma @Bangladesh in the hall at United International University" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1024" height="640"></div>
@@ -479,7 +497,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
         </div>
       </article>
 
-      <article class="card prog p-7">
+      <article class="card prog p-6">
         <div class="shot"><img data-ext src="https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/8ea18fa9-2dc4-44fd-8802-be0ab1f939c5.webp?width=880&amp;height=660&amp;resize=cover&amp;quality=80" alt="Students coding on their laptops at Build With AI Hack Days at RUET, Rajshahi" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="880" height="660"></div>
         <div class="body">
           <p class="meta">Hackathon series · May – Oct 2026 · Series lead</p>
@@ -490,7 +508,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
         </div>
       </article>
 
-      <article class="card prog p-5">
+      <article class="card prog p-6">
         <div class="shot"><img data-ext src="https://mlbangladesh.org/media/f6d05ba2-76b6-4bf6-98d2-52a37a856d6c.w1024.webp" alt="Participants at the Tech For Her hackathon at Asian University for Women" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1024" height="683"></div>
         <div class="body">
           <p class="meta">Hackathon · September 2026 · Co-organizer and judge</p>
@@ -501,9 +519,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
         </div>
       </article>
 
-      <div class="p-ill" aria-hidden="true"><img src="illustrations/coding.svg" alt="" width="800" height="560" loading="lazy" decoding="async"></div>
-
-      <article class="card prog p-4">
+      <article class="card prog p-6">
         <div class="body">
           <p class="meta">Kaggle competition · Feb – May 2024 · Co-host</p>
           <h3>ML Olympiad 2024: CO₂ Emissions Prediction Challenge</h3>
@@ -513,7 +529,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
         </div>
       </article>
 
-      <article class="card prog p-4">
+      <article class="card prog p-6">
         <div class="body">
           <p class="meta">Kaggle competition · Sep – Oct 2026 · Host</p>
           <h3>Kaggle Community Olympiad: Dhaka Breath Index</h3>
@@ -540,7 +556,6 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 <section class="s tint" id="journey" aria-labelledby="h-journey">
   <div class="w split">
     <div class="side">
-      <p class="kick">2020 – 2026</p>
       <h2 id="h-journey">Journey</h2>
       <p class="lede" style="color:var(--ink-2);margin-top:14px">From one district in Rangpur to national programs, and from Dhaka to Iowa and back.</p>
       <div class="ill"><img src="illustrations/journey.svg" alt="" width="800" height="560" loading="lazy" decoding="async"></div>
@@ -560,10 +575,8 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 <section class="s" id="experience" aria-labelledby="h-exp">
   <div class="w split">
     <div class="side">
-      <p class="kick">Six years</p>
       <h2 id="h-exp">Experience</h2>
       <p class="lede" style="color:var(--ink-2);margin-top:14px">Community leadership alongside roles in startups, nonprofits and economic development.</p>
-      <div class="ill"><img src="illustrations/community.svg" alt="" width="800" height="560" loading="lazy" decoding="async"></div>
     </div>
     <div class="groups">
       <div class="card group"><h3>Community leadership</h3>
@@ -583,6 +596,8 @@ footer .credit{flex-basis:100%;font-size:.85rem}
         <div class="job"><h4>Influencer &amp; Community Champion</h4><p class="org">Google Crowdsource</p><p class="when">Jul 2020 – Dec 2024</p><ul>
           <li>Hosted contribution and training events and onboarded new contributors. Reached contributor level 18.</li></ul></div>
       </div>
+      <details class="more">
+        <summary><b class="sc">Show 9 more roles</b><b class="so">Hide 9 roles</b><span>Employment, earlier and volunteer</span></summary>
       <div class="card group"><h3>Employment</h3>
         <div class="job"><h4>Junior Program Manager</h4><p class="org">Early-stage startup (stealth)</p><p class="when">Jan 2026 – Jun 2026</p></div>
         <div class="job"><h4>Community Manager, Growth</h4><p class="org">Elevate Pay (YC W22)</p><p class="when">Sep 2025 – Nov 2025 · Remote</p><ul>
@@ -600,16 +615,15 @@ footer .credit{flex-basis:100%;font-size:.85rem}
         <div class="job"><h4>Co-Chair, Sustainability Club</h4><p class="org">Kirkwood Community College: campus campaigns and the Earth Week Scavenger Hunt.</p><p class="when">2024 – 2025</p></div>
         <div class="job"><h4>Global Sustainability Solutions Challenge</h4><p class="org">Virtual exchange. Designed a smart waste-management concept with teammates from the US and Iraq.</p><p class="when">U.S. Department of State</p></div>
       </div>
+      </details>
     </div>
   </div>
 </section>
 
 <section class="s" id="recognition" aria-labelledby="h-rec">
   <div class="w">
-    <div class="sh flip">
-      <div class="ill"><img src="illustrations/awards.svg" alt="" width="800" height="560" loading="lazy" decoding="async"></div>
+    <div class="sh solo">
       <div>
-        <p class="kick">Honours and press</p>
         <h2 id="h-rec">Recognition</h2>
         <p class="lede">Scholarships, leadership honours and coverage of the programs I've run.</p>
       </div>
@@ -643,13 +657,11 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 
 <section class="s tint" id="background" aria-labelledby="h-bg">
   <div class="w">
-    <div class="sh">
+    <div class="sh solo">
       <div>
-        <p class="kick">Study, skills, stamps</p>
         <h2 id="h-bg">Background</h2>
         <p class="lede">Computer science in Dhaka, project management in Iowa, and eight countries since 2022.</p>
       </div>
-      <div class="ill"><img src="illustrations/study.svg" alt="" width="800" height="560" loading="lazy" decoding="async"></div>
     </div>
     <div class="props">
       <div class="card edu-c">
@@ -667,7 +679,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
       </div>
       <div class="card travel">
         <div class="tv-h"><h3>Travel</h3><p><b>8 countries</b>, 9 trips since 2022</p></div>
-        <ol class="stamps"><li><img class="flag" src="logos/web/flags/sg.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Singapore</strong><span class="yr">2022</span></li><li><img class="flag" src="logos/web/flags/in.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>India</strong><span class="yr">2023</span></li><li><img class="flag" src="logos/web/flags/gb.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>United Kingdom</strong><span class="pl">London and Wales</span><span class="yr">2023</span></li><li><img class="flag" src="logos/web/flags/us.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>United States</strong><span class="pl">Iowa and Washington, D.C.</span><span class="yr">2024</span></li><li><img class="flag" src="logos/web/flags/qa.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Qatar</strong><span class="yr">2024</span></li><li><img class="flag" src="logos/web/flags/az.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Azerbaijan</strong><span class="yr">2025</span></li><li><img class="flag" src="logos/web/flags/qa.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Qatar</strong><span class="yr">2025</span></li><li><img class="flag" src="logos/web/flags/ru.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Russia</strong><span class="pl">Moscow</span><span class="yr">2026</span></li><li><img class="flag" src="logos/web/flags/lk.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Sri Lanka</strong><span class="pl">Colombo</span><span class="yr">2026</span></li></ol>
+        <ol class="stamps"><li><img class="flag" src="logos/web/flags/sg.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Singapore</strong><span class="yr">2022</span></li><li><img class="flag" src="logos/web/flags/in.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>India</strong><span class="yr">2023</span></li><li><img class="flag" src="logos/web/flags/gb.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>United Kingdom</strong><span class="pl">London and Wales</span><span class="yr">2023</span></li><li><img class="flag" src="logos/web/flags/us.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>United States</strong><span class="pl">Iowa and Washington, D.C.</span><span class="yr">2024</span></li><li><img class="flag" src="logos/web/flags/qa.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Qatar</strong><span class="yr">2024 · 2025</span></li><li><img class="flag" src="logos/web/flags/az.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Azerbaijan</strong><span class="yr">2025</span></li><li><img class="flag" src="logos/web/flags/ru.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Russia</strong><span class="pl">Moscow</span><span class="yr">2026</span></li><li><img class="flag" src="logos/web/flags/lk.svg" alt="" width="52" height="39" loading="lazy" decoding="async"><strong>Sri Lanka</strong><span class="pl">Colombo</span><span class="yr">2026</span></li></ol>
       </div>
     </div>
   </div>
@@ -678,7 +690,6 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   <div class="w">
     <div class="panel">
       <div>
-        <p class="kick">Contact</p>
         <h2 id="h-contact">Partnerships, sponsors and talks</h2>
         <p class="msg">Planning a hackathon, sponsoring a student program or looking for a speaker on AI communities in Bangladesh? Email is the fastest way to reach me.</p>
         <div class="ctas">
@@ -721,7 +732,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   addEventListener('storage',function(e){if(e.key==='theme'){cs.content=e.newValue==='light'||e.newValue==='dark'?e.newValue:'light dark';sync()}});
   dq.addEventListener('change',sync);sync();
   /* an event photo that fails takes its frame with it */
-  document.querySelectorAll('img[data-ext]').forEach(function(i){function gone(){var b=i.closest('.band');if(b){b.remove();return}var c=i.closest('.prog');if(c)c.classList.add('nophoto')}i.addEventListener('error',gone);if(i.complete&&i.naturalWidth===0&&i.src)gone()});
+  document.querySelectorAll('img[data-ext]').forEach(function(i){function gone(){var c=i.closest('.prog,.feat');if(c)c.classList.add('nophoto')}i.addEventListener('error',gone);if(i.complete&&i.naturalWidth===0&&i.src)gone()});
 })();
 </script>
 <script src="js/gsap.min.js"></script>

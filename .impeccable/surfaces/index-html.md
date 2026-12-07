@@ -15,3 +15,5 @@ STORY: A real organizer at national scale. Proof is in the stats row, the progra
 FIRST VIEWPORT: Name in ink, role, pitch, a solid blue "Email me" and a white résumé button, one plain line on availability. The D.C. photo plain with a 28px radius, no frame. A row of four figures under a hairline (42 events, 7,000+ members, 15 hackathons in 2026, 8 countries). The whole hero fits one 1440x900 screen.
 FORM: owner-picked canon ("Standard illustrated"); craft bar Notion + Headspace.
 SIGNATURE: The hero enters once (name lines rise, the blob springs, sparkles pop). On scroll, drawings settle into place and the Journey rail fills, both native CSS scroll-driven. No looping motion; no per-section text reveals.
+
+CRITIQUE PASS (Dec 2026, 16/24): drawings cut to Journey and Contact; kicker labels removed; one primary button colour (navy, var(--btn)); the Hacktoberfest group photo lives in Recently's wide card, not as an unlabeled band; Programs use equal halves; partner wall tiered; nine roles folded in a <details>; Qatar listed once.
