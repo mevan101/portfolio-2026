@@ -53,6 +53,8 @@ He is a volunteer organizer who runs programs at national scale, in public and o
   - He found plain layouts "too basic".
   - He liked blue gradients, linear design elements and animated blob rings.
   - He is open to a new visual world.
+  - Dec 2026: he asked for an illustrative design and picked the standard illustrated canon (warm off-white ground, black ink-line drawings, apricot #F4A261 and butter #F9D77E accents, friendly rounded type) over a film-billboard and a nakshi-kantha concept. Craft bar: Notion and Headspace. Built on branch `illustrated-2026-12`; the retro desktop stays live until he chooses.
+  - Illustrations live in `illustrations/` (7 SVGs drawn in Figma for this site, one per section, each used once). They always sit on a paper card, in both themes.
 - **Voice:** first person, plain, specific, no hype.
 
 ## Evidence on Hand
