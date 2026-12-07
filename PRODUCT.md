@@ -22,7 +22,7 @@ A personal portfolio that also works as a résumé. It should show in seconds th
 
 ## Positioning
 
-He is a volunteer organizer who runs programs at national scale, in public and on the record, backed by international partners. Examples: 11 free hackathons in five cities in 2026, a 7,000+ member AI community, 42 events hosted since 2020, and national Kaggle competitions. A generic "community manager" page could not claim these specific programs, venues, partners and counts.
+He is a volunteer organizer who runs programs at national scale, in public and on the record, backed by international partners. Examples: 15 free hackathons in five cities in 2026, a 7,000+ member AI community, 42 events hosted since 2020, and national Kaggle competitions. A generic "community manager" page could not claim these specific programs, venues, partners and counts.
 
 ## Operating Context
 
@@ -55,6 +55,7 @@ He is a volunteer organizer who runs programs at national scale, in public and o
   - He is open to a new visual world.
   - Dec 2026: he asked for an illustrative design and picked the standard illustrated canon (warm off-white ground, black ink-line drawings, apricot #F4A261 and butter #F9D77E accents, friendly rounded type) over a film-billboard and a nakshi-kantha concept. Craft bar: Notion and Headspace. Built on branch `illustrated-2026-12`; the retro desktop stays live until he chooses.
   - Dec 2026, later: the owner found the warm illustrated look "not so nice" and asked for light blue gradients. The page moved to a sky palette on the same branch: #f6f9ff ground, white cards with soft blue shadows, navy ink #0f1b33, a #2f6feb → #4f9bff → #7b7ff0 gradient for the surname, stat numbers and accents, a frosted-glass rounded frame and thin orbit lines around the photo (the gradient arch ring was rejected as not nice), and the drawings recoloured to navy and blue. Dark mode is deep navy #0a1122.
+  - Dec 2026, later still: the owner said the blue version "still feels like AI slop". Calmed with the taste skill's rules: no violet, no gradient type, no glass, no decoration around the photo, no pill eyebrows, a still partner row instead of a marquee, flat cards, the gradient kept only as the hero and contact grounds.
   - Illustrations live in `illustrations/` (7 SVGs drawn in Figma for this site, one per section, each used once). They always sit on a paper card, in both themes.
 - **Voice:** first person, plain, specific, no hype.
 
@@ -62,7 +63,7 @@ He is a volunteer organizer who runs programs at national scale, in public and o
 
 - **Facts and numbers:**
   - ML Bangladesh: 7,000+ members.
-  - 11 hackathons in 2026 across five cities.
+  - 15 hackathons in 2026 across five cities (owner update, Dec 2026; was 11).
   - 42 events hosted since 2020.
   - Cedar Initiative: 4,000+ people reached.
   - Build With Gemma: 268 registered, 82 teams, 42 universities, 47 projects.
