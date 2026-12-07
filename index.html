@@ -116,7 +116,6 @@ html{accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:color-mix(
 .bar .w{display:flex;align-items:center;gap:20px;height:68px}
 .logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none;font-weight:700;letter-spacing:-.01em;font-size:1.05rem;white-space:nowrap}
 .logo svg{width:32px;height:32px;flex:none}
-.logo .short{display:none}
 .links{display:flex;gap:2px;margin-left:auto}
 .links a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 12px;border-radius:999px;transition:background-color .2s,color .2s}
 @media (hover:hover){.links a:hover{background:var(--bg-2);color:var(--ink)}}
@@ -415,9 +414,8 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   .panel{grid-template-columns:1fr}
   .panel .ill{max-width:420px}
 }
-@media (max-width:359px){.logo .short{display:none!important}.right{gap:2px}}
+@media (max-width:359px){.right{gap:2px}}
 @media (max-width:560px){
-  .logo .full{display:none}.logo .short{display:inline}
   .pill{padding:0 14px}
   .ctas .btn{flex:1 1 100%}
   .partners .t1{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.partners .t1 li:last-child:nth-child(odd){grid-column:span 2}.partners .t1 li{height:52px;padding:6px 8px;font-size:.78rem}.partners .t2 li{height:36px;padding:5px 10px}.partners .t2 img{max-height:17px;max-width:76px}.partners .t2 img[src$=".svg"]{height:15px}.partners .t2 img[src*="gdg"]{height:10px}
@@ -460,7 +458,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 
 <header class="bar" id="top">
   <div class="w">
-    <a class="logo" href="#main" aria-label="Shahriar Azad Evan, home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f5bd6"/><path d="M13 24c3 3.5 11 3.5 14 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="15" cy="16.5" r="2.1" fill="#fff"/><circle cx="25" cy="16.5" r="2.1" fill="#fff"/></svg><span class="full">Shahriar Azad Evan</span><span class="short">S. A. Evan</span></a>
+    <a class="logo" href="#main" aria-label="Shahriar Azad Evan, home"><svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="19" fill="#1f5bd6"/><path d="M13 24c3 3.5 11 3.5 14 0" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="15" cy="16.5" r="2.1" fill="#fff"/><circle cx="25" cy="16.5" r="2.1" fill="#fff"/></svg><span>Evan</span></a>
     <nav class="links" id="links" aria-label="Sections">
       <a href="#now">Recently</a><a href="#work">Programs</a><a href="#journey">Journey</a><a href="#experience">Experience</a><a href="#recognition">Recognition</a><a href="#background">Background</a><a href="#contact">Contact</a>
     </nav>
