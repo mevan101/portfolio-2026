@@ -1,6 +1,6 @@
-/* Motion for msaevan.com, illustrated edition.
-   One authored entrance for the hero; everything on scroll (reading progress, the Journey rail,
-   drawings settling into place) is native CSS scroll-driven animation in the stylesheet.
+/* Motion for msaevan.com.
+   One authored entrance for the hero; everything on scroll (reading progress, photos opening up,
+   the Journey rail) is native CSS scroll-driven animation in the stylesheet.
    Without JS, or with reduced motion, the page is static and complete. */
 (function () {
   var r = document.documentElement;

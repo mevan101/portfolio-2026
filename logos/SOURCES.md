@@ -63,3 +63,7 @@ Preneur Lab, #IAmRemarkable, AngelHack wordmark) disappear on navy; use a light 
 - `partners/mlbangladesh/*.png`: downloaded from mlbangladesh.org/partners/ (the partner and sponsor marks ML Bangladesh publishes on its own site). Web copies are `web/p-<name>.png`, trimmed and resized to 56px tall.
 - `web/preneur-lab-mark.png`: the round mark cropped from `programs/preneur-lab.png`, used for the Freedom Fellows award (Preneur Lab publishes no separate Freedom Fellows logo).
 - `web/webflow.svg`: copy of `programs/webflow.svg` (Simple Icons), used for the Global Maker Day Hackathon award.
+
+## AppLink (Dec 2026)
+
+- `partners/mlbangladesh/applink.png`: from the mlbangladesh.org supporters strip (https://mlbangladesh.org/media/13928e17-d3e1-413d-86ec-9280f0582168.png). `web/p-applink.png` is the trimmed copy, 56px tall.

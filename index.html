@@ -20,6 +20,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preconnect" href="https://zhqzscggtcjmtjvmmktp.supabase.co">
+<link rel="preconnect" href="https://mlbangladesh.org">
+<link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary">
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Shahriar Azad Evan">
 <meta property="og:title" content="Shahriar Azad Evan – Community &amp; Program Manager">
@@ -35,10 +38,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@msaevan101">
 <meta name="twitter:creator" content="@msaevan101">
+<meta name="twitter:image:alt" content="Shahriar Azad Evan, community and program manager in Dhaka">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"ProfilePage","@id":"https://msaevan.com/#page","url":"https://msaevan.com/","name":"Shahriar Azad Evan – Community & Program Manager","inLanguage":"en","dateModified":"2026-12-07","mainEntity":{"@id":"https://msaevan.com/#person"}},
-{"@type":"Person","@id":"https://msaevan.com/#person","name":"Shahriar Azad Evan","alternateName":["Md Shahriar Azad Evan","MSA Evan"],"url":"https://msaevan.com/","image":["https://msaevan.com/portrait.jpg","https://msaevan.com/hero-portrait-dc@2x.webp"],"email":"mailto:shahriar@sarc.edu.bd","jobTitle":"Community & Program Manager","description":"Community and program manager in Dhaka, Bangladesh. Organizer of Machine Learning Bangladesh and founder of Cedar Initiative.","address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},
+{"@type":"Person","@id":"https://msaevan.com/#person","name":"Shahriar Azad Evan","alternateName":["Md Shahriar Azad Evan","MSA Evan"],"url":"https://msaevan.com/","image":["https://msaevan.com/portrait.jpg","https://msaevan.com/hero-portrait-dc@2x.webp","https://msaevan.com/photos/ysali-colombo-2026@2x.webp"],"email":"mailto:shahriar@sarc.edu.bd","jobTitle":"Community & Program Manager","description":"Community and program manager in Dhaka, Bangladesh. Organizer of Machine Learning Bangladesh and founder of Cedar Initiative.","address":{"@type":"PostalAddress","addressLocality":"Dhaka","addressCountry":"BD"},
 "affiliation":[{"@type":"Organization","name":"Machine Learning Bangladesh","url":"https://mlbangladesh.org/"},{"@type":"Organization","name":"Cedar Initiative","url":"https://cedar-initiative.org/"},{"@type":"Organization","name":"CMX"}],
 "memberOf":[{"@type":"Organization","name":"Google AI Community Network"},{"@type":"ProgramMembership","programName":"Young South Asian Leaders Initiative (YSALI) 2026"}],
 "alumniOf":[{"@type":"CollegeOrUniversity","name":"Kirkwood Community College"},{"@type":"CollegeOrUniversity","name":"United International University"}],
@@ -93,6 +97,9 @@ p{text-wrap:pretty}
 a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 @media (hover:hover){a:hover{text-decoration-thickness:.14em}}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
+::selection{background:color-mix(in srgb,var(--blue) 24%,transparent);color:var(--ink)}
+html{accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:color-mix(in srgb,var(--ink) 26%,transparent) transparent}
+.tab,.nums dd,.stats dd{font-variant-numeric:tabular-nums}
 .sr{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:100;background:var(--btn);color:var(--btn-ink);padding:10px 16px;border-radius:999px;font-weight:600}
 .skip:focus{top:12px}
@@ -109,6 +116,10 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .links{display:flex;gap:2px;margin-left:auto}
 .links a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 12px;border-radius:999px;transition:background-color .2s,color .2s}
 @media (hover:hover){.links a:hover{background:var(--bg-2);color:var(--ink)}}
+.links a{position:relative}
+.links a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .35s var(--ease)}
+.links a[aria-current]{color:var(--ink)}
+.links a[aria-current]::after{transform:scaleX(1)}
 .right{display:flex;align-items:center;gap:8px}
 .ib{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .2s}
 @media (hover:hover){.ib:hover{background:var(--bg-2)}}
@@ -155,11 +166,13 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .partners .w{padding-block:20px 22px}
 .partners .w{display:grid;gap:18px}
 .partners p{color:var(--ink-3);font-weight:600;font-size:.9rem;margin-bottom:10px}
-.partners ul{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
+.partners ul{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
 .partners li{display:flex;align-items:center;justify-content:center;gap:8px;height:68px;padding:8px 14px;border-radius:var(--r-s);background:#fff;color:#0f1b33;font-weight:600;font-size:.88rem;white-space:nowrap;border:1px solid #dde6f3}
 .partners .t2{display:flex;flex-wrap:wrap;gap:8px}
 .partners .t2 li{height:40px;padding:6px 12px;font-size:.78rem;gap:6px}
-.partners .t2 img{width:auto;max-height:20px;max-width:96px}
+.partners .t2 img{width:auto;height:auto;max-height:20px;max-width:88px}
+.partners .t2 img[src$=".svg"]{height:18px;max-width:none}
+.partners .t2 img[src*="gdg"]{height:12px}
 .partners li img{flex:none;max-width:100%;height:auto}
 .partners li.stack{flex-direction:column;gap:3px}
 
@@ -180,11 +193,15 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 .meta{font-size:.875rem;font-weight:600;color:var(--ink-3);letter-spacing:.01em}
 
 /* recently */
-.now{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-.now .feat{grid-column:1/-1;display:grid;grid-template-columns:1.35fr 1fr;padding:12px;gap:8px}
-.now .feat .shot{aspect-ratio:auto;height:100%;min-height:340px}
+.now{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:20px}
+.now .tall{grid-row:span 2;padding:12px;gap:4px}
+.now .tall .shot{flex:1;aspect-ratio:auto;min-height:360px}
+.now .tall .shot img{object-position:50% 42%}
+.now .tall .fb .top{min-height:0}
+.now .feat{padding:12px;gap:4px}
+.now .feat .shot{aspect-ratio:1600/700}
 .now .fb{padding:18px 18px 14px;display:flex;flex-direction:column;gap:12px}
-.now .feat.nophoto{grid-template-columns:1fr}
+
 .now article{padding:26px;display:flex;flex-direction:column;gap:12px}
 .now .top{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px}
 .now .chip{font-weight:650;font-size:.9rem;color:var(--ink-3)}
@@ -237,11 +254,15 @@ a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
 
 /* experience */
 .groups{display:grid;gap:20px}
-.more{display:grid;gap:20px}
+.more .group{margin-top:20px}
 .more summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;flex-wrap:wrap;min-height:56px;padding:12px 22px;border:1px dashed color-mix(in srgb,var(--ink) 22%,var(--hair));border-radius:var(--r);font-weight:650;color:var(--ink)}
 .more summary::-webkit-details-marker{display:none}
 .more summary::before{content:"";width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-3px);transition:transform .25s var(--ease)}
 .more[open] summary::before{transform:rotate(225deg) translate(-2px,-1px)}
+@supports (interpolate-size:allow-keywords){@media (prefers-reduced-motion:no-preference){
+  .more{interpolate-size:allow-keywords}
+  .more::details-content{height:0;overflow:clip;transition:height .5s var(--ease),content-visibility .5s allow-discrete}
+  .more[open]::details-content{height:auto}}}
 .more summary span{font-weight:500;color:var(--ink-3);font-size:.92rem}
 @media (hover:hover){.more summary:hover{border-style:solid;background:var(--card)}}
 .more summary b{font-weight:650}.more .so,.more[open] .sc{display:none}.more[open] .so{display:inline}
@@ -343,15 +364,15 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   .sh{grid-template-columns:1fr}
   .now{grid-template-columns:1fr}
   .p-6{grid-column:span 12}
-  .now .feat{grid-template-columns:1fr}
-  .now .feat .shot{min-height:0;aspect-ratio:16/9}
+  .now .tall{grid-row:auto}
+  .now .tall .shot{flex:none;min-height:0;aspect-ratio:4/5}
+  .now .feat .shot{aspect-ratio:16/9}
   .p-wide{grid-template-columns:1fr}
   .p-wide .shot{min-height:0;aspect-ratio:16/10}
   .split{grid-template-columns:minmax(0,1fr)}
   .split .side{position:static}
   .split .side .ill{max-width:440px}
   .rec{grid-template-columns:1fr}
-  .partners .t1{grid-template-columns:repeat(3,minmax(0,1fr))}
   .stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .props .edu-c,.props .kit-c{grid-column:span 12}
   .panel{grid-template-columns:1fr}
@@ -362,11 +383,11 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   .logo .full{display:none}.logo .short{display:inline}
   .pill{padding:0 14px}
   .ctas .btn{flex:1 1 100%}
-  .partners .t1{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.partners .t1 li{height:52px;padding:6px 8px;font-size:.78rem}.partners .t2 li{height:36px;padding:5px 10px}.partners .t2 img{max-height:17px;max-width:84px}
+  .partners .t1{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.partners .t1 li:last-child:nth-child(odd){grid-column:span 2}.partners .t1 li{height:52px;padding:6px 8px;font-size:.78rem}.partners .t2 li{height:36px;padding:5px 10px}.partners .t2 img{max-height:17px;max-width:76px}.partners .t2 img[src$=".svg"]{height:15px}.partners .t2 img[src*="gdg"]{height:10px}
   .stats div{padding-right:12px}.stats div+div{padding-left:16px}
   .job{grid-template-columns:1fr}.job .when{grid-column:1;grid-row:auto;text-align:left;padding-top:2px;white-space:normal}
   .group,.rec>div,.props>div,.now article{padding-inline:18px}
-  .now .feat{padding:10px}.now .fb{padding:14px 8px 10px}
+  .now .feat,.now .tall{padding:10px}.now .fb{padding:14px 8px 10px}
   .log li{grid-template-columns:48px 1fr;gap:14px}.log .yr{width:48px;height:48px;font-size:.8rem}
   .log::before,.log .rail{left:23px}
   .stamps{grid-template-columns:1fr 1fr}
@@ -382,7 +403,14 @@ footer .credit{flex-basis:100%;font-size:.85rem}
     .fx{animation:fill-x linear both;animation-timeline:scroll(root)}
     .log{view-timeline:--log}
     .log .rail{animation:fill-y linear both;animation-timeline:--log;animation-range:entry 40% exit -10%}
+    @keyframes open-up{from{clip-path:inset(7% 5% round 14px)}to{clip-path:inset(0 round 0)}}
+    @keyframes settle{from{scale:1.14}to{scale:1}}
+    .s .shot{animation:open-up linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
+    .s .shot img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
   }
+  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  ::view-transition-new(root){animation:spread .6s cubic-bezier(.22,1,.36,1)}
+  @keyframes spread{from{clip-path:circle(0 at var(--vx,100%) var(--vy,0))}to{clip-path:circle(var(--vr,150vmax) at var(--vx,100%) var(--vy,0))}}
 }
 @media (prefers-reduced-motion:reduce){.log .rail{transform:none}}
 @media print{.bar,.partners,.fx,.ill,.more summary{display:none!important}.more>.group{display:block}.card,.log li>div{break-inside:avoid}}
@@ -406,6 +434,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 </header>
 
 <main id="main">
+<!-- ===== HERO: name, pitch, buttons, portrait, four headline numbers ===== -->
 <section class="hero h-card" aria-labelledby="h-name">
   <div class="w">
     <div class="hero-grid">
@@ -434,15 +463,17 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   </div>
 </section>
 
+<!-- ===== PARTNERS: top row = partners, second row = event sponsors (logos in logos/web/) ===== -->
 <div class="partners">
   <div class="w">
-    <div class="tier"><p>Program partners</p>
-    <ul class="t1"><li><img src="logos/web/p-google-for-developers.png" alt="Google for Developers" width="132" height="15" loading="lazy" decoding="async"></li><li><img src="logos/web/p-gemma.png" alt="Gemma, Google DeepMind" width="100" height="26" loading="lazy" decoding="async"></li><li><img src="logos/web/kaggle.svg" alt="Kaggle" width="58" height="24" decoding="async"></li><li><img src="logos/web/p-mlh.png" alt="Major League Hacking" width="71" height="30" loading="lazy" decoding="async"></li><li class="stack"><img src="logos/web/gdg.svg" alt="Google Developer Groups" width="112" height="15" decoding="async"><span>Dhaka</span></li><li><img src="logos/web/p-herwill.png" alt="HerWILL" width="86" height="30" loading="lazy" decoding="async"></li></ul></div>
-    <div class="tier"><p>Event sponsors and venues</p>
-    <ul class="t2"><li><img src="logos/web/p-gemini.png" alt="Gemini" width="108" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/emk-center.png" alt="" width="14" height="24" decoding="async"><span>EMK Center</span></li><li><img src="logos/web/p-digitalocean.png" alt="DigitalOcean" width="124" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-elevenlabs.png" alt="ElevenLabs" width="132" height="17" loading="lazy" decoding="async"></li><li><img src="logos/web/p-datacamp-donates.png" alt="DataCamp Donates" width="101" height="26" loading="lazy" decoding="async"></li><li><img src="logos/web/p-oreilly.png" alt="O’Reilly" width="122" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dev.png" alt="DEV Community" width="61" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-firecrawl.png" alt="Firecrawl" width="105" height="25" loading="lazy" decoding="async"></li><li><img src="logos/web/p-genspark.png" alt="Genspark" width="106" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-featherless.png" alt="Featherless" width="109" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-xyz.png" alt=".xyz" width="51" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-opendimension.png" alt="Open Dimension" width="94" height="28" loading="lazy" decoding="async"></li><li><img src="logos/web/p-chs-education.png" alt="CHS Education" width="85" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dianahost.png" alt="Diana Host" width="132" height="20" loading="lazy" decoding="async"></li><li><img src="logos/web/p-enhanfy.png" alt="Enhanfy" width="95" height="27" loading="lazy" decoding="async"></li></ul></div>
+    <div class="tier"><p>Partners</p>
+    <ul class="t1"><li><img src="logos/web/p-google-for-developers.png" alt="Google for Developers" width="132" height="15" loading="lazy" decoding="async"></li><li><img src="logos/web/p-applink.png" alt="AppLink" width="117" height="28" loading="lazy" decoding="async"></li><li><img src="logos/web/p-herwill.png" alt="HerWILL" width="86" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-oreilly.png" alt="O’Reilly Media" width="122" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-datacamp-donates.png" alt="DataCamp Donates" width="101" height="26" loading="lazy" decoding="async"></li></ul></div>
+    <div class="tier"><p>Event sponsors</p>
+    <ul class="t2"><li><img src="logos/web/p-gemma.png" alt="Gemma, Google DeepMind" width="100" height="26" loading="lazy" decoding="async"></li><li><img src="logos/web/kaggle.svg" alt="Kaggle" width="58" height="24" decoding="async"></li><li><img src="logos/web/p-gemini.png" alt="Gemini" width="108" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-mlh.png" alt="Major League Hacking" width="71" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/gdg.svg" alt="Google Developer Groups" width="112" height="15" decoding="async"><span>Dhaka</span></li><li><img src="logos/web/emk-center.png" alt="" width="14" height="24" decoding="async"><span>EMK Center</span></li><li><img src="logos/web/p-digitalocean.png" alt="DigitalOcean" width="124" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-elevenlabs.png" alt="ElevenLabs" width="132" height="17" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dev.png" alt="DEV Community" width="61" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-firecrawl.png" alt="Firecrawl" width="105" height="25" loading="lazy" decoding="async"></li><li><img src="logos/web/p-genspark.png" alt="Genspark" width="106" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-featherless.png" alt="Featherless" width="109" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-xyz.png" alt=".xyz" width="51" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-opendimension.png" alt="Open Dimension" width="94" height="28" loading="lazy" decoding="async"></li><li><img src="logos/web/p-chs-education.png" alt="CHS Education" width="85" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dianahost.png" alt="Diana Host" width="132" height="20" loading="lazy" decoding="async"></li><li><img src="logos/web/p-enhanfy.png" alt="Enhanfy" width="95" height="27" loading="lazy" decoding="async"></li></ul></div>
   </div>
 </div>
 
+<!-- ===== RECENTLY: newest first; keep three cards (one tall photo card, one wide photo card, one text card) ===== -->
 <section class="s" id="now" aria-labelledby="h-now">
   <div class="w">
     <div class="sh solo">
@@ -452,6 +483,15 @@ footer .credit{flex-basis:100%;font-size:.85rem}
       </div>
     </div>
     <div class="now">
+      <article class="card tall">
+        <div class="shot"><img src="photos/ysali-colombo-2026.webp" srcset="photos/ysali-colombo-2026.webp 600w, photos/ysali-colombo-2026@2x.webp 1196w" sizes="(max-width:980px) 92vw, 460px" width="600" height="800" alt="Shahriar jumping mid-air in front of the YSALI banner at the regional workshop in Colombo" loading="lazy" decoding="async"></div>
+        <div class="fb">
+        <div class="top"><span class="chip">Nov 2026</span><span class="lg"><img src="logos/web/ysali.png" alt="" width="52" height="44" loading="lazy" decoding="async"></span></div>
+        <h3>YSALI 2026, Colombo</h3>
+        <p>Selected for the Young South Asian Leaders Initiative, a U.S. Department of State program run by the University of Nebraska Omaha and the East-West Center. Joined its regional workshop in Colombo, Sri Lanka, on digital infrastructure and technology.</p>
+        <ul class="where"><li>U.S. Department of State</li><li>UNO</li><li>East-West Center</li></ul>
+        </div>
+      </article>
       <article class="card feat">
         <div class="shot"><img data-ext src="https://mlbangladesh.org/about/hacktoberfest-dhaka-emk-2026.webp" alt="Group photo of participants and volunteers at Hacktoberfest Hack Day Dhaka, EMK Center, October 2026" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1600" height="610" sizes="(max-width:980px) 100vw, 640px"></div>
         <div class="fb">
@@ -460,12 +500,6 @@ footer .credit{flex-basis:100%;font-size:.85rem}
           <p>Organized and supported Hacktoberfest hack days in Dhaka, Chattogram and Dinajpur. Hack Day Dhaka at the EMK Center was backed by Devin, ElevenLabs, HeyGen and Supabase and included a session on Gemma&nbsp;4. Dinajpur ran with the IEEE Computer Society chapter at HSTU.</p>
           <ul class="where"><li>Dhaka</li><li>Chattogram</li><li>Dinajpur</li></ul>
         </div>
-      </article>
-      <article class="card">
-        <div class="top"><span class="chip">Nov 2026</span><span class="lg"><img src="logos/web/ysali.png" alt="" width="52" height="44" loading="lazy" decoding="async"></span></div>
-        <h3>YSALI 2026, Colombo</h3>
-        <p>Selected for the Young South Asian Leaders Initiative, a U.S. Department of State program run by the University of Nebraska Omaha and the East-West Center. Joined its regional workshop in Colombo, Sri Lanka, on digital infrastructure and technology.</p>
-        <ul class="where"><li>U.S. Department of State</li><li>UNO</li><li>East-West Center</li></ul>
       </article>
       <article class="card">
         <div class="top"><span class="chip">Oct 2026</span><span class="lg"><img src="logos/web/global-digital-forum.svg" alt="" width="148" height="32" loading="lazy" decoding="async"></span></div>
@@ -477,6 +511,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   </div>
 </section>
 
+<!-- ===== PROGRAMS: cards span 12 (p-wide) or 6 (p-6); keep the 6s in pairs ===== -->
 <section class="s" id="work" aria-labelledby="h-work">
   <div class="w">
     <div class="sh solo">
@@ -553,6 +588,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   </div>
 </section>
 
+<!-- ===== JOURNEY: one entry per year ===== -->
 <section class="s tint" id="journey" aria-labelledby="h-journey">
   <div class="w split">
     <div class="side">
@@ -572,6 +608,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   </div>
 </section>
 
+<!-- ===== EXPERIENCE: community roles visible; other roles inside <details class="more"> (update the count in its summary) ===== -->
 <section class="s" id="experience" aria-labelledby="h-exp">
   <div class="w split">
     <div class="side">
@@ -620,6 +657,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   </div>
 </section>
 
+<!-- ===== RECOGNITION: awards (most important first) and press ===== -->
 <section class="s" id="recognition" aria-labelledby="h-rec">
   <div class="w">
     <div class="sh solo">
@@ -655,6 +693,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   </div>
 </section>
 
+<!-- ===== BACKGROUND: education, skills, tools, languages, travel ===== -->
 <section class="s tint" id="background" aria-labelledby="h-bg">
   <div class="w">
     <div class="sh solo">
@@ -686,6 +725,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 </section>
 </main>
 
+<!-- ===== CONTACT ===== -->
 <section class="contact" id="contact" aria-labelledby="h-contact">
   <div class="w">
     <div class="panel">
@@ -726,11 +766,17 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   function sys(){return dq.matches?'dark':'light'}
   function cur(){var c=cs.content;return c==='dark'||c==='light'?c:sys()}
   function sync(){var d=cur()==='dark';tb.setAttribute('aria-pressed',d);document.querySelectorAll('meta[name=theme-color]').forEach(function(m){m.content=d?'#0a1122':'#f6f9ff'})}
-  tb.addEventListener('click',function(){r.classList.add('theme-swap');requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.remove('theme-swap')})});var n=cur()==='dark'?'light':'dark';
+  function flip(){r.classList.add('theme-swap');requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.remove('theme-swap')})});var n=cur()==='dark'?'light':'dark';
     if(n===sys()){cs.content='light dark';try{localStorage.removeItem('theme')}catch(e){}}
-    else{cs.content=n;try{localStorage.setItem('theme',n)}catch(e){}}sync()});
+    else{cs.content=n;try{localStorage.setItem('theme',n)}catch(e){}}sync()}
+  tb.addEventListener('click',function(e){var b=tb.getBoundingClientRect(),x=e.clientX||b.left+b.width/2,y=e.clientY||b.top+b.height/2;if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){flip();return}r.style.setProperty('--vx',x+'px');r.style.setProperty('--vy',y+'px');r.style.setProperty('--vr',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');document.startViewTransition(flip)});
   addEventListener('storage',function(e){if(e.key==='theme'){cs.content=e.newValue==='light'||e.newValue==='dark'?e.newValue:'light dark';sync()}});
   dq.addEventListener('change',sync);sync();
+  addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
+  /* nav marks the section in view */
+  if('IntersectionObserver' in window){var nl={};document.querySelectorAll('.links a').forEach(function(a){nl[a.hash.slice(1)]=a});
+    var io=new IntersectionObserver(function(es){es.forEach(function(en){if(!en.isIntersecting)return;for(var k in nl)nl[k].removeAttribute('aria-current');var a=nl[en.target.id];if(a)a.setAttribute('aria-current','true')})},{rootMargin:'-40% 0px -55% 0px'});
+    Object.keys(nl).forEach(function(id){var el=document.getElementById(id);if(el)io.observe(el)});io.observe(document.querySelector('.hero'))}
   /* an event photo that fails takes its frame with it */
   document.querySelectorAll('img[data-ext]').forEach(function(i){function gone(){var c=i.closest('.prog,.feat');if(c)c.classList.add('nophoto')}i.addEventListener('error',gone);if(i.complete&&i.naturalWidth===0&&i.src)gone()});
 })();

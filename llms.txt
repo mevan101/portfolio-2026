@@ -1,0 +1,32 @@
+# Shahriar Azad Evan
+
+> Community and program manager in Dhaka, Bangladesh. Organizer of Machine Learning Bangladesh, a volunteer AI community of 7,000+ members in the Google AI Community Network, and founder of Cedar Initiative, a youth-led nonprofit. Ran 15 free hackathons in five cities in 2026.
+
+Contact: shahriar@sarc.edu.bd. Open to partnerships, sponsorships and speaking invitations.
+
+## Pages
+
+- [Portfolio](https://msaevan.com/): programs with outcomes, journey since 2020, experience, awards, press, education and travel.
+- [Résumé](https://msaevan.com/resume.html): single-column résumé; [PDF](https://msaevan.com/resume.pdf).
+
+## Programs
+
+- Build With Gemma @Bangladesh (July 2026): hybrid hackathon in Google DeepMind's Build with Gemma series at United International University; 268 registered, 82 teams, 42 universities, 47 projects.
+- Build With AI Hack Days (May to Oct 2026): free one-day hackathon series with MLH and Google for Developers across seven venues.
+- Tech For Her Hackathon 2026: co-organized with HerWILL at Asian University for Women, Chattogram.
+- ML Olympiad 2024, CO2 Emissions Prediction Challenge (Kaggle, co-hosted with GDG Dhaka): 353 entrants, 1,160 submissions.
+- Kaggle Community Olympiad, Dhaka Breath Index (2026): 72 entrants, 333 submissions.
+- Cedar Initiative (2025 to present): CS Ed Week 2025 in Rangpur and Ushnota Abhijan 2025; 4,000+ people reached.
+
+## Recognition
+
+- U.S. Department of State Community College Initiative Scholar, Kirkwood Community College (2024 to 2025).
+- Young South Asian Leaders Initiative (YSALI) 2026, regional workshop in Colombo.
+- Bangladesh delegate, Global Digital Forum, Moscow (October 2026).
+
+## Elsewhere
+
+- LinkedIn: https://www.linkedin.com/in/msaevan101
+- Kaggle: https://www.kaggle.com/msaevan
+- Machine Learning Bangladesh: https://mlbangladesh.org
+- Cedar Initiative: https://cedar-initiative.org
