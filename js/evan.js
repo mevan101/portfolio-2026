@@ -38,11 +38,21 @@
       if (pl && p) pl.textContent = p.textContent;
     };
 
-    var io = new IntersectionObserver(function (entries) {
-      for (var j = 0; j < entries.length; j++) if (entries[j].isIntersecting) show(entries[j].target);
-    }, { rootMargin: '-40% 0px -59% 0px' });
-    var items = document.querySelectorAll('#journey .log li');
-    for (var k = 0; k < items.length; k++) io.observe(items[k]);
+    // the year being read is the last one whose top has passed 40% of the screen;
+    // checked on every scroll frame, so jumps (links, Page Down) land on the right year too
+    var items = document.querySelectorAll('#journey .log li'), queued = false;
+    var pick = function () {
+      queued = false;
+      var line = innerHeight * 0.4, at = items[0];
+      for (var k = 0; k < items.length; k++) if (items[k].getBoundingClientRect().top <= line) at = items[k];
+      show(at);
+    };
+    var queue = function () { if (!queued) { queued = true; requestAnimationFrame(pick); } };
+    // only listen while Journey is on screen
+    new IntersectionObserver(function (entries) {
+      if (entries[0].isIntersecting) { addEventListener('scroll', queue, { passive: true }); queue(); }
+      else removeEventListener('scroll', queue);
+    }).observe(document.getElementById('journey'));
   }
 
   var hop = document.querySelector('#recognition .spot');
