@@ -20,12 +20,12 @@
     ['main .s .lede', 'rv'],
     ['.partners .tier > p', 'rv'],
     ['.partners li', 'rv', 30],
-    [deck ? null : '.now > .card', 'rv', 110],
-    ['.progs > .card', 'rv', 110],
+    [deck ? null : '.now > .card', 'rv', 70],
+    ['.progs > .card', 'rv', 70],
     ['#journey .log li', 'rv-x'],
-    ['#experience .groups > *', 'rv', 110],
-    ['#recognition .rec > *', 'rv', 110],
-    ['#background .props > .card', 'rv', 110],
+    ['#experience .groups > *', 'rv', 70],
+    ['#recognition .rec > *', 'rv', 70],
+    ['#background .props > .card', 'rv', 70],
     ['.stamps li', 'rv-stamp', 70],
     // the character drawings: a small pop, a walk-in for Recently, a wave for Contact
     ['#now .sh .spot', 'rv-walk'],
@@ -69,6 +69,27 @@
 
   root.classList.add('mo');
   targets.forEach(function (els, watch) { io.observe(watch); });
+
+  // card spotlight: track the pointer over the card it is on (mouse only, one card at a time)
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches) {
+    var lit = null, px = 0, py = 0, frame = 0;
+    var paint = function () {
+      frame = 0;
+      if (!lit) return;
+      var r = lit.getBoundingClientRect();
+      lit.style.setProperty('--mx', (px - r.left) + 'px');
+      lit.style.setProperty('--my', (py - r.top) + 'px');
+    };
+    addEventListener('pointermove', function (e) {
+      var card = e.target.closest && e.target.closest('.card');
+      if (card !== lit) {
+        if (lit) { lit.style.removeProperty('--mx'); lit.style.removeProperty('--my'); }
+        lit = card;
+      }
+      px = e.clientX; py = e.clientY;
+      if (lit && !frame) frame = requestAnimationFrame(paint);
+    }, { passive: true });
+  }
 
   // printing, or jumping straight to an anchor far down, should never leave things hidden
   function showAll() { all.forEach(function (el) { el.classList.add('is-in'); }); }

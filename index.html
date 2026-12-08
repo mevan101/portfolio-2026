@@ -62,7 +62,7 @@
    No violet, no gradient type, no glass, no floating decoration. */
 :root{
   --bg:#f7faff;--bg-2:#eef4fd;--card:#ffffff;--paper:#eef4fd;
-  --ink:#0f1b33;--ink-2:#3a4966;--ink-3:#55637e;--hair:#dde6f3;--rule:#a9bbd9;--chip:#eef4fd;--line:#0f1b33;
+  --ink:#0f1b33;--ink-2:#3a4966;--ink-3:#55637e;--hair:#dde6f3;--rule:#a9bbd9;--chip:#eef4fd;--glow:rgba(31,91,214,.07);--line:#0f1b33;
   --blue:#1f5bd6;--blue-2:#1a4ebb;--sky:#7eaef7;--ice:#d6e6ff;
   --grad:linear-gradient(90deg,#1f5bd6,#5d9cf5);
   --sky-ground:linear-gradient(180deg,#dce9ff 0%,#e9f1ff 45%,#f7faff 100%);
@@ -73,14 +73,14 @@
 }
 @media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])){
   --bg:#0b1324;--bg-2:#0f1a2f;--card:#162442;--paper:#e8f0fd;
-  --ink:#eaf0fc;--ink-2:#c3cee4;--ink-3:#9eacc8;--hair:#31446b;--rule:#4a6396;--chip:#24355a;--line:#eaf0fc;
+  --ink:#eaf0fc;--ink-2:#c3cee4;--ink-3:#9eacc8;--hair:#31446b;--rule:#4a6396;--chip:#24355a;--glow:rgba(140,188,255,.09);--line:#eaf0fc;
   --blue:#8cbcff;--blue-2:#a8ccff;--grad:linear-gradient(90deg,#5d9cf5,#a8ccff);
   --sky-ground:linear-gradient(180deg,#132a52 0%,#0f1e3d 45%,#0b1324 100%);
   --link:#8cbcff;--btn:#eaf0fc;--btn-ink:#0b1324;color-scheme:dark}
   :root:not(:has(> head > meta[name="color-scheme"][content="light"])) .evan{filter:invert(1) hue-rotate(180deg) brightness(.86);mix-blend-mode:screen}}
 :root:has(> head > meta[name="color-scheme"][content="dark"]){
   --bg:#0b1324;--bg-2:#0f1a2f;--card:#162442;--paper:#e8f0fd;
-  --ink:#eaf0fc;--ink-2:#c3cee4;--ink-3:#9eacc8;--hair:#31446b;--rule:#4a6396;--chip:#24355a;--line:#eaf0fc;
+  --ink:#eaf0fc;--ink-2:#c3cee4;--ink-3:#9eacc8;--hair:#31446b;--rule:#4a6396;--chip:#24355a;--glow:rgba(140,188,255,.09);--line:#eaf0fc;
   --blue:#8cbcff;--blue-2:#a8ccff;--grad:linear-gradient(90deg,#5d9cf5,#a8ccff);
   --sky-ground:linear-gradient(180deg,#132a52 0%,#0f1e3d 45%,#0b1324 100%);
   --link:#8cbcff;--btn:#eaf0fc;--btn-ink:#0b1324;color-scheme:dark}
@@ -99,7 +99,7 @@ ul,ol{padding:0;list-style:none}
 h1,h2,h3{text-wrap:balance;letter-spacing:-.025em;line-height:1.08;font-weight:700}
 p{text-wrap:pretty}
 a{color:var(--link);text-decoration-thickness:.08em;text-underline-offset:.2em}
-@media (hover:hover){a:hover{text-decoration-thickness:.14em}}
+@media (hover:hover) and (pointer:fine){a:hover{text-decoration-thickness:.14em}}
 :focus-visible{outline:3px solid var(--blue);outline-offset:3px;border-radius:6px}
 ::selection{background:color-mix(in srgb,var(--blue) 24%,transparent);color:var(--ink)}
 html{accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:color-mix(in srgb,var(--ink) 26%,transparent) transparent}
@@ -118,14 +118,14 @@ html{accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:color-mix(
 .logo svg{width:32px;height:32px;flex:none}
 .links{display:flex;gap:2px;margin-left:auto}
 .links a{color:var(--ink-2);text-decoration:none;font-weight:500;font-size:.95rem;padding:8px 12px;border-radius:999px;transition:background-color .2s,color .2s}
-@media (hover:hover){.links a:hover{background:var(--bg-2);color:var(--ink)}}
+@media (hover:hover) and (pointer:fine){.links a:hover{background:var(--bg-2);color:var(--ink)}}
 .links a{position:relative}
 .links a::after{content:"";position:absolute;left:12px;right:12px;bottom:3px;height:2px;border-radius:2px;background:var(--blue);transform:scaleX(0);transition:transform .35s var(--ease)}
 .links a[aria-current]{color:var(--ink)}
 .links a[aria-current]::after{transform:scaleX(1)}
 .right{display:flex;align-items:center;gap:8px}
 .ib{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:999px;background:transparent;color:var(--ink);cursor:pointer;transition:background-color .2s,scale .25s var(--ease)}
-@media (hover:hover){.ib:hover{background:var(--bg-2);scale:1.08}}
+@media (hover:hover) and (pointer:fine){.ib:hover{background:var(--bg-2);scale:1.08}}
 .ib svg{width:22px;height:22px}
 #menu{display:none}
 #theme .sun{display:none}
@@ -138,7 +138,7 @@ html{accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:color-mix(
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 24px;border-radius:999px;border:1px solid var(--hair);background:var(--card);color:var(--ink);font:600 1rem/1 inherit;text-decoration:none;transition:transform .2s var(--ease),background-color .2s,border-color .2s;touch-action:manipulation}
 .btn svg{width:20px;height:20px}
 .btn.go{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
-@media (hover:hover){.btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,var(--hair))}.btn.go:hover{background:color-mix(in srgb,var(--btn) 86%,var(--blue));border-color:color-mix(in srgb,var(--btn) 86%,var(--blue))}}
+@media (hover:hover) and (pointer:fine){.btn:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--ink) 30%,var(--hair))}.btn.go:hover{background:color-mix(in srgb,var(--btn) 86%,var(--blue));border-color:color-mix(in srgb,var(--btn) 86%,var(--blue))}}
 .btn:active{transform:translateY(0) scale(.98)}
 
 /* hero: the light blue gradient is the ground, the photo is plain */
@@ -190,6 +190,8 @@ html{accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:color-mix(
 .ill{background:var(--paper);border-radius:var(--r);padding:10px;aspect-ratio:10/7;display:grid;place-items:center}
 .ill img{width:100%;height:auto}
 .card{background:var(--card);border:1px solid var(--hair);border-radius:var(--r)}
+/* a soft spotlight follows the pointer across a card (js/reveal.js sets --mx/--my); mouse only */
+@media (hover:hover) and (pointer:fine){.card{background-image:radial-gradient(380px circle at var(--mx,-999px) var(--my,-999px),var(--glow),transparent 70%)}}
 .meta{font-size:.875rem;font-weight:600;color:var(--ink-3);letter-spacing:.01em}
 
 /* recently */
@@ -216,7 +218,7 @@ html{accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:color-mix(
 /* programs */
 .progs{display:grid;grid-template-columns:repeat(12,1fr);gap:20px}
 .prog{padding:12px;display:flex;flex-direction:column;transition:transform .3s var(--ease),border-color .3s}
-@media (hover:hover){.prog:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 35%,var(--hair))}.prog:hover .shot img{transform:scale(1.025)}}
+@media (hover:hover) and (pointer:fine){.prog:hover{transform:translateY(-2px);border-color:color-mix(in srgb,var(--blue) 35%,var(--hair))}.prog:hover .shot img{transform:scale(1.025)}}
 .prog .body{padding:14px 14px 12px;display:flex;flex-direction:column;gap:10px;flex:1}
 .prog h3{font-size:clamp(1.35rem,2.2vw,1.7rem)}
 .prog p{color:var(--ink-2)}
@@ -277,7 +279,7 @@ footer .lunch{position:absolute;right:var(--g);bottom:100%;height:92px;width:aut
 .mo .scene .frames .evan.on{animation:evan-breathe 5.5s ease-in-out .6s infinite}
 .mo #recognition .spot{transform-origin:50% 100%}
 .mo #recognition .spot.go{animation:evan-hop 1s var(--ease) .4s 2 both}
-@media (hover:hover){
+@media (hover:hover) and (pointer:fine){
   .mo .sh .spot:hover,.mo .split .side>.evan:hover,.mo footer .lunch:hover{animation:evan-hop .9s var(--ease)}
   .mo #recognition .spot:hover{animation:evan-hop .9s var(--ease) infinite}
 }
@@ -308,7 +310,7 @@ footer .lunch{position:absolute;right:var(--g);bottom:100%;height:92px;width:aut
   .more::details-content{height:0;overflow:clip;transition:height .5s var(--ease),content-visibility .5s allow-discrete}
   .more[open]::details-content{height:auto}}}
 .more summary span{font-weight:500;color:var(--ink-3);font-size:.92rem}
-@media (hover:hover){.more summary:hover{border-style:solid;background:var(--card)}}
+@media (hover:hover) and (pointer:fine){.more summary:hover{border-style:solid;background:var(--card)}}
 .more summary b{font-weight:650}.more .so,.more[open] .sc{display:none}.more[open] .so{display:inline}
 .group{padding:8px 26px 14px}
 .group>h3{font-size:.9rem;font-weight:650;color:var(--link);padding:18px 0 6px;letter-spacing:0}
@@ -358,6 +360,12 @@ footer .lunch{position:absolute;right:var(--g);bottom:100%;height:92px;width:aut
 .chips li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:4px 14px;border-radius:999px;background:var(--chip);border:1px solid var(--hair);font-weight:500;font-size:.92rem}
 .chips.tools li{background:#fff;color:#0f1b33;border:1px solid #dde6f3}
 .chips img{height:16px;width:auto}
+/* tools, dark: same pills as the rest, each icon on a small white tile so black marks stay visible */
+@media (prefers-color-scheme:dark){
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chips.tools li{background:var(--chip);color:var(--ink);border-color:var(--hair)}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .chips.tools img{background:#fff;border-radius:6px;padding:3px;box-sizing:content-box}}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chips.tools li{background:var(--chip);color:var(--ink);border-color:var(--hair)}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .chips.tools img{background:#fff;border-radius:6px;padding:3px;box-sizing:content-box}
 .kit p{color:var(--ink-2)}
 .tv-h{display:flex;align-items:baseline;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:16px}
 .tv-h h3{margin:0}
@@ -377,13 +385,35 @@ footer .lunch{position:absolute;right:var(--g);bottom:100%;height:92px;width:aut
 .panel .to a{color:#0f1b33}
 .panel .btn{background:#fff;border-color:#fff;color:#0f1b33}
 .panel .btn.go{background:#0f1b33;border-color:#0f1b33;color:#fff}
-@media (hover:hover){.panel .btn.go:hover{background:#1c2b4a;border-color:#1c2b4a}}
+@media (hover:hover) and (pointer:fine){.panel .btn.go:hover{background:#1c2b4a;border-color:#1c2b4a}}
 .panel .ill{background:#fff}
 .panel :focus-visible{outline-color:#0f1b33}
 .social{display:flex;gap:8px;margin-top:24px}
 .social a{width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:#0f1b33;background:rgba(255,255,255,.7);transition:background-color .2s,color .2s,transform .2s var(--ease)}
-@media (hover:hover){.social a:hover{background:#0f1b33;color:#fff;transform:translateY(-2px)}}
+@media (hover:hover) and (pointer:fine){.social a:hover{background:#0f1b33;color:#fff;transform:translateY(-2px)}}
 .social svg{width:20px;height:20px}
+/* contact panel, dark: the same gradient idea in deep blue, so the page doesn't end on a bright slab */
+@media (prefers-color-scheme:dark){
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .panel{background:linear-gradient(160deg,#18346a 0%,#10244b 100%);color:#eaf0fc}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .panel .msg{color:#c3cee4}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .panel .to a{color:#eaf0fc}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .panel .btn{background:transparent;border-color:rgba(234,240,252,.35);color:#eaf0fc}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .panel .btn.go{background:#eaf0fc;border-color:#eaf0fc;color:#0b1324}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .panel .ill{background:#0f1f40;border:1px solid rgba(234,240,252,.14)}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .panel :focus-visible{outline-color:#eaf0fc}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .social a{background:rgba(234,240,252,.1);color:#eaf0fc}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) #contact .evan{filter:invert(1) hue-rotate(180deg) brightness(.86);mix-blend-mode:screen}
+@media (hover:hover) and (pointer:fine){:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .panel .btn.go:hover{background:#fff;border-color:#fff}:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .panel .btn:not(.go):hover{background:rgba(234,240,252,.1)}:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .social a:hover{background:#eaf0fc;color:#0b1324}}}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel{background:linear-gradient(160deg,#18346a 0%,#10244b 100%);color:#eaf0fc}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel .msg{color:#c3cee4}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel .to a{color:#eaf0fc}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel .btn{background:transparent;border-color:rgba(234,240,252,.35);color:#eaf0fc}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel .btn.go{background:#eaf0fc;border-color:#eaf0fc;color:#0b1324}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel .ill{background:#0f1f40;border:1px solid rgba(234,240,252,.14)}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel :focus-visible{outline-color:#eaf0fc}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .social a{background:rgba(234,240,252,.1);color:#eaf0fc}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) #contact .evan{filter:invert(1) hue-rotate(180deg) brightness(.86);mix-blend-mode:screen}
+@media (hover:hover) and (pointer:fine){:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel .btn.go:hover{background:#fff;border-color:#fff}:root:has(> head > meta[name="color-scheme"][content="dark"]) .panel .btn:not(.go):hover{background:rgba(234,240,252,.1)}:root:has(> head > meta[name="color-scheme"][content="dark"]) .social a:hover{background:#eaf0fc;color:#0b1324}}
 
 footer{padding:28px 0 40px;color:var(--ink-3);font-size:.92rem}
 footer .w{position:relative;display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;justify-content:space-between;padding-top:24px}
@@ -419,9 +449,12 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   #journey .split{row-gap:0}
   #journey .side{display:contents}
   #journey .side h2,#journey .side .lede{grid-column:1}
-  #journey .scene{position:sticky;top:76px;z-index:3;max-width:none;margin:22px 0 22px;padding:10px 10px 8px;box-shadow:0 8px 24px -12px rgba(15,27,51,.25)}
-  #journey .scene .frames{aspect-ratio:auto;grid-template-rows:140px}
-  #journey .scene .frames .evan{max-height:136px;max-width:100%}
+  /* a slim sticky bar on phones: drawing and caption side by side, so it covers little of the timeline */
+  #journey .scene{position:sticky;top:72px;z-index:3;max-width:none;margin:22px 0 22px;padding:6px 14px 6px 8px;display:grid;grid-template-columns:auto 1fr;align-items:center;gap:12px;border-radius:var(--r-s);box-shadow:0 10px 24px -14px rgba(15,27,51,.35)}
+  #journey .scene .frames{aspect-ratio:auto;grid-template-rows:84px;grid-template-columns:128px}
+  #journey .scene .frames .evan{max-height:82px;max-width:100%}
+  #journey .scene .cap{margin:0;flex-direction:column;gap:0;padding:0}
+  #journey .scene .cap b{font-size:1.15rem}
   .rec{grid-template-columns:1fr}
   .stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .props .edu-c,.props .kit-c{grid-column:span 12}
@@ -454,6 +487,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 .mo .rv-h.is-in{clip-path:inset(-10% -10% -25% -10%)}
 /* the contact panel grows into place once it arrives */
 .mo .rv-grow{opacity:0;scale:.93;transition:opacity .8s var(--ease),scale 1.1s var(--ease)}
+.mo .rv-grow.is-in{opacity:1;scale:1}
 
 /* motion: the intro is GSAP; scroll pieces are native scroll-driven CSS */
 .pre .hero [data-in],.pre .portrait{visibility:hidden}
