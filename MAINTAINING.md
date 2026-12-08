@@ -90,12 +90,14 @@ Headline numbers appear in several places. Update all of them together:
   - Plain facts with real numbers.
   - No labels above headings, no "passionate", "leveraging" or "elevate" (except in the company name Elevate Pay), and no gradient text.
 - **Motion:**
-  - The hero has one entrance.
+  - The hero has one entrance, and its numbers count up to their real values (`js/motion.js`). As you scroll away, the portrait drifts up and the numbers follow more slowly.
+  - Section headings rise out of a mask. Ledes, cards, logos and Journey years fade up in a short stagger, and travel stamps land with a small tilt. Each plays once (`js/reveal.js`). To reveal something new, add its selector to the `groups` list in that file. Nothing is hidden until the script runs, so the page is complete without JS.
+  - On wide screens the three Recently cards arrive stacked like a deck and fan out into the grid as you scroll. The contact panel grows into place.
   - Photos open up as they scroll into view.
   - The Journey rail fills as you read.
   - The theme switch spreads from the toggle.
   - The character walks in, hops and swaps scenes in Journey (see below).
-  - All of it is switched off for visitors who ask their device for reduced motion. Don't add more.
+  - All of it is switched off for visitors who ask their device for reduced motion. Keep new motion to these patterns rather than inventing new ones.
 
 ## The character
 

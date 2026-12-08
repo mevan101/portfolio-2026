@@ -27,6 +27,15 @@
       .from(p, { y: 24, autoAlpha: 0, duration: 1 }, 0.15)
       .from(q('.arch img', p), { scale: 1.08, duration: 1.6, ease: 'expo.out' }, 0.15)
       .from(qa('.stats > div'), { y: 16, autoAlpha: 0, stagger: 0.06, duration: 0.8 }, 0.5);
+    /* the headline numbers count up to their real values ("7,000+" keeps its comma and plus) */
+    qa('.stats dd').forEach(function (dd, i) {
+      var m = dd.textContent.trim().match(/^([\d,]+)(.*)$/);
+      if (!m) return;
+      var end = +m[1].replace(/,/g, ''), o = { v: 0 }, tail = m[2];
+      tl.to(o, { v: end, duration: 1.5, ease: 'power2.out', onUpdate: function () {
+        dd.textContent = Math.round(o.v).toLocaleString('en-US') + tail;
+      } }, 0.55 + i * 0.06);
+    });
     release();
   }
 })();
