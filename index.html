@@ -246,7 +246,7 @@ html{accent-color:var(--blue);caret-color:var(--blue);scrollbar-color:color-mix(
 .sh .spot{justify-self:end;align-self:end;margin-bottom:-6px}
 .sh .spot .evan{height:clamp(128px,14vw,176px);width:auto}
 .sh .spot .evan.wide{height:clamp(120px,13vw,160px)}
-.split .side .evan{height:170px;width:auto;margin-top:32px}
+.split .side > .evan{height:170px;width:auto;margin-top:32px}
 .scene{aspect-ratio:auto;display:block;padding:14px 14px 12px}
 .scene .frames{display:grid;aspect-ratio:16/10;place-items:center}
 .scene .frames .evan{grid-area:1/1;width:auto;height:auto;max-width:96%;max-height:96%;opacity:0;translate:0 8px;transition:opacity .4s var(--ease),translate .5s var(--ease)}
@@ -491,6 +491,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
 
 /* motion: the intro is GSAP; scroll pieces are native scroll-driven CSS */
 .pre .hero [data-in],.pre .portrait{visibility:hidden}
+main:focus{outline:none}
 @media (prefers-reduced-motion:no-preference){
   @supports ((animation-timeline:view()) and (animation-range:entry)){
     @keyframes fill-x{from{transform:scaleX(0)}to{transform:scaleX(1)}}
@@ -543,7 +544,7 @@ footer .credit{flex-basis:100%;font-size:.85rem}
   </div>
 </header>
 
-<main id="main">
+<main id="main" tabindex="-1">
 <!-- ===== HERO: name, pitch, buttons, portrait, four headline numbers ===== -->
 <section class="hero h-card" aria-labelledby="h-name">
   <div class="w">

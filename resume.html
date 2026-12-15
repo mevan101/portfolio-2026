@@ -4,7 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; font-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; object-src 'none'">
-<meta name="color-scheme" content="light">
+<meta name="color-scheme" content="light dark">
+<script>try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.querySelector('meta[name=color-scheme]').content=t}catch(e){}</script>
 <title>Résumé – Shahriar Azad Evan, Community &amp; Program Manager</title>
 <meta name="description" content="Résumé of Shahriar Azad Evan, community and program manager in Dhaka, Bangladesh: Machine Learning Bangladesh, Cedar Initiative, GDG Dhaka, Elevate Pay, U.S. Department of State CCI scholar.">
 <meta name="author" content="Shahriar Azad Evan">
@@ -53,6 +54,19 @@ h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
 .skills b{color:var(--ink);font-weight:600}
 .list li{list-style:none;color:var(--ink-2);margin:3px 0}
 .list b{color:var(--ink);font-weight:600}
+/* dark: the surround goes dark like a PDF viewer; the paper stays white (follows the site's theme toggle) */
+@media screen and (prefers-color-scheme:dark){
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .bar{background:rgba(11,19,36,.85);border-bottom-color:#31446b}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .bar a{color:#8cbcff}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .bar .dl{background:#eaf0fc;color:#0b1324}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) body{background:#0b1324}
+:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page{box-shadow:0 0 0 1px #31446b,0 12px 40px rgba(0,0,0,.45)}}
+@media screen{
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bar{background:rgba(11,19,36,.85);border-bottom-color:#31446b}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bar a{color:#8cbcff}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .bar .dl{background:#eaf0fc;color:#0b1324}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) body{background:#0b1324}
+:root:has(> head > meta[name="color-scheme"][content="dark"]) .page{box-shadow:0 0 0 1px #31446b,0 12px 40px rgba(0,0,0,.45)}}
 @media print{
   @page{size:A4;margin:12mm 14mm 11mm}
   body{background:#fff;font-size:9.6pt;line-height:1.36;font-family:Arial,"Liberation Sans",Helvetica,sans-serif}

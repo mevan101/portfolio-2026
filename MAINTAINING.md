@@ -72,6 +72,7 @@ Headline numbers appear in several places. Update all of them together:
 **Add a logo.**
 - Trim the image tight to the mark and save it at 56px tall as `logos/web/p-name.png`.
 - Write the company name as its alt text.
+- Shrink it before committing: run SVGs through `npx svgo --multipass` and check the result still has its `viewBox`; for PNGs, keep a 256-colour version only if it looks the same, including transparent edges.
 - Note where it came from in `logos/SOURCES.md`.
 - Program partners go in the top row (`ul.t1`). Past event sponsors, supporters and companies the owner has worked with go in the second row (`ul.t2`).
 
@@ -89,7 +90,7 @@ Headline numbers appear in several places. Update all of them together:
 - **Writing:**
   - Plain facts with real numbers.
   - No labels above headings, no "passionate", "leveraging" or "elevate" (except in the company name Elevate Pay), and no gradient text.
-- **Dark mode:** colours are tokens at the top of the stylesheet, set once for light and twice for dark (the system setting and the toggle). Keep `--hair` visible against `--bg`; `--rule` is the stronger line for the Journey timeline, and `--chip` fills tag pills. The contact panel has its own deep-blue dark version.
+- **Dark mode:** colours are tokens at the top of the stylesheet, set once for light and twice for dark (the system setting and the toggle). Keep `--hair` visible against `--bg`; `--rule` is the stronger line for the Journey timeline, and `--chip` fills tag pills. The contact panel has its own deep-blue dark version. The résumé follows the same toggle on screen (dark surround, white paper); print and the PDF are always light.
 - **Motion:**
   - The hero has one entrance, and its numbers count up to their real values (`js/motion.js`). As you scroll away, the portrait drifts up and the numbers follow more slowly.
   - Section headings rise out of a mask. Ledes, cards, logos and Journey years fade up in a short stagger, and travel stamps land with a small tilt. Each plays once (`js/reveal.js`). To reveal something new, add its selector to the `groups` list in that file. Nothing is hidden until the script runs, so the page is complete without JS.
