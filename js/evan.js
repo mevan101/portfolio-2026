@@ -1,38 +1,26 @@
 /* The character drawings (illustrations/evan/, drawn in Figma).
    Journey: shows the drawing for the year being read, with its place as a caption;
-   scenes slide in from the direction you're scrolling.
-   Recognition: the hop plays once when it scrolls into view.
-   Everything else is CSS. Without this file the 2020 drawing stays in Journey. */
+   each new scene sketches itself in (js/sketch.js).
+   Without this file the 2020 drawing stays in Journey. */
 (function () {
   if (!('IntersectionObserver' in window)) return;
 
   var scene = document.querySelector('[data-evan="journey"]');
   if (scene) {
-    var frames = scene.querySelectorAll('.frames .evan');
+    // js/sketch.js may swap these <img>s for inline SVGs, so look them up fresh each time
+    var frame = function (y) { return scene.querySelector('.frames .evan[data-y="' + y + '"]'); };
     var yr = scene.querySelector('.cap b');
     var pl = scene.querySelector('.cap span');
-    var byYear = {};
-    for (var i = 0; i < frames.length; i++) byYear[frames[i].getAttribute('data-y')] = frames[i];
-    var current = frames[0];
-    var moving = !matchMedia('(prefers-reduced-motion: reduce)').matches;
+    var shown = scene.querySelector('.frames .evan.on').getAttribute('data-y');
 
     var show = function (li) {
       var y = li.querySelector('.yr').textContent.trim();
-      var next = byYear[y];
-      if (!next || next === current) return;
-      // the next scene slides in from the side you're heading toward
-      if (moving) {
-        var d = +y > +current.getAttribute('data-y') ? 1 : -1;
-        next.style.transition = 'none';
-        next.style.translate = (d * 28) + 'px 0';
-        void next.offsetWidth;
-        next.style.transition = next.style.translate = '';
-        current.style.translate = (-d * 28) + 'px 0';
-      }
-      next.style.translate = '';
-      current.classList.remove('on');
+      var next = frame(y), current = frame(shown);
+      if (!next || y === shown) return;
+      if (current) current.classList.remove('on');
       next.classList.add('on');
-      current = next;
+      if (window.sketchRedraw) window.sketchRedraw(next);
+      shown = y;
       if (yr) yr.textContent = y;
       var p = li.querySelector('.pl');
       if (pl && p) pl.textContent = p.textContent;
@@ -55,11 +43,4 @@
     }).observe(document.getElementById('journey'));
   }
 
-  var hop = document.querySelector('#recognition .spot');
-  if (hop) {
-    var once = new IntersectionObserver(function (entries) {
-      if (entries[0].isIntersecting) { hop.classList.add('go'); once.disconnect(); }
-    }, { threshold: 0.6 });
-    once.observe(hop);
-  }
 })();

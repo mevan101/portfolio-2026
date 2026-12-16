@@ -90,39 +90,39 @@ Headline numbers appear in several places. Update all of them together:
 - **Writing:**
   - Plain facts with real numbers.
   - No labels above headings, no "passionate", "leveraging" or "elevate" (except in the company name Elevate Pay), and no gradient text.
-- **Dark mode:** colours are tokens at the top of the stylesheet, set once for light and twice for dark (the system setting and the toggle). Keep `--hair` visible against `--bg`; `--rule` is the stronger line for the Journey timeline, and `--chip` fills tag pills. The contact panel has its own deep-blue dark version. The résumé follows the same toggle on screen (dark surround, white paper); print and the PDF are always light.
+- **Look:** navy ink on a cool white page, Instrument Serif for the name, section headings and big numbers (`fonts/`), Google Sans Flex for everything else, one blue for links and the Journey rail, and a single red dot as the mark (also `favicon.svg` and `apple-touch-icon.png`). The blue gradient appears once, on the contact panel. The hero portrait is a print with a caption. Corners are small (`--r`, `--r-s`) and buttons are not pills.
+- **Colours and dark mode:** every colour is a token at the top of the stylesheet, set once for light and twice for dark (the system setting and the toggle). Components only use tokens, so never add a dark-only rule to a component; change the token instead. Keep `--hair` visible against `--bg`; `--rule` is the stronger line, `--chip` fills tags, `--tile` sits behind logos (light in both themes, so dark logos stay readable), and the `--panel-*` tokens colour the contact panel. The résumé and 404 page copy the same values. The résumé follows the toggle on screen (dark surround, white paper); print and the PDF are always light.
 - **Motion:**
   - The hero has one entrance, and its numbers count up to their real values (`js/motion.js`). As you scroll away, the portrait drifts up and the numbers follow more slowly.
   - Section headings rise out of a mask. Ledes, cards, logos and Journey years fade up in a short stagger, and travel stamps land with a small tilt. Each plays once (`js/reveal.js`). To reveal something new, add its selector to the `groups` list in that file. Nothing is hidden until the script runs, so the page is complete without JS.
   - On wide screens the three Recently cards arrive stacked like a deck and fan out into the grid as you scroll. The contact panel grows into place when it arrives.
-  - With a mouse, a soft spotlight follows the pointer across whichever card it is on (`js/reveal.js`).
   - Photos open up as they scroll into view.
   - The Journey rail fills as you read.
   - The theme switch spreads from the toggle.
-  - The character walks in, hops and swaps scenes in Journey (see below).
+  - The drawings sketch themselves in (see below).
   - All of it is switched off for visitors who ask their device for reduced motion. Keep new motion to these patterns rather than inventing new ones.
 
 ## The character
 
-The drawings of the owner are Notion-style illustrations made in Figma, one SVG per pose in `illustrations/evan/`. They are plain images, so you can swap one by replacing its file.
+The drawings of the owner are Notion-style illustrations made in Figma, one SVG per pose in `illustrations/evan/`. They are written in the page as plain images, so you can swap one by replacing its file; `js/sketch.js` then turns each into inline SVG as it nears the screen.
 
 | Where | File |
 |---|---|
-| Recently (walks in with a step when it comes into view) | `evan-walk.svg` |
+| Recently | `evan-walk.svg` |
 | Programs | `evan-present.svg` |
 | Journey, one per year | `evan-j2020.svg` to `evan-j2026.svg` |
 | Experience | `evan-laptop.svg` |
-| Recognition (hops when it comes into view) | `evan-hop.svg` |
+| Recognition | `evan-hop.svg` |
 | Background | `evan-read.svg` |
-| Contact (sways as the panel arrives, hops while you point at "Email me") | `evan-hello.svg`, `evan-hop.svg` |
+| Contact (hops while you point at "Email me") | `evan-hello.svg`, `evan-hop.svg` |
 | Footer | `evan-eat.svg` |
 | 404 page | `evan-lost.svg` |
 
-- **Journey:** `js/evan.js` shows the drawing for the year being read and puts its place under it. When you add a year, add `evan-jYEAR.svg` and a matching `<img data-y="YEAR">` inside `.frames` in `#journey`.
-- **New drawings:** export the frame from Figma as SVG into `illustrations/evan/`, then run `node scripts/evan-svg.cjs`. It removes the white backdrop, crops to the drawing and sets the ink to the site's navy. Copy the size it prints into the `width` and `height` of the `<img>`.
-- **Dark mode:** the same files are inverted with CSS, so there is nothing to export twice. The inversion is toned down slightly (`brightness(.86)`) so filled shapes don't glare.
-- **Motion:** each drawing pops in once when it comes into view, then breathes slowly, and hops when you point at it. Journey scenes slide in from the direction you're scrolling. The arrivals are listed in `js/reveal.js`; the styles sit under "character motion" in `index.html`.
-- **Reduced motion:** the drawings stay still.
+- **Journey:** `js/evan.js` shows the drawing for the year being read, sketches it in, and puts its place under it. When you add a year, add `evan-jYEAR.svg` and a matching `<img data-y="YEAR">` inside `.frames` in `#journey`.
+- **New drawings:** export the frame from Figma as SVG into `illustrations/evan/`, then run `node scripts/evan-svg.cjs`. It removes the white backdrop, crops to the drawing and sets the ink to `#0f1b33`. Keep to the four colours the stylesheet recolours: `#0f1b33` and `white`, as fill or stroke. Copy the size it prints into the `width` and `height` of the `<img>`.
+- **Colour:** once inline, ink takes `--line` and white takes `--sheet` (the paper behind the drawing), so dark mode redraws them in light ink with nothing exported twice. If the script can't run, the image is multiplied onto light pages and inverted on dark ones (`--evan-filter`).
+- **Motion:** when a drawing comes into view its lines draw themselves in order and the ink fills settle in after (`js/sketch.js`; styles under "sketch-in" in `index.html`). Each Journey year sketches in as you reach it. With a mouse, pointing at a section drawing sketches it again. Nothing else moves them.
+- **Reduced motion:** the drawings are inline and recoloured but simply there, with no drawing.
 
 ## Deploying
 
