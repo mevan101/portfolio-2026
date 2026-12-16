@@ -67,3 +67,18 @@ Preneur Lab, #IAmRemarkable, AngelHack wordmark) disappear on navy; use a light 
 ## AppLink (Dec 2026)
 
 - `partners/mlbangladesh/applink.png`: from the mlbangladesh.org supporters strip (https://mlbangladesh.org/media/13928e17-d3e1-413d-86ec-9280f0582168.png). `web/p-applink.png` is the trimmed copy, 56px tall.
+
+## Web copies refreshed (Dec 2026)
+
+Replaced blurry or badly cropped files in `web/` with better sources:
+
+- p-elevenlabs.svg: Iconify `logos` set 1.2.21 (elevenlabs wordmark). Replaces the PNG.
+- p-firecrawl.svg: svgl (firecrawl-wordmark). Replaces the PNG.
+- p-gemini.svg: Lobe Icons static SVG 1.107.0, gemini-color mark plus gemini-text, set in #1f1f1f. Replaces the PNG.
+- p-featherless.svg: Lobe Icons static SVG 1.107.0, featherless mark (recoloured #1f1f1f) plus featherless-text. Replaces the PNG.
+- cica.png: Wikimedia Commons 500px render of the CICA logo SVG, trimmed. Fixes the stray line and clipped ring.
+- p-herwill.png: regenerated from the 1653px original in partners/ (was faint).
+- dhaka-tribune.png: cropped from press/dhaka-tribune.png to the wordmark only (tagline dropped; unreadable at display size).
+- kirkwood, sarc, ysali, google-crowdsource, awareness360, t-microsoft-project: re-exported from the larger originals in this folder at about 3x display size.
+
+No better source was found for CCI, EMK Center, Preneur Lab or the small sponsor marks; their published files are the size used here.
