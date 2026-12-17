@@ -20,6 +20,7 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preload" href="fonts/google-sans-flex.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/caveat.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preconnect" href="https://zhqzscggtcjmtjvmmktp.supabase.co">
 <link rel="preconnect" href="https://mlbangladesh.org">
@@ -65,7 +66,7 @@
    Every colour is a token here; dark mode only swaps tokens, so no component needs its own dark rule.
    Drawings (illustrations/evan/) take --line and --sheet, so they are redrawn in the page's colours, never inverted. */
 :root{
-  --bg:#f6f8fc;--bg-2:#ecf1f9;--card:#ffffff;--paper:#eef3fb;
+  --bg:#f6f8fc;--edge:#0d1830;--drop:#0d1830;--grid:rgba(31,91,214,.075);--hl:#ffe17a;--bg-2:#ecf1f9;--card:#ffffff;--paper:#eef3fb;
   --ink:#0d1830;--ink-2:#3b4863;--ink-3:#57647e;--hair:#dce4f0;--rule:#a9b8d3;--chip:#eef3fb;--line:#0d1830;--sheet:var(--bg);
   --blue:#1f5bd6;--link:#1a52c4;--red:#d8432e;--on-blue:#ffffff;--grad:linear-gradient(90deg,#1f5bd6,#5d9cf5);--ice:#e1e9f6;
   --tile:#ffffff;--tile-hair:#dce4f0;--icon-bg:transparent;--icon-pad:0px;
@@ -77,8 +78,8 @@
   --ease:cubic-bezier(.22,1,.36,1);
   color-scheme:light;
 }
-@media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])){--bg:#0b0f17;--bg-2:#10151f;--card:#151b27;--paper:#1a2130;--ink:#eef2fa;--ink-2:#cad3e3;--ink-3:#a0acc2;--hair:#2b3447;--rule:#4a5873;--chip:#1e2636;--line:#e6ecf7;--sheet:var(--bg);--blue:#7fb0ff;--link:#8fbaff;--red:#ff6b57;--on-blue:#0b1020;--grad:linear-gradient(90deg,#3b78ea,#8fbaff);--ice:#1e2636;--tile:#e8edf6;--tile-hair:transparent;--icon-bg:#e8edf6;--icon-pad:3px;--panel:linear-gradient(150deg,#173a86 0%,#122c66 100%);--panel-solid:#122c66;--panel-ink:#f2f6fd;--panel-ink-2:#cdd9f2;--panel-hair:rgba(242,246,253,.28);--panel-ill:#0e1f47;--panel-line:#e6ecf7;--btn:#eef2fa;--btn-ink:#0b0f17;--shade:rgba(0,0,0,.55);--evan-filter:invert(1) hue-rotate(180deg) brightness(.92);--evan-blend:screen;color-scheme:dark}}
-:root:has(> head > meta[name="color-scheme"][content="dark"]){--bg:#0b0f17;--bg-2:#10151f;--card:#151b27;--paper:#1a2130;--ink:#eef2fa;--ink-2:#cad3e3;--ink-3:#a0acc2;--hair:#2b3447;--rule:#4a5873;--chip:#1e2636;--line:#e6ecf7;--sheet:var(--bg);--blue:#7fb0ff;--link:#8fbaff;--red:#ff6b57;--on-blue:#0b1020;--grad:linear-gradient(90deg,#3b78ea,#8fbaff);--ice:#1e2636;--tile:#e8edf6;--tile-hair:transparent;--icon-bg:#e8edf6;--icon-pad:3px;--panel:linear-gradient(150deg,#173a86 0%,#122c66 100%);--panel-solid:#122c66;--panel-ink:#f2f6fd;--panel-ink-2:#cdd9f2;--panel-hair:rgba(242,246,253,.28);--panel-ill:#0e1f47;--panel-line:#e6ecf7;--btn:#eef2fa;--btn-ink:#0b0f17;--shade:rgba(0,0,0,.55);--evan-filter:invert(1) hue-rotate(180deg) brightness(.92);--evan-blend:screen;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])){--bg:#0b0f17;--edge:#3d4a66;--drop:#000;--grid:rgba(143,186,255,.06);--hl:rgba(79,132,255,.42);--bg-2:#10151f;--card:#151b27;--paper:#1a2130;--ink:#eef2fa;--ink-2:#cad3e3;--ink-3:#a0acc2;--hair:#2b3447;--rule:#4a5873;--chip:#1e2636;--line:#e6ecf7;--sheet:var(--bg);--blue:#7fb0ff;--link:#8fbaff;--red:#ff6b57;--on-blue:#0b1020;--grad:linear-gradient(90deg,#3b78ea,#8fbaff);--ice:#1e2636;--tile:#e8edf6;--tile-hair:transparent;--icon-bg:#e8edf6;--icon-pad:3px;--panel:linear-gradient(150deg,#173a86 0%,#122c66 100%);--panel-solid:#122c66;--panel-ink:#f2f6fd;--panel-ink-2:#cdd9f2;--panel-hair:rgba(242,246,253,.28);--panel-ill:#0e1f47;--panel-line:#e6ecf7;--btn:#eef2fa;--btn-ink:#0b0f17;--shade:rgba(0,0,0,.55);--evan-filter:invert(1) hue-rotate(180deg) brightness(.92);--evan-blend:screen;color-scheme:dark}}
+:root:has(> head > meta[name="color-scheme"][content="dark"]){--bg:#0b0f17;--edge:#3d4a66;--drop:#000;--grid:rgba(143,186,255,.06);--hl:rgba(79,132,255,.42);--bg-2:#10151f;--card:#151b27;--paper:#1a2130;--ink:#eef2fa;--ink-2:#cad3e3;--ink-3:#a0acc2;--hair:#2b3447;--rule:#4a5873;--chip:#1e2636;--line:#e6ecf7;--sheet:var(--bg);--blue:#7fb0ff;--link:#8fbaff;--red:#ff6b57;--on-blue:#0b1020;--grad:linear-gradient(90deg,#3b78ea,#8fbaff);--ice:#1e2636;--tile:#e8edf6;--tile-hair:transparent;--icon-bg:#e8edf6;--icon-pad:3px;--panel:linear-gradient(150deg,#173a86 0%,#122c66 100%);--panel-solid:#122c66;--panel-ink:#f2f6fd;--panel-ink-2:#cdd9f2;--panel-hair:rgba(242,246,253,.28);--panel-ill:#0e1f47;--panel-line:#e6ecf7;--btn:#eef2fa;--btn-ink:#0b0f17;--shade:rgba(0,0,0,.55);--evan-filter:invert(1) hue-rotate(180deg) brightness(.92);--evan-blend:screen;color-scheme:dark}
 
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:84px}
@@ -481,6 +482,34 @@ main:focus{outline:none}
 }
 @media (prefers-reduced-motion:reduce){.log .rail{transform:none}}
 @media print{.bar,.partners,.fx,.ill,.more summary{display:none!important}.more>.group{display:block}.card,.log li>div{break-inside:avoid}}
+
+/* ===== Sketchbook layer: graph paper, section tags, highlighter, ink outlines, handwriting ===== */
+@font-face{font-family:"Caveat";src:url(fonts/caveat.woff2) format("woff2");font-weight:400 700;font-display:swap}
+body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+.s.tint{background-color:var(--bg-2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px}
+.tag{display:inline-flex;align-items:center;gap:9px;margin:0 0 18px;padding:5px 13px 5px 11px;border:1.5px solid var(--edge);border-radius:999px;background:var(--card);box-shadow:2px 2px 0 var(--drop);font:500 .72rem/1 ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-2)}
+.tag i{width:8px;height:8px;border-radius:50%;background:var(--red);box-shadow:0 0 0 1.5px var(--edge)}
+.panel .tag{background:transparent;border-color:var(--panel-hair);box-shadow:none;color:var(--panel-ink-2)}
+.hl{background:linear-gradient(176deg,transparent 56%,var(--hl) 56%,var(--hl) 90%,transparent 90%);padding:0 .08em;margin:0 -.08em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.panel .hl{background:none;text-decoration:underline wavy var(--red);text-decoration-thickness:3px;text-underline-offset:.16em}
+.hand{font-family:"Caveat",cursive;font-weight:500;font-size:1.45rem;line-height:1.1;color:var(--blue);margin:0}
+.hand.hi{font-size:clamp(1.5rem,2.4vw,1.9rem);margin:0 0 4px;transform:rotate(-2deg);transform-origin:0 100%}
+.hand.aside{margin-top:18px;transform:rotate(-1.5deg);transform-origin:0 0;color:var(--ink-3)}
+.portrait figcaption{font-family:"Caveat",cursive;font-style:normal;font-size:1.6rem;font-weight:500;color:var(--ink-2);padding:8px 4px 10px}
+.card{border:1.5px solid var(--edge);box-shadow:5px 5px 0 var(--drop)}
+.btn{border-width:1.5px;border-color:var(--edge);box-shadow:3px 3px 0 var(--drop);transition:transform .15s var(--ease),box-shadow .15s var(--ease),background-color .2s}
+.btn:hover{transform:translate(-1px,-1px);border-color:var(--edge);box-shadow:4px 4px 0 var(--drop)}
+.btn:active{transform:translate(2px,2px);box-shadow:1px 1px 0 var(--drop)}
+.btn.go{border-color:var(--edge);box-shadow:3px 3px 0 var(--blue)}
+.btn.go:hover{box-shadow:4px 4px 0 var(--blue)}
+.btn.go:active{box-shadow:1px 1px 0 var(--blue)}
+.ctas{padding-right:4px}
+.panel .btn{border-color:var(--panel-ink);box-shadow:3px 3px 0 rgba(4,10,32,.5)}
+.panel .btn:hover{box-shadow:4px 4px 0 rgba(4,10,32,.5)}
+.panel .btn:active{box-shadow:1px 1px 0 rgba(4,10,32,.5)}
+.panel{border:1.5px solid var(--edge);box-shadow:6px 6px 0 var(--drop)}
+.arch img{border:1.5px solid var(--edge)}
+@media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transform:none}}
 </style>
 </head>
 <body>
@@ -506,6 +535,7 @@ main:focus{outline:none}
   <div class="w">
     <div class="hero-grid">
       <div>
+        <p class="hand hi" aria-hidden="true">hey there, I’m Evan 👋</p>
         <h1 class="name p-name" id="h-name"><span>Shahriar</span> <span class="o">Azad Evan</span></h1>
         <p class="role" data-in><span class="p-job-title">Community &amp; Program Manager</span> <span class="nw">based in <span class="p-locality">Dhaka</span>, <span class="p-country-name">Bangladesh</span>.</span></p>
         <p class="pitch p-note" data-in>I run free hackathons, Kaggle competitions and AI workshops for students across Bangladesh. In 2026: <b>15 hackathons in five cities</b> with MLH, Google for Developers and the Gemma team, through <a href="https://mlbangladesh.org" target="_blank" rel="noopener">Machine Learning Bangladesh</a>, the <b>7,000+ member</b> AI community I lead.</p>
@@ -545,7 +575,8 @@ main:focus{outline:none}
   <div class="w">
     <div class="sh">
       <div>
-        <h2 id="h-now">Recently</h2>
+        <p class="tag" aria-hidden="true"><i></i>01 · Recently</p>
+        <h2 id="h-now"><span class="hl">Recently</span></h2>
         <p class="lede">Hacktoberfest in three cities, a delegate seat in Moscow and a State Department leadership program in Colombo.</p>
       </div>
       <div class="spot" aria-hidden="true"><img class="evan" src="illustrations/evan/evan-walk.svg" alt="" width="267" height="450" loading="lazy" decoding="async"></div>
@@ -584,8 +615,10 @@ main:focus{outline:none}
   <div class="w">
     <div class="sh">
       <div>
-        <h2 id="h-work">Programs</h2>
+        <p class="tag" aria-hidden="true"><i></i>02 · Programs</p>
+        <h2 id="h-work"><span class="hl">Programs</span></h2>
         <p class="lede">Hackathons, Kaggle competitions and a nonprofit, with the numbers each one produced. Most were run by volunteers and free to enter.</p>
+        <p class="hand aside" aria-hidden="true">every card links to the proof ↓</p>
       </div>
       <div class="spot" aria-hidden="true"><img class="evan" src="illustrations/evan/evan-present.svg" alt="" width="402" height="402" loading="lazy" decoding="async"></div>
     </div>
@@ -661,8 +694,10 @@ main:focus{outline:none}
 <section class="s tint" id="journey" aria-labelledby="h-journey">
   <div class="w split">
     <div class="side">
-      <h2 id="h-journey">Journey</h2>
+      <p class="tag" aria-hidden="true"><i></i>03 · Journey</p>
+        <h2 id="h-journey"><span class="hl">Journey</span></h2>
       <p class="lede" style="color:var(--ink-2);margin-top:14px">From one district in Rangpur to national programs, and from Dhaka to Iowa and back.</p>
+      <p class="hand aside" aria-hidden="true">scroll slowly, the drawing keeps up ↓</p>
       <div class="ill scene" data-evan="journey" aria-hidden="true"><div class="frames">
         <img class="evan on" data-y="2020" src="illustrations/evan/evan-j2020.svg" alt="" width="693" height="438" loading="lazy" decoding="async">
         <img class="evan" data-y="2021" src="illustrations/evan/evan-j2021.svg" alt="" width="621" height="376" loading="lazy" decoding="async">
@@ -689,7 +724,8 @@ main:focus{outline:none}
 <section class="s" id="experience" aria-labelledby="h-exp">
   <div class="w split">
     <div class="side">
-      <h2 id="h-exp">Experience</h2>
+      <p class="tag" aria-hidden="true"><i></i>04 · Experience</p>
+        <h2 id="h-exp"><span class="hl">Experience</span></h2>
       <p class="lede" style="color:var(--ink-2);margin-top:14px">Community work first, alongside roles at a YC-backed fintech, a stealth startup, the American Red Cross and an Iowa economic alliance.</p>
       <img class="evan" src="illustrations/evan/evan-laptop.svg" alt="" width="372" height="383" loading="lazy" decoding="async">
     </div>
@@ -740,7 +776,8 @@ main:focus{outline:none}
   <div class="w">
     <div class="sh">
       <div>
-        <h2 id="h-rec">Recognition</h2>
+        <p class="tag" aria-hidden="true"><i></i>05 · Recognition</p>
+        <h2 id="h-rec"><span class="hl">Recognition</span></h2>
         <p class="lede">Scholarships, leadership honours, and press for the programs I've run.</p>
       </div>
       <div class="spot" aria-hidden="true"><img class="evan hop" src="illustrations/evan/evan-hop.svg" alt="" width="247" height="432" loading="lazy" decoding="async"></div>
@@ -777,7 +814,8 @@ main:focus{outline:none}
   <div class="w">
     <div class="sh">
       <div>
-        <h2 id="h-bg">Background</h2>
+        <p class="tag" aria-hidden="true"><i></i>06 · Background</p>
+        <h2 id="h-bg"><span class="hl">Background</span></h2>
         <p class="lede">Computer science in Dhaka, project management in Iowa, and eight countries since 2022.</p>
       </div>
       <div class="spot" aria-hidden="true"><img class="evan" src="illustrations/evan/evan-read.svg" alt="" width="381" height="356" loading="lazy" decoding="async"></div>
@@ -810,7 +848,8 @@ main:focus{outline:none}
   <div class="w">
     <div class="panel">
       <div>
-        <h2 id="h-contact">Partnerships, sponsors and talks</h2>
+        <p class="tag" aria-hidden="true"><i></i>07 · Contact</p>
+        <h2 id="h-contact">Partnerships, sponsors and <span class="hl">talks</span></h2>
         <p class="msg">Planning a hackathon, sponsoring a student program or looking for a speaker on AI communities in Bangladesh? Email is the fastest way to reach me.</p>
         <div class="ctas">
           <a class="btn go" href="mailto:shahriar@sarc.edu.bd">Email me</a>

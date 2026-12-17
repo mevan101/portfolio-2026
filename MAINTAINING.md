@@ -137,3 +137,13 @@ python3 -m http.server 8000
 Then open http://localhost:8000.
 
 Files listed in `_config.yml` under `exclude` are not published. These include this guide, `scripts/`, `PRODUCT.md` and the original logo downloads.
+
+## Sketchbook layer
+
+A light notebook kit sits on top of the blue palette (CSS block "Sketchbook layer" at the end of the inline styles):
+
+- Graph paper on `body` and `.s.tint` using the `--grid` token.
+- Each section starts with `<p class="tag" aria-hidden="true"><i></i>NN · Name</p>`. Renumber the tags if you add or reorder sections.
+- Highlight one word in a heading with `<span class="hl">`, coloured by the `--hl` token. Inside the contact panel it shows as a wavy red underline instead.
+- Handwritten notes use `<p class="hand aside" aria-hidden="true">` in Caveat (fonts/caveat.woff2, OFL, see fonts/LICENSE-caveat.txt). Keep notes few and true, because they are decoration and screen readers skip them.
+- Cards, buttons and the contact panel have an ink outline (`--edge`) and a hard offset shadow (`--drop`). The primary button's shadow is `--blue`.
