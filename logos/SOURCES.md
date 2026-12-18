@@ -82,3 +82,8 @@ Replaced blurry or badly cropped files in `web/` with better sources:
 - kirkwood, sarc, ysali, google-crowdsource, awareness360, t-microsoft-project: re-exported from the larger originals in this folder at about 3x display size.
 
 No better source was found for CCI, EMK Center, Preneur Lab or the small sponsor marks; their published files are the size used here.
+
+## Dec 2026, round two
+
+- uiu.svg: the official UIU monogram (crest) vector from English Wikipedia, File:United_International_University_Monogram.svg. Replaces the soft uiu.png wordmark lockup.
+- cci.svg: a vector redraw of the Community College Initiative emblem (three swooshes reading Education, Community, Understanding), traced from programs/cci.png. No published file larger than 80px could be found, so this redraw is the crisp version. The original stays in programs/ for reference.
