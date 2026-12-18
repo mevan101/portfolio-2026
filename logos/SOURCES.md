@@ -86,4 +86,4 @@ No better source was found for CCI, EMK Center, Preneur Lab or the small sponsor
 ## Dec 2026, round two
 
 - uiu.svg: the official UIU monogram (crest) vector from English Wikipedia, File:United_International_University_Monogram.svg. Replaces the soft uiu.png wordmark lockup.
-- cci.svg: a vector redraw of the Community College Initiative emblem (three swooshes reading Education, Community, Understanding), traced from programs/cci.png. No published file larger than 80px could be found, so this redraw is the crisp version. The original stays in programs/ for reference.
+- cci.svg: a vector redraw of the full Community College Initiative emblem (three interlaced orbits reading Education, Community, Understanding), matched to the uncropped emblem in the BCTC CCI lockup (bluegrass.kctcs.edu ccip-logo.png). No published file larger than 80px exists, so this redraw is the crisp version.
