@@ -93,13 +93,14 @@ Headline numbers appear in several places. Update all of them together:
 - **Look:** navy ink on a cool white page, Instrument Serif for the name, section headings and big numbers (`fonts/`), Google Sans Flex for everything else, one blue for links and the Journey rail, and a single red dot as the mark (also `favicon.svg` and `apple-touch-icon.png`). The blue gradient appears once, on the contact panel. The hero portrait is a print with a caption. Corners are small (`--r`, `--r-s`) and buttons are not pills.
 - **Colours and dark mode:** every colour is a token at the top of the stylesheet, set once for light and twice for dark (the system setting and the toggle). Components only use tokens, so never add a dark-only rule to a component; change the token instead. Keep `--hair` visible against `--bg`; `--rule` is the stronger line, `--chip` fills tags, `--tile` sits behind logos (light in both themes, so dark logos stay readable), and the `--panel-*` tokens colour the contact panel. The résumé and 404 page copy the same values. The résumé follows the toggle on screen (dark surround, white paper); print and the PDF are always light.
 - **Motion:**
-  - The hero has one entrance, and its numbers count up to their real values (`js/motion.js`). As you scroll away, the portrait drifts up and the numbers follow more slowly.
+  - The hero has one entrance, written in plain CSS ("hero entrance" in `index.html`) so nothing waits on a script; its numbers count up to their real values (`js/motion.js`, no libraries). As you scroll away, the portrait drifts up and the numbers follow more slowly.
   - Section headings rise out of a mask. Ledes, cards, logos and Journey years fade up in a short stagger, and travel stamps land with a small tilt. Each plays once (`js/reveal.js`). To reveal something new, add its selector to the `groups` list in that file. Nothing is hidden until the script runs, so the page is complete without JS.
-  - On wide screens the three Recently cards arrive stacked like a deck and fan out into the grid as you scroll. The contact panel grows into place when it arrives.
-  - Photos open up as they scroll into view.
+  - The contact panel grows into place when it arrives.
+  - Photos settle (a slight zoom-out) as they scroll into view.
   - The Journey rail fills as you read.
   - The theme switch spreads from the toggle.
   - The drawings sketch themselves in (see below).
+  - Avoid scroll-scrubbed effects that leave content tilted or faded while someone is reading it, and avoid animating clip-path on large images (it repaints every frame).
   - All of it is switched off for visitors who ask their device for reduced motion. Keep new motion to these patterns rather than inventing new ones.
 
 ## The character
@@ -147,3 +148,15 @@ A light notebook kit sits on top of the blue palette (CSS block "Sketchbook laye
 - Highlight one word in a heading with `<span class="hl">`, coloured by the `--hl` token. Inside the contact panel it shows as a wavy red underline instead.
 - Handwritten notes use `<p class="hand aside" aria-hidden="true">` in Caveat (fonts/caveat.woff2, OFL, see fonts/LICENSE-caveat.txt). Keep notes few and true, because they are decoration and screen readers skip them.
 - Cards, buttons and the contact panel have an ink outline (`--edge`) and a hard offset shadow (`--drop`). The primary button's shadow is `--blue`.
+
+## Screen sizes and speed
+
+- **Tested sizes:** 320 to 2560 wide, plus landscape phones (740x360, 844x390). Nothing may scroll sideways at any of them.
+- **Hero layout:** two columns from 700px up, so tablets and landscape phones keep the portrait beside the name. It stacks below 700px. Short landscape screens get a smaller portrait and name.
+- **Big monitors:** from 1680px and 2200px the type and content width step up, rather than leaving a small column in the middle.
+- **Speed:**
+  - No JS libraries. All scripts are `defer`.
+  - Logo PNGs are palette-quantized, and SVGs run through svgo.
+  - The Hacktoberfest photo is self-hosted at 800 and 1280px (`photos/`).
+  - Supabase photos get a 560px `srcset` variant.
+  - `fonts/caveat.woff2` is a single weight (500), subset to Latin. Rebuild it from the full font with fontTools `varLib.instancer` and then `pyftsubset` if a note ever needs other characters.

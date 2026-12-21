@@ -2,8 +2,7 @@
    Section headings rise out of a mask; ledes, cards, Journey years, logos and travel
    stamps fade up in a short stagger the first time they come into view. Each plays once.
    The character drawings sketch themselves in (js/sketch.js).
-   Scrubbed effects (the Recently deck, the hero receding)
-   are CSS scroll-driven animations in the stylesheet.
+   The one scrubbed effect (the hero receding) is a CSS scroll-driven animation in the stylesheet.
    Content is hidden only after this script runs, so without JS (or with reduced motion)
    the page is complete and still. */
 (function () {
@@ -11,16 +10,13 @@
   if (matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var root = document.documentElement;
-  // The Recently cards fan out with the scroll instead, where the browser can do that.
-  var deck = window.CSS && CSS.supports('animation-timeline: view()') && matchMedia('(min-width: 981px)').matches;
-
   // [selector, reveal style, stagger step in ms]
   var groups = [
     ['main .s h2', 'rv-h'],
     ['main .s .lede', 'rv'],
     ['.partners .tier > p', 'rv'],
     ['.partners li', 'rv', 30],
-    [deck ? null : '.now > .card', 'rv', 70],
+    ['.now > .card', 'rv', 70],
     ['.progs > .card', 'rv', 70],
     ['#journey .log li', 'rv-x'],
     ['#experience .groups > *', 'rv', 70],

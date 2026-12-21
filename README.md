@@ -2,7 +2,7 @@
 
 Personal site and résumé of Shahriar Azad Evan, served at https://msaevan.com via GitHub Pages.
 
-- `index.html`: the portfolio. Hand-written HTML/CSS with a little vanilla JS (theme toggle, section marker in the nav). The hero entrance uses GSAP; scroll effects use native CSS scroll-driven animations where supported, and all motion switches off for reduced-motion users. All content is in the HTML without JS.
+- `index.html`: the portfolio. Hand-written HTML/CSS with a little vanilla JS (theme toggle, section marker in the nav). The hero entrance is plain CSS; scroll effects use native CSS scroll-driven animations where supported, and all motion switches off for reduced-motion users. All content is in the HTML without JS.
 - `resume.html`: single-column, ATS-friendly résumé. `node scripts/build-resume-pdf.cjs` rebuilds `resume.pdf` (2 pages, A4, tagged text).
 - `fonts/google-sans-flex.woff2`: Google Sans Flex, the site typeface (SIL OFL, see `fonts/LICENSE.txt`).
 - SEO: JSON-LD (ProfilePage + Person), Open Graph/Twitter cards (`og-card.png`), `sitemap.xml`, `robots.txt`, `404.html`.

@@ -55,7 +55,7 @@
 "subjectOf":[{"@type":"NewsArticle","url":"https://www.dhakatribune.com/bangladesh/foreign-affairs/422008/a-new-chapter-in-bangladesh%E2%80%93russia-digital"},{"@type":"WebPage","url":"https://mlbangladesh.org/team"},{"@type":"NewsArticle","url":"https://www.tbsnews.net/bangladesh/bangladeshi-youth-wins-top-spot-cica-artificial-intelligence-art-competition-1284891"}]}
 ]}
 </script>
-<script>document.documentElement.classList.add('js');try{if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.documentElement.classList.add('pre');setTimeout(function(){document.documentElement.classList.remove('pre')},2500)}}catch(e){}try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.querySelector('meta[name=color-scheme]').content=t}catch(e){}</script>
+<script>document.documentElement.classList.add('js');try{var t=localStorage.getItem('theme');if(t==='light'||t==='dark')document.querySelector('meta[name=color-scheme]').content=t}catch(e){}</script>
 <style>
 @font-face{font-family:"Google Sans Flex";src:url(fonts/google-sans-flex.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 @font-face{font-family:"Instrument Serif";src:url(fonts/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -388,8 +388,9 @@ footer a{color:var(--ink-2)}
   .bar.open .links{display:flex}
   .links a{padding:12px 4px;font-size:1.05rem;border-radius:0}
   .right{margin-left:auto}
-  .hero-grid{grid-template-columns:1fr}
-  .portrait{justify-self:start;max-width:420px;margin-top:8px}
+  /* tablets and landscape phones keep the portrait beside the name; it stacks below 700px */
+  .hero-grid{grid-template-columns:minmax(0,1.35fr) minmax(0,.65fr);gap:clamp(24px,4vw,40px)}
+  .portrait{max-width:300px}
   .stats{grid-template-columns:repeat(2,1fr)}
   .stats div:nth-child(3){padding-left:0;border-left:0}
   .stats div:nth-child(n+3){border-top:1px solid color-mix(in srgb,var(--ink) 14%,transparent);margin-top:22px}
@@ -419,6 +420,12 @@ footer a{color:var(--ink-2)}
   .panel{grid-template-columns:1fr}
   .panel .ill{max-width:420px}
 }
+@media (max-width:699px){.hero-grid{grid-template-columns:1fr}.portrait{justify-self:start;max-width:400px;margin-top:8px}}
+/* big monitors: scale the whole page up a step instead of leaving a small island in the middle */
+@media (min-width:1680px){html{font-size:112.5%}:root{--w:1320px}}
+@media (min-width:2200px){html{font-size:125%}:root{--w:1480px}}
+/* landscape phones: keep the portrait inside one screen height */
+@media (max-height:520px) and (orientation:landscape) and (min-width:700px){.portrait{max-width:min(300px,42svh)}.name{font-size:clamp(3rem,13svh,4.4rem)}.hero{padding-top:20px}}
 @media (max-width:359px){.right{gap:2px}}
 @media (max-width:560px){
   .pill{padding:0 14px}
@@ -448,7 +455,20 @@ footer a{color:var(--ink-2)}
 .mo .rv-grow.is-in{opacity:1;scale:1}
 
 /* motion: the intro is GSAP; scroll pieces are native scroll-driven CSS */
-.pre .hero [data-in],.pre .portrait{visibility:hidden}
+.name .l{overflow:clip;padding:0 .14em .16em;margin:0 -.14em -.16em}
+@media (prefers-reduced-motion:no-preference){
+  /* hero entrance, pure CSS so nothing waits on a script: the name rises out of its mask, the rest follows */
+  @keyframes rise-line{from{translate:0 108%}}
+  @keyframes rise{from{opacity:0;translate:0 14px}}
+  .name .l>span{animation:rise-line 1s cubic-bezier(.16,1,.3,1) both}
+  .name .o>span{animation-delay:.08s}
+  .hero .hand.hi,.hero [data-in]:not(.stats),.portrait,.stats>div{animation:rise .7s cubic-bezier(.22,1,.36,1) both}
+  .hero .hand.hi{animation-delay:.3s}
+  .role{animation-delay:.22s!important}.pitch{animation-delay:.28s!important}.ctas{animation-delay:.34s!important}.avail{animation-delay:.4s!important}
+  .portrait{animation-duration:.9s;animation-delay:.12s}
+  .stats>div{animation-delay:calc(.42s + var(--i,0) * .05s)}
+  .stats>div:nth-child(2){--i:1}.stats>div:nth-child(3){--i:2}.stats>div:nth-child(4){--i:3}
+}
 main:focus{outline:none}
 @media (prefers-reduced-motion:no-preference){
   @supports ((animation-timeline:view()) and (animation-range:entry)){
@@ -457,9 +477,7 @@ main:focus{outline:none}
     .fx{animation:fill-x linear both;animation-timeline:scroll(root)}
     .log{view-timeline:--log}
     .log .rail{animation:fill-y linear both;animation-timeline:--log;animation-range:entry 40% exit -10%}
-    @keyframes open-up{from{clip-path:inset(7% 5% round 14px)}to{clip-path:inset(0 round 0)}}
     @keyframes settle{from{scale:1.14}to{scale:1}}
-    .s .shot{animation:open-up linear both;animation-timeline:view();animation-range:entry 0% cover 30%}
     .s .shot img{animation:settle linear both;animation-timeline:view();animation-range:entry 0% cover 55%}
     /* the hero recedes as you leave it: the portrait drifts up, the numbers follow slower */
     @keyframes recede{to{translate:0 -70px;scale:.96}}
@@ -467,15 +485,6 @@ main:focus{outline:none}
     .hero{view-timeline:--hero}
     .portrait .arch{animation:recede linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
     .stats{animation:recede-s linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
-    /* Recently: the three cards arrive stacked like a deck and fan out into the grid */
-    @media (min-width:981px){
-      @keyframes deal{from{translate:var(--dx) var(--dy);rotate:var(--r);opacity:.35}30%{opacity:1}to{translate:0 0;rotate:0deg;opacity:1}}
-      .now{view-timeline:--deal}
-      .now>.card{animation:deal linear both;animation-timeline:--deal;animation-range:entry 0% cover 42%;transform-origin:50% 100%}
-      .now>.card:nth-child(1){--dx:22%;--dy:10%;--r:-6deg;z-index:3}
-      .now>.card:nth-child(2){--dx:-14%;--dy:22%;--r:3deg;z-index:2}
-      .now>.card:nth-child(3){--dx:-38%;--dy:-12%;--r:8deg;z-index:1}
-    }
   }
   ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
   ::view-transition-new(root){animation:spread .6s cubic-bezier(.22,1,.36,1)}
@@ -537,7 +546,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
     <div class="hero-grid">
       <div>
         <p class="hand hi" aria-hidden="true">hey there, I’m Evan 👋</p>
-        <h1 class="name p-name" id="h-name"><span>Shahriar</span> <span class="o">Azad Evan</span></h1>
+        <h1 class="name p-name" id="h-name"><span class="l"><span>Shahriar</span></span> <span class="l o"><span>Azad Evan</span></span></h1>
         <p class="role" data-in><span class="p-job-title">Community &amp; Program Manager</span> <span class="nw">based in <span class="p-locality">Dhaka</span>, <span class="p-country-name">Bangladesh</span>.</span></p>
         <p class="pitch p-note" data-in>I run free hackathons, Kaggle competitions and AI workshops for students across Bangladesh. In 2026 I ran <b>15 hackathons in five cities</b> with MLH, Google for Developers and the Gemma team. I lead <a href="https://mlbangladesh.org" target="_blank" rel="noopener">Machine Learning Bangladesh</a>, a volunteer AI community of <b>7,000+ members</b>.</p>
         <div class="ctas" data-in>
@@ -593,7 +602,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
         </div>
       </article>
       <article class="card feat">
-        <div class="shot"><img data-ext src="https://mlbangladesh.org/about/hacktoberfest-dhaka-emk-2026.webp" alt="Group photo of participants and volunteers at Hacktoberfest Hack Day Dhaka, EMK Center, October 2026" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1600" height="610" sizes="(max-width:980px) 100vw, 640px"></div>
+        <div class="shot"><img src="photos/hacktoberfest-dhaka-emk-2026-800.webp" srcset="photos/hacktoberfest-dhaka-emk-2026-800.webp 800w, photos/hacktoberfest-dhaka-emk-2026-1280.webp 1280w" alt="Group photo of participants and volunteers at Hacktoberfest Hack Day Dhaka, EMK Center, October 2026" loading="lazy" decoding="async" width="1280" height="720" sizes="(max-width:980px) 100vw, 640px"></div>
         <div class="fb">
           <span class="chip">Oct 2026</span>
           <h3>Hacktoberfest in three cities</h3>
@@ -625,7 +634,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
     </div>
     <div class="progs">
       <article class="card prog p-wide">
-        <div class="shot"><img data-ext src="https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/f4ac7ea3-04a1-4817-9a67-c2b3039abf6f.webp?width=1024&amp;height=640&amp;resize=cover&amp;quality=86" alt="Participants at Build With Gemma @Bangladesh in the hall at United International University" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1024" height="640"></div>
+        <div class="shot"><img data-ext src="https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/f4ac7ea3-04a1-4817-9a67-c2b3039abf6f.webp?width=1024&amp;height=640&amp;resize=cover&amp;quality=86" srcset="https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/f4ac7ea3-04a1-4817-9a67-c2b3039abf6f.webp?width=560&amp;height=350&amp;resize=cover&amp;quality=86 560w, https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/f4ac7ea3-04a1-4817-9a67-c2b3039abf6f.webp?width=1024&amp;height=640&amp;resize=cover&amp;quality=86 1024w" sizes="(max-width:980px) calc(100vw - 48px), 640px" alt="Participants at Build With Gemma @Bangladesh in the hall at United International University" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="1024" height="640"></div>
         <div class="body">
           <p class="meta">Hackathon · Jul 2026 · Organizer</p>
           <h3>Build With Gemma @Bangladesh</h3>
@@ -636,7 +645,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
       </article>
 
       <article class="card prog p-6">
-        <div class="shot"><img data-ext src="https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/8ea18fa9-2dc4-44fd-8802-be0ab1f939c5.webp?width=880&amp;height=660&amp;resize=cover&amp;quality=80" alt="Students coding on their laptops at Build With AI Hack Days at RUET, Rajshahi" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="880" height="660"></div>
+        <div class="shot"><img data-ext src="https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/8ea18fa9-2dc4-44fd-8802-be0ab1f939c5.webp?width=880&amp;height=660&amp;resize=cover&amp;quality=80" srcset="https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/8ea18fa9-2dc4-44fd-8802-be0ab1f939c5.webp?width=560&amp;height=420&amp;resize=cover&amp;quality=80 560w, https://zhqzscggtcjmtjvmmktp.supabase.co/storage/v1/render/image/public/event-media/65c9249e-0bae-4254-bc53-e82098c13948/8ea18fa9-2dc4-44fd-8802-be0ab1f939c5.webp?width=880&amp;height=660&amp;resize=cover&amp;quality=80 880w" sizes="(max-width:980px) calc(100vw - 48px), 640px" alt="Students coding on their laptops at Build With AI Hack Days at RUET, Rajshahi" loading="lazy" decoding="async" referrerpolicy="no-referrer" width="880" height="660"></div>
         <div class="body">
           <p class="meta">Hackathon series · May – Oct 2026 · Series lead</p>
           <h3>Build With AI Hack Days</h3>
@@ -901,11 +910,9 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
   document.querySelectorAll('img[data-ext]').forEach(function(i){function gone(){var c=i.closest('.prog,.feat');if(c)c.classList.add('nophoto')}i.addEventListener('error',gone);if(i.complete&&i.naturalWidth===0&&i.src)gone()});
 })();
 </script>
-<script src="js/sketch.js"></script>
-<script src="js/evan.js"></script>
-<script src="js/reveal.js"></script>
-<script src="js/gsap.min.js"></script>
-<script src="js/SplitText.min.js"></script>
-<script src="js/motion.js"></script>
+<script src="js/sketch.js" defer></script>
+<script src="js/evan.js" defer></script>
+<script src="js/reveal.js" defer></script>
+<script src="js/motion.js" defer></script>
 </body>
 </html>
