@@ -12,7 +12,7 @@
   var root = document.documentElement;
   // [selector, reveal style, stagger step in ms]
   var groups = [
-    ['main .s h2', 'rv-h'],
+    ['main .s h2, .contact h2', 'rv-h'],
     ['main .s .lede', 'rv'],
     ['.partners .tier > p', 'rv'],
     ['.partners li', 'rv', 30],
@@ -26,6 +26,23 @@
     ['.contact .panel', 'rv-grow']
   ];
 
+  // headings rise word by word: wrap each word (also inside the highlighter) in a mask
+  function words(h) {
+    var n = 0, walk = document.createTreeWalker(h, NodeFilter.SHOW_TEXT), list = [], t;
+    while ((t = walk.nextNode())) list.push(t);
+    list.forEach(function (node) {
+      var parts = node.nodeValue.split(/(\s+)/), frag = document.createDocumentFragment();
+      parts.forEach(function (w) {
+        if (!w) return;
+        if (/^\s+$/.test(w)) { frag.appendChild(document.createTextNode(w)); return; }
+        var o = document.createElement('span'), i = document.createElement('span');
+        o.className = 'wd'; o.style.setProperty('--wi', n++); i.textContent = w; o.appendChild(i); frag.appendChild(o);
+      });
+      node.parentNode.replaceChild(frag, node);
+    });
+    h.style.setProperty('--wn', n);
+  }
+
   var all = [], targets = new Map();
   groups.forEach(function (g) {
     if (!g[0]) return;
@@ -35,6 +52,7 @@
       var el = els[k];
       // count the stagger within each row of siblings
       if (el.parentNode !== parent) { parent = el.parentNode; i = 0; }
+      if (g[1] === 'rv-h') words(el);
       el.classList.add(g[1]);
       el.style.setProperty('--d', (g[2] ? Math.min(i, 10) * g[2] : 0) + 'ms');
       i++;

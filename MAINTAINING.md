@@ -90,7 +90,7 @@ Headline numbers appear in several places. Update all of them together:
 - **Writing:**
   - Plain facts with real numbers.
   - No labels above headings, no "passionate", "leveraging" or "elevate" (except in the company name Elevate Pay), and no gradient text.
-- **Look:** navy ink on a cool white page, Instrument Serif for the name, section headings and big numbers (`fonts/`), Google Sans Flex for everything else, one blue for links and the Journey rail, and a single red dot as the mark (also `favicon.svg` and `apple-touch-icon.png`). The blue gradient appears once, on the contact panel. The hero portrait is a print with a caption. Corners are small (`--r`, `--r-s`) and buttons are not pills.
+- **Look:** navy ink on a cool white page, Instrument Serif for the name, section headings and big numbers (`fonts/`), Google Sans Flex for everything else, one blue for links and the Journey rail, and the anime avatar as the mark (`illustrations/evan/avatar-anime*.webp`; also `favicon.ico`, `favicon-96.png`, `apple-touch-icon.png`, `icon-192/512.png`, made from the same drawing). The blue gradient appears once, on the contact panel. The hero portrait is a print with a caption. Corners are small (`--r`, `--r-s`) and buttons are not pills.
 - **Colours and dark mode:** every colour is a token at the top of the stylesheet, set once for light and twice for dark (the system setting and the toggle). Components only use tokens, so never add a dark-only rule to a component; change the token instead. Keep `--hair` visible against `--bg`; `--rule` is the stronger line, `--chip` fills tags, `--tile` sits behind logos (light in both themes, so dark logos stay readable), and the `--panel-*` tokens colour the contact panel. The résumé and 404 page copy the same values. The résumé follows the toggle on screen (dark surround, white paper); print and the PDF are always light.
 - **Motion:**
   - The hero has one entrance, written in plain CSS ("hero entrance" in `index.html`) so nothing waits on a script; its numbers count up to their real values (`js/motion.js`, no libraries). As you scroll away, the portrait drifts up and the numbers follow more slowly.
@@ -182,3 +182,20 @@ Everything here is an enhancement. A browser without a feature gets the plain ve
   - `prefers-reduced-transparency`: a solid header.
   - `forced-colors`: system colours, outlines kept, decoration dropped.
   - Reduced motion turns off every transition above.
+
+## Avatar, motion v3 and SEO
+
+- **Avatar:**
+  - The anime-style drawing of Evan is `illustrations/evan/avatar-anime.webp` (1024px), with smaller copies at 640, 320 and 112px.
+  - It is the nav mark, the sticker on the hero polaroid, and the source of `favicon.ico`, `favicon-96.png`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png` and `og-card.png`.
+  - To replace it, keep it square with the face centred, then re-export every one of those files.
+- **Motion v3:** styles are under "motion system v3" in `index.html`; pointer effects and loops are in `js/fx.js`.
+  - Springs use `--spring`, a CSS `linear()` curve. Travel uses `--glide`.
+  - Section headings rise word by word. `js/reveal.js` splits them at runtime, so the HTML stays plain text for search engines.
+  - On screens 1100px and wider, Programs pin and stack as you scroll (a scroll-driven view timeline). Each card settles back as the next arrives. Smaller screens keep the grid.
+  - The past-sponsor logos and the contact band loop seamlessly. Their copies are `aria-hidden`.
+  - The hero polaroid tilts toward the pointer, primary buttons lean toward it, and cards carry a light under it. These run only with a mouse, and the movement is off under reduced motion.
+- **SEO:**
+  - When a fact changes, update the JSON-LD graph in the head of `index.html` along with the page copy: the Person, the two organizations and the programs `ItemList`.
+  - Bump `dateModified` and the `sitemap.xml` `lastmod`.
+  - The meta description stays under 160 characters.
