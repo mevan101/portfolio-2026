@@ -12,6 +12,8 @@
 <link rel="canonical" href="https://msaevan.com/resume.html">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script type="speculationrules">{"prerender":[{"source":"document","where":{"href_matches":"/"},"eagerness":"moderate"}]}</script>
+<script>/* page-to-page view transitions: the name carries across when it is on screen */(function(){function seen(el){if(!el)return false;var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}function nm(){return document.getElementById('h-name')||document.querySelector('main h1')}addEventListener('pageswap',function(e){var n=nm();if(n)n.style.viewTransitionName=e.viewTransition&&seen(n)?'evan-name':''});addEventListener('pagereveal',function(e){var n=nm();if(n)n.style.viewTransitionName='';if(!e.viewTransition)return;document.documentElement.classList.add('vt-in');if(seen(n)){n.style.viewTransitionName='evan-name';e.viewTransition.finished.finally(function(){n.style.viewTransitionName=''})}})})();</script>
 <meta property="og:type" content="profile">
 <meta property="og:title" content="Résumé – Shahriar Azad Evan">
 <meta property="og:description" content="Community and program manager in Dhaka. Organizer of Machine Learning Bangladesh (7,000+ members), founder of Cedar Initiative.">
@@ -24,6 +26,16 @@
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfilePage","url":"https://msaevan.com/resume.html","name":"Résumé – Shahriar Azad Evan","mainEntity":{"@id":"https://msaevan.com/#person","@type":"Person","name":"Shahriar Azad Evan","url":"https://msaevan.com/"}}</script>
 <style>
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes vt-out{to{opacity:0;translate:0 -10px}}
+  @keyframes vt-in{from{opacity:0;translate:0 14px}}
+  ::view-transition-old(root){animation:vt-out .22s cubic-bezier(.4,0,1,1) both}
+  ::view-transition-new(root){animation:vt-in .38s cubic-bezier(.22,1,.36,1) .06s both}
+  ::view-transition-group(evan-name){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+@media print{@view-transition{navigation:none}}
 @font-face{font-family:"Google Sans Flex";src:url(fonts/google-sans-flex.woff2) format("woff2");font-weight:100 1000;font-display:swap}
 :root{--ink:#1d1d1f;--ink-2:#3a3a3c;--ink-3:#6e6e73;--line:#d2d2d7;--link:#1a52c4;--sans:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
 *{box-sizing:border-box}

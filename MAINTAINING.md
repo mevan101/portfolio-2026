@@ -160,3 +160,25 @@ A light notebook kit sits on top of the blue palette (CSS block "Sketchbook laye
   - The Hacktoberfest photo is self-hosted at 800 and 1280px (`photos/`).
   - Supabase photos get a 560px `srcset` variant.
   - `fonts/caveat.woff2` is a single weight (500), subset to Latin. Rebuild it from the full font with fontTools `varLib.instancer` and then `pyftsubset` if a note ever needs other characters.
+
+## Modern platform layer
+
+Everything here is an enhancement. A browser without a feature gets the plain version, so nothing depends on it. The CSS sits at the end of the styles in `index.html`, under "modern platform layer".
+
+- **Page-to-page view transitions:**
+  - Home, résumé and 404 cross-fade (`@view-transition`).
+  - The name carries from the hero to the résumé heading when it is on screen (`pageswap`/`pagereveal` in the head script).
+  - Arriving through a transition skips the hero entrance (`.vt-in`).
+  - The theme switch uses a typed transition (`types:['theme']`), so the two never mix.
+- **Speculation rules:** hovering a link to the résumé prerenders it, and the résumé does the same for the home page.
+- **Nav underline:**
+  - One underline glides to the section in view and follows the pointer (CSS anchor positioning).
+  - Without anchor positioning, each link keeps its own underline.
+- **Header hairline:** a scroll-state container query shows it once the header is stuck. The IntersectionObserver runs only where that query isn't supported.
+- **Mobile menu:** animates in and out of `display:none` (`@starting-style`, `allow-discrete`).
+- **Highlighters:** each one swipes across its heading after the heading rises.
+- **Reader preferences:**
+  - `prefers-contrast: more`: stronger ink, firmer lines, no graph paper.
+  - `prefers-reduced-transparency`: a solid header.
+  - `forced-colors`: system colours, outlines kept, decoration dropped.
+  - Reduced motion turns off every transition above.

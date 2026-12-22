@@ -25,6 +25,8 @@
 <link rel="preconnect" href="https://zhqzscggtcjmtjvmmktp.supabase.co">
 <link rel="preconnect" href="https://mlbangladesh.org">
 <link rel="alternate" type="text/plain" href="llms.txt" title="Plain-text summary">
+<script type="speculationrules">{"prerender":[{"source":"document","where":{"href_matches":"/resume.html"},"eagerness":"moderate"}]}</script>
+<script>/* page-to-page view transitions: the name carries across when it is on screen */(function(){function seen(el){if(!el)return false;var r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight}function nm(){return document.getElementById('h-name')||document.querySelector('main h1')}addEventListener('pageswap',function(e){var n=nm();if(n)n.style.viewTransitionName=e.viewTransition&&seen(n)?'evan-name':''});addEventListener('pagereveal',function(e){var n=nm();if(n)n.style.viewTransitionName='';if(!e.viewTransition)return;document.documentElement.classList.add('vt-in');if(seen(n)){n.style.viewTransitionName='evan-name';e.viewTransition.finished.finally(function(){n.style.viewTransitionName=''})}})})();</script>
 <meta property="og:type" content="profile">
 <meta property="og:site_name" content="Shahriar Azad Evan">
 <meta property="og:title" content="Shahriar Azad Evan – Community &amp; Program Manager">
@@ -486,8 +488,8 @@ main:focus{outline:none}
     .portrait .arch{animation:recede linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
     .stats{animation:recede-s linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
   }
-  ::view-transition-old(root),::view-transition-new(root){animation:none;mix-blend-mode:normal}
-  ::view-transition-new(root){animation:spread .6s cubic-bezier(.22,1,.36,1)}
+  html:active-view-transition-type(theme)::view-transition-old(root),html:active-view-transition-type(theme)::view-transition-new(root){animation:none;mix-blend-mode:normal}
+  html:active-view-transition-type(theme)::view-transition-new(root){animation:spread .6s cubic-bezier(.22,1,.36,1)}
   @keyframes spread{from{clip-path:circle(0 at var(--vx,100%) var(--vy,0))}to{clip-path:circle(var(--vr,150vmax) at var(--vx,100%) var(--vy,0))}}
 }
 @media (prefers-reduced-motion:reduce){.log .rail{transform:none}}
@@ -520,6 +522,70 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 .panel{border:1.5px solid var(--edge);box-shadow:6px 6px 0 var(--drop)}
 .arch img{border:1.5px solid var(--edge)}
 @media (prefers-reduced-motion:reduce){.btn,.btn:hover,.btn:active{transform:none}}
+
+/* ===== modern platform layer: each block is an enhancement; browsers without it keep the plain version ===== */
+
+/* header: knows when it is stuck without a script (scroll-state container query) */
+@supports (container-type:scroll-state){
+  .bar{container-type:scroll-state}
+  .bar::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:1px;background:var(--hair);box-shadow:0 8px 20px -12px var(--shade);opacity:0;transition:opacity .3s;pointer-events:none}
+  @container scroll-state(stuck:top){.bar::after{opacity:1}}
+}
+
+/* nav: one underline that glides to the section in view and follows the pointer (CSS anchor positioning) */
+@supports (anchor-name:--a) and (position-anchor:--a){
+  @media (min-width:981px){
+    .links{position:relative}
+    .links a::after{display:none}
+    .links a[aria-current]{anchor-name:--nav}
+    @media (hover:hover) and (pointer:fine){.links:has(a:hover) a[aria-current]{anchor-name:none}.links:has(a:hover) a:hover{anchor-name:--nav}}
+    .links::after{content:"";position:absolute;position-anchor:--nav;left:calc(anchor(left) + 12px);right:calc(anchor(right) + 12px);top:calc(anchor(bottom) - 5px);height:2px;border-radius:2px;background:var(--blue);pointer-events:none;transition:left .4s var(--ease),right .4s var(--ease),top .4s var(--ease),opacity .25s}
+    .links:not(:has(a[aria-current],a:hover))::after{opacity:0}
+  }
+}
+
+/* mobile menu: animates in and out of display:none (@starting-style + allow-discrete) */
+@media (max-width:980px) and (prefers-reduced-motion:no-preference){
+  .links{opacity:0;translate:0 -8px;transition:opacity .22s var(--ease),translate .3s var(--ease),display .3s allow-discrete}
+  .bar.open .links{opacity:1;translate:0 0}
+  @starting-style{.bar.open .links{opacity:0;translate:0 -8px}}
+}
+
+/* section headings: the highlighter swipes across once the heading has risen */
+@media (prefers-reduced-motion:no-preference){
+  .mo .rv-h .hl{background-repeat:no-repeat;background-size:0% 100%;transition:background-size .7s cubic-bezier(.65,0,.35,1) .45s}
+  .mo .rv-h.is-in .hl{background-size:100% 100%}
+}
+
+/* arriving through a page transition the hero is already in motion: skip its own entrance */
+.vt-in .name .l>span,.vt-in .hero .hand.hi,.vt-in .hero [data-in],.vt-in .portrait,.vt-in .stats>div{animation:none!important}
+
+/* page to page: home and résumé cross-fade, and the name carries across (cross-document view transitions) */
+@view-transition{navigation:auto}
+@media (prefers-reduced-motion:no-preference){
+  @keyframes vt-out{to{opacity:0;translate:0 -10px}}
+  @keyframes vt-in{from{opacity:0;translate:0 14px}}
+  html:not(:active-view-transition-type(theme))::view-transition-old(root){animation:vt-out .22s cubic-bezier(.4,0,1,1) both}
+  html:not(:active-view-transition-type(theme))::view-transition-new(root){animation:vt-in .38s cubic-bezier(.22,1,.36,1) .06s both}
+  ::view-transition-group(evan-name){animation-duration:.5s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+}
+@media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
+
+/* readers who ask for more contrast: stronger ink, firmer hairlines, no graph paper */
+@media (prefers-contrast:more){
+  :root{--ink-2:var(--ink);--ink-3:color-mix(in srgb,var(--ink) 82%,var(--bg));--hair:color-mix(in srgb,var(--ink) 45%,var(--bg));--rule:var(--ink);--grid:transparent}
+  .pitch,.lede{color:var(--ink)}
+}
+/* less transparency: a solid header instead of frosted glass */
+@media (prefers-reduced-transparency:reduce){.bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
+/* Windows high contrast and other forced palettes: keep outlines, drop decoration */
+@media (forced-colors:active){
+  body,.s.tint{background-image:none}
+  .hl{background:none;text-decoration:underline;text-decoration-thickness:.08em}
+  .card,.btn,.pill,.tag,.tile{border:1px solid CanvasText;box-shadow:none}
+  .btn.go,.pill{forced-color-adjust:none;background:ButtonText;color:ButtonFace}
+  .links a[aria-current]{text-decoration:underline}
+}
 </style>
 </head>
 <body>
@@ -889,7 +955,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
   document.getElementById('links').addEventListener('click',function(e){if(e.target.closest('a'))setMenu(false)});
   addEventListener('keydown',function(e){if(e.key==='Escape'&&bar.classList.contains('open')){setMenu(false);mb.focus()}});
   /* a hairline under the header once the page has scrolled */
-  var io=new IntersectionObserver(function(e){bar.classList.toggle('stuck',!e[0].isIntersecting)});var s=document.createElement('div');s.style.cssText='position:absolute;top:0;height:1px;width:1px';document.body.prepend(s);io.observe(s);
+  if(!(window.CSS&&CSS.supports('container-type','scroll-state'))){var io=new IntersectionObserver(function(e){bar.classList.toggle('stuck',!e[0].isIntersecting)});var s=document.createElement('div');s.style.cssText='position:absolute;top:0;height:1px;width:1px';document.body.prepend(s);io.observe(s)}
   /* theme: two states, following the system unless the reader overrides it; <meta name=color-scheme> drives the CSS */
   var tb=document.getElementById('theme'),dq=matchMedia('(prefers-color-scheme: dark)'),cs=document.querySelector('meta[name=color-scheme]');
   function sys(){return dq.matches?'dark':'light'}
@@ -898,7 +964,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
   function flip(){r.classList.add('theme-swap');requestAnimationFrame(function(){requestAnimationFrame(function(){r.classList.remove('theme-swap')})});var n=cur()==='dark'?'light':'dark';
     if(n===sys()){cs.content='light dark';try{localStorage.removeItem('theme')}catch(e){}}
     else{cs.content=n;try{localStorage.setItem('theme',n)}catch(e){}}sync()}
-  tb.addEventListener('click',function(e){var b=tb.getBoundingClientRect(),x=e.clientX||b.left+b.width/2,y=e.clientY||b.top+b.height/2;if(!document.startViewTransition||matchMedia('(prefers-reduced-motion: reduce)').matches){flip();return}r.style.setProperty('--vx',x+'px');r.style.setProperty('--vy',y+'px');r.style.setProperty('--vr',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');document.startViewTransition(flip)});
+  tb.addEventListener('click',function(e){var b=tb.getBoundingClientRect(),x=e.clientX||b.left+b.width/2,y=e.clientY||b.top+b.height/2;if(!document.startViewTransition||!window.ViewTransition||!('types' in ViewTransition.prototype)||matchMedia('(prefers-reduced-motion: reduce)').matches){flip();return}r.style.setProperty('--vx',x+'px');r.style.setProperty('--vy',y+'px');r.style.setProperty('--vr',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');document.startViewTransition({update:flip,types:['theme']})});
   addEventListener('storage',function(e){if(e.key==='theme'){cs.content=e.newValue==='light'||e.newValue==='dark'?e.newValue:'light dark';sync()}});
   dq.addEventListener('change',sync);sync();
   addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(d){d.open=true})});
