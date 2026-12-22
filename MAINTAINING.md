@@ -218,3 +218,14 @@ Everything here is an enhancement. A browser without a feature gets the plain ve
 - **Experience:** each role settles in as it scrolls into view. Awards and press rows do the same.
 - **Recognition:** the press column stays in view (sticky) on screens 1000px and wider.
 - **Hover details:** press headlines get a highlighter sweep, award logos tilt, and travel stamps straighten.
+
+## The experience layer (Dec 2026)
+
+- **Chapters:** each main section opens with `.chap`, a screen of its own holding the real `<h2>`, a big outlined chapter number and a handwritten kicker (`.ck`).
+  - On wide screens the title holds while you scroll, then lifts away. On phones the chapter is a shorter static screen.
+  - Kickers must stay true to the section's content. If a section's facts change, update its kicker.
+  - The old small section labels ("03 · Journey") are gone; the chapter number replaces them.
+- **Hero cue:** "scroll to begin" with a dripping line. It fades as soon as you scroll and is hidden below 980px.
+- **The guide (`js/guide.js`):** a small walking drawing of Evan moves along the bottom edge as you scroll. It bobs while you scroll, turns around when you scroll up, and passes a numbered tick for each chapter.
+  - It only shows on screens 1000px and wider with a mouse.
+  - It is decorative (`aria-hidden`) and hidden in print and forced-colors mode.

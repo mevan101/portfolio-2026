@@ -730,6 +730,50 @@ footer{overflow-x:clip;padding-bottom:0}
   .trophies li,.inbox li{animation:job-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
 }}
 @media (forced-colors:active){.sign i{background:CanvasText}.live::before{background:CanvasText}}
+
+/* ===== the experience: chapters, a cue, and a guide ===== */
+/* each section opens like a chapter in a book: a big title on its own screen */
+.s:has(>.chap){padding-top:0}
+.s.tint:has(>.chap){margin-top:0}
+.chap{position:relative;height:clamp(560px,135svh,1500px);view-timeline:--chap}
+.chap-in{position:sticky;top:0;height:100svh;display:grid;place-content:center;justify-items:center;text-align:center;padding:72px var(--g) 0;isolation:isolate}
+.chap .cn{position:absolute;inset:0;display:grid;place-items:center;z-index:-1;font-family:var(--serif);font-size:clamp(15rem,46vw,40rem);line-height:1;letter-spacing:-.04em;color:transparent;-webkit-text-stroke:1.5px color-mix(in srgb,var(--blue) 22%,transparent);pointer-events:none;user-select:none}
+.s .chap h2{font-size:clamp(4rem,14vw,12.5rem);line-height:.9;letter-spacing:-.035em}
+.chap .ck{font-family:"Caveat",cursive;font-size:clamp(1.5rem,2.6vw,2.2rem);color:var(--blue);margin-top:clamp(14px,2vw,24px);rotate:-2deg}
+.s:has(>.chap) .sh,.s:has(>.chap) .split{margin-top:clamp(8px,2vw,24px)}
+.s:has(>.chap) .lede{margin-top:0;font-size:clamp(1.15rem,1.6vw,1.35rem);color:var(--ink)}
+@media (max-width:700px){.chap{height:78svh}.chap-in{position:relative;height:78svh}}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .chap h2{animation:ch-in linear both,ch-out linear both;animation-timeline:--chap,--chap;animation-range:entry 10% entry 100%,exit 0% exit 70%}
+  @keyframes ch-in{from{scale:.72;opacity:0;filter:blur(6px)}to{scale:1;opacity:1;filter:none}}
+  @keyframes ch-out{to{scale:.9;opacity:0;translate:0 -6vh}}
+  .chap .cn{animation:cn-move linear both;animation-timeline:--chap;animation-range:cover 0% cover 100%}
+  @keyframes cn-move{from{translate:0 28%;rotate:-6deg;opacity:0}30%{opacity:1}70%{opacity:1}to{translate:0 -24%;rotate:4deg;opacity:0}}
+  .chap .ck{animation:ck-in linear both;animation-timeline:--chap;animation-range:entry 60% entry 100%}
+  @keyframes ck-in{from{opacity:0;translate:0 16px;rotate:-6deg}to{opacity:1;translate:0 0;rotate:-2deg}}
+}}
+/* hero: a cue to begin, gone as soon as you do */
+.cue{display:flex;align-items:center;gap:12px;margin-top:clamp(20px,3vw,32px);color:var(--blue)}
+.cue i{width:1.5px;height:44px;background:linear-gradient(var(--blue) 50%,transparent 50%) 0 0/100% 200%;flex:none}
+@media (prefers-reduced-motion:no-preference){
+  .cue i{animation:cue-drip 1.8s var(--ease) infinite}
+  @keyframes cue-drip{from{background-position:0 100%}to{background-position:0 -100%}}
+  @supports (animation-timeline:view()){.cue{animation:cue-out linear both;animation-timeline:scroll(root);animation-range:0 220px}@keyframes cue-out{to{opacity:0;translate:0 12px}}}
+}
+@media (max-width:980px){.cue{display:none}}
+/* the guide: Evan walks along the bottom edge as you scroll, past a tick for each chapter */
+.guide{position:fixed;left:var(--g);right:var(--g);bottom:14px;height:46px;z-index:40;pointer-events:none;container-type:inline-size}
+.guide::after{content:"";position:absolute;left:calc(-1 * var(--g));right:calc(-1 * var(--g));bottom:-14px;height:78px;z-index:-1;background:linear-gradient(color-mix(in srgb,var(--bg) 0%,transparent),color-mix(in srgb,var(--bg) 94%,transparent) 62%)}
+.guide::before{content:"";position:absolute;left:0;right:0;bottom:0;border-top:1.5px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+.guide .tk{position:absolute;bottom:0;translate:-50% 0;font:600 .68rem/1 var(--mono,ui-monospace,monospace);color:var(--ink-3);padding-bottom:6px;transition:color .3s}
+.guide .tk::after{content:"";position:absolute;left:50%;bottom:-3px;width:5px;height:5px;border-radius:50%;background:var(--bg);border:1.5px solid currentColor;translate:-50% 0}
+.guide .tk.past{color:var(--blue)}.guide .tk.past::after{background:var(--blue)}
+.guide .me{position:absolute;bottom:1px;left:0;height:44px;width:auto;translate:calc(var(--p,0) * (100cqw - 26px)) 0;transform-origin:50% 100%}
+.guide.back .me{scale:-1 1}
+@media (prefers-reduced-motion:no-preference){.guide.walking .me{animation:bob .32s ease-in-out infinite alternate}@keyframes bob{from{rotate:-4deg;translate:calc(var(--p,0) * (100cqw - 26px)) 0}to{rotate:4deg;translate:calc(var(--p,0) * (100cqw - 26px)) -3px}}}
+.guide{opacity:0;transition:opacity .4s}.guide.on{opacity:1}
+@media (max-width:999px),(pointer:coarse),print{.guide{display:none}}
+@media (forced-colors:active){.guide{display:none}}
 </style>
 </head>
 <body>
@@ -764,6 +808,7 @@ footer{overflow-x:clip;padding-bottom:0}
           <a class="btn" href="resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download résumé</a>
         </div>
         <p class="avail" data-in>Open to sponsorships, partnerships and speaking invitations.</p>
+        <p class="cue" aria-hidden="true"><span class="hand">scroll to begin</span><i></i></p>
       </div>
 
       <div class="portrait">
@@ -792,11 +837,10 @@ footer{overflow-x:clip;padding-bottom:0}
 
 <!-- ===== RECENTLY: newest first; keep three cards (one tall photo card, one wide photo card, one text card) ===== -->
 <section class="s" id="now" aria-labelledby="h-now">
+  <div class="chap"><div class="chap-in"><span class="cn" aria-hidden="true">01</span><h2 id="h-now"><span class="hl">Recently</span></h2><p class="ck">October – November 2026</p></div></div>
   <div class="w">
     <div class="sh">
       <div>
-        <p class="tag" aria-hidden="true"><i></i>01 · Recently</p>
-        <h2 id="h-now"><span class="hl">Recently</span></h2>
         <p class="lede">Hacktoberfest in three cities, a delegate seat in Moscow and a State Department leadership program in Colombo.</p>
       </div>
       <div class="spot" aria-hidden="true"><img class="evan" src="illustrations/evan/evan-walk.svg" alt="" width="267" height="450" loading="lazy" decoding="async"></div>
@@ -832,11 +876,10 @@ footer{overflow-x:clip;padding-bottom:0}
 
 <!-- ===== PROGRAMS: cards span 12 (p-wide) or 6 (p-6); keep the 6s in pairs ===== -->
 <section class="s" id="work" aria-labelledby="h-work">
+  <div class="chap"><div class="chap-in"><span class="cn" aria-hidden="true">02</span><h2 id="h-work"><span class="hl">Programs</span></h2><p class="ck">Six programs, 2024 to now</p></div></div>
   <div class="w">
     <div class="sh">
       <div>
-        <p class="tag" aria-hidden="true"><i></i>02 · Programs</p>
-        <h2 id="h-work"><span class="hl">Programs</span></h2>
         <p class="lede">Hackathons, Kaggle competitions and a nonprofit, with the numbers each one produced. Most were run by volunteers and free to enter.</p>
         <p class="hand aside" aria-hidden="true">every card links to its source ↓</p>
       </div>
@@ -914,10 +957,9 @@ footer{overflow-x:clip;padding-bottom:0}
 
 <!-- ===== JOURNEY: one entry per year ===== -->
 <section class="s tint" id="journey" aria-labelledby="h-journey">
+  <div class="chap"><div class="chap-in"><span class="cn" aria-hidden="true">03</span><h2 id="h-journey"><span class="hl">Journey</span></h2><p class="ck">2020 – 2026 · Pirganj to Colombo</p></div></div>
   <div class="w split">
     <div class="side">
-      <p class="tag" aria-hidden="true"><i></i>03 · Journey</p>
-        <h2 id="h-journey"><span class="hl">Journey</span></h2>
       <p class="lede" style="color:var(--ink-2);margin-top:14px">From one district in Rangpur to national programs, and from Dhaka to Iowa and back.</p>
       <p class="hand aside" aria-hidden="true">scroll slowly, the drawing keeps up ↓</p>
       <div class="ill scene" data-evan="journey" aria-hidden="true"><div class="frames">
@@ -944,10 +986,9 @@ footer{overflow-x:clip;padding-bottom:0}
 
 <!-- ===== EXPERIENCE: community roles visible; other roles inside <details class="more"> (update the count in its summary) ===== -->
 <section class="s" id="experience" aria-labelledby="h-exp">
+  <div class="chap"><div class="chap-in"><span class="cn" aria-hidden="true">04</span><h2 id="h-exp"><span class="hl">Experience</span></h2><p class="ck">Community work first</p></div></div>
   <div class="w split">
     <div class="side">
-      <p class="tag" aria-hidden="true"><i></i>04 · Experience</p>
-        <h2 id="h-exp"><span class="hl">Experience</span></h2>
       <p class="lede" style="color:var(--ink-2);margin-top:14px">Community work first, alongside roles at a YC-backed fintech, a stealth startup, the American Red Cross and an Iowa economic alliance.</p>
       <img class="evan" src="illustrations/evan/evan-laptop.svg" alt="" width="372" height="383" loading="lazy" decoding="async">
     </div>
@@ -995,11 +1036,10 @@ footer{overflow-x:clip;padding-bottom:0}
 
 <!-- ===== RECOGNITION: awards (most important first) and press ===== -->
 <section class="s" id="recognition" aria-labelledby="h-rec">
+  <div class="chap"><div class="chap-in"><span class="cn" aria-hidden="true">05</span><h2 id="h-rec"><span class="hl">Recognition</span></h2><p class="ck">Scholarships, honors and press</p></div></div>
   <div class="w">
     <div class="sh">
       <div>
-        <p class="tag" aria-hidden="true"><i></i>05 · Recognition</p>
-        <h2 id="h-rec"><span class="hl">Recognition</span></h2>
         <p class="lede">Scholarships, leadership honors and press coverage of the programs I've run.</p>
       </div>
       <div class="spot" aria-hidden="true"><img class="evan hop" src="illustrations/evan/evan-hop.svg" alt="" width="247" height="432" loading="lazy" decoding="async"></div>
@@ -1033,11 +1073,10 @@ footer{overflow-x:clip;padding-bottom:0}
 
 <!-- ===== BACKGROUND: education, skills, tools, languages, travel ===== -->
 <section class="s tint" id="background" aria-labelledby="h-bg">
+  <div class="chap"><div class="chap-in"><span class="cn" aria-hidden="true">06</span><h2 id="h-bg"><span class="hl">Background</span></h2><p class="ck">Dhaka, Iowa and eight countries</p></div></div>
   <div class="w">
     <div class="sh">
       <div>
-        <p class="tag" aria-hidden="true"><i></i>06 · Background</p>
-        <h2 id="h-bg"><span class="hl">Background</span></h2>
         <p class="lede">Computer science in Dhaka, project management in Iowa, and eight countries since 2022.</p>
       </div>
       <div class="spot" aria-hidden="true"><img class="evan" src="illustrations/evan/evan-read.svg" alt="" width="381" height="356" loading="lazy" decoding="async"></div>
@@ -1129,5 +1168,6 @@ footer{overflow-x:clip;padding-bottom:0}
 <script src="js/reveal.js" defer></script>
 <script src="js/motion.js" defer></script>
 <script src="js/fx.js" defer></script>
+<script src="js/guide.js" defer></script>
 </body>
 </html>
