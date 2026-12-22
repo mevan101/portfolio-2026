@@ -210,3 +210,11 @@ Everything here is an enhancement. A browser without a feature gets the plain ve
 - **Journey:** each year's card comes into focus as it reaches the middle of the screen, and its year dot fills as you pass it. Where scroll timelines are missing, `js/reveal.js` falls back to the slide-in.
 - **Hero:** the name drifts up and fades as you scroll away, alongside the portrait and the numbers.
 - **Partners row order:** Google for Developers, O’Reilly Media, AppLink, HerWILL, DataCamp Donates.
+
+## Critique pass 2 (Dec 2026)
+
+- **Footer sign-off:** a large "Evan." in the serif rises out of the bottom edge of the page. It is decorative (`aria-hidden`) and clipped only at the bottom.
+- **Live dot:** roles whose dates run to "Present" show a green dot. Wrap the word in `<span class="live">` when you add a current role, and remove the span when a role ends.
+- **Experience:** each role settles in as it scrolls into view. Awards and press rows do the same.
+- **Recognition:** the press column stays in view (sticky) on screens 1000px and wider.
+- **Hover details:** press headlines get a highlighter sweep, award logos tilt, and travel stamps straighten.

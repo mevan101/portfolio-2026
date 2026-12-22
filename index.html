@@ -697,6 +697,39 @@ main{overflow-x:clip}
   }
 }
 @media (forced-colors:active){.card{box-shadow:none}}
+
+/* ===== critique pass 2 ===== */
+/* current roles carry a live dot */
+.live{display:inline-flex;align-items:center;gap:6px;color:var(--ink-2);font-weight:600}
+.live::before{content:"";width:7px;height:7px;border-radius:50%;background:#1aa461;box-shadow:0 0 0 0 color-mix(in srgb,#1aa461 45%,transparent)}
+@media (prefers-reduced-motion:no-preference){.live::before{animation:ping 2.4s var(--ease) infinite}
+  @keyframes ping{0%{box-shadow:0 0 0 0 color-mix(in srgb,#1aa461 45%,transparent)}70%,100%{box-shadow:0 0 0 7px transparent}}}
+/* press headlines: a highlighter sweep on hover, in the same ink as the headings */
+.inbox a.t{text-decoration-color:color-mix(in srgb,currentColor 40%,transparent);background:linear-gradient(176deg,transparent 56%,var(--hl) 56%,var(--hl) 90%,transparent 90%) no-repeat 0 0/0% 100%;transition:background-size .45s var(--glide),text-decoration-color .3s}
+@media (hover:hover) and (pointer:fine){.inbox a.t:hover{background-size:100% 100%;text-decoration-color:currentColor}}
+.inbox a.t:focus-visible{background-size:100% 100%}
+/* awards: the logo tiles nudge when you point at a row */
+.trophies .tile{transition:transform .4s var(--spring),box-shadow .3s}
+@media (hover:hover) and (pointer:fine){.trophies li:hover .tile{transform:rotate(-4deg) scale(1.06)}}
+/* Recognition: the shorter press column stays in view while the awards scroll */
+@media (min-width:1000px){.rec{align-items:start}.rec>.card:last-child{position:sticky;top:96px}}
+/* travel: flags settle straight under the pointer */
+@media (hover:hover) and (pointer:fine){.travel li{transition:rotate .4s var(--spring),translate .4s var(--spring)}.travel li:hover{rotate:0deg!important;translate:0 -3px}}
+/* sign-off: a big name that rises out of the bottom edge */
+footer{overflow-x:clip;padding-bottom:0}
+.sign{position:relative;clip-path:inset(-60% -5% 0 -5%);margin:clamp(28px,5vw,56px) auto 0;width:100%;max-width:var(--w);padding:0 var(--g);display:flex;align-items:flex-end;justify-content:center;gap:.06em;line-height:.74;height:.62em;font-family:var(--serif);font-size:clamp(7rem,27vw,24rem);color:var(--ink);letter-spacing:-.03em;user-select:none;pointer-events:none}
+.sign i{width:.12em;height:.12em;border-radius:50%;background:var(--red);margin-bottom:.05em;flex:none}
+@media (prefers-reduced-motion:no-preference){@supports (animation-timeline:view()){
+  .sign span,.sign i{animation:sign-up linear both;animation-timeline:view();animation-range:entry 0% entry 100%}
+  .sign i{animation-name:sign-dot}
+  @keyframes sign-up{from{translate:0 70%}to{translate:0 0}}
+  @keyframes sign-dot{0%,40%{translate:0 300%;scale:.4}to{translate:0 0;scale:1}}
+  /* experience: each role settles in on its own */
+  .job{animation:job-in linear both;animation-timeline:view();animation-range:entry 0% entry 60%}
+  @keyframes job-in{from{opacity:.15;translate:0 18px}to{opacity:1;translate:0 0}}
+  .trophies li,.inbox li{animation:job-in linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+}}
+@media (forced-colors:active){.sign i{background:CanvasText}.live::before{background:CanvasText}}
 </style>
 </head>
 <body>
@@ -920,18 +953,18 @@ main{overflow-x:clip}
     </div>
     <div class="groups">
       <div class="card group"><h3>Community leadership</h3>
-        <div class="job"><h4>Organizer</h4><p class="org">Machine Learning Bangladesh</p><p class="when">Sep 2023 – Present · Dhaka</p><ul>
+        <div class="job"><h4>Organizer</h4><p class="org">Machine Learning Bangladesh</p><p class="when">Sep 2023 – <span class="live">Present</span> · Dhaka</p><ul>
           <li>Grew TensorFlow User Group North Bengal into Machine Learning Bangladesh, a national AI community of 7,000+ members in the Google AI Community Network.</li>
           <li>Ran 15 free hackathons in 2026 in five cities with MLH, Google for Developers and HerWILL; judged at UITS and Tech For Her.</li>
           <li>Hosted two national Kaggle competitions: ML Olympiad 2024 (353 entrants) and Dhaka Breath Index 2026 (72 entrants).</li></ul></div>
-        <div class="job"><h4>Founder, Head of Programs &amp; Partnerships</h4><p class="org">Cedar Initiative</p><p class="when">Sep 2025 – Present · Bangladesh</p><ul>
+        <div class="job"><h4>Founder, Head of Programs &amp; Partnerships</h4><p class="org">Cedar Initiative</p><p class="when">Sep 2025 – <span class="live">Present</span> · Bangladesh</p><ul>
           <li>Founded a youth-led nonprofit for climate action, education and civic engagement that has reached 4,000+ people.</li>
           <li>Leads programs and partnerships, and publishes the annual finance report.</li></ul></div>
         <div class="job"><h4>Communications Lead</h4><p class="org">Google Developer Group Dhaka</p><p class="when">Aug 2023 – May 2026</p><ul>
           <li>Ran outreach, event promotion and social media for nearly three years, including DevFest events sponsored by GitHub, JetBrains and Sticker Mule.</li></ul><p class="note">Previously Ambassador, Nov 2022 – Aug 2023.</p></div>
-        <div class="job"><h4>Director, CMX Connect Dhaka</h4><p class="org">CMX</p><p class="when">Present</p><ul>
+        <div class="job"><h4>Director, CMX Connect Dhaka</h4><p class="org">CMX</p><p class="when"><span class="live">Present</span></p><ul>
           <li>Runs the Dhaka chapter of CMX's network for community professionals: meetups, knowledge sharing and career development.</li></ul></div>
-        <div class="job"><h4>Founder, now Advisor</h4><p class="org">UniDevs</p><p class="when">Dec 2023 – Present</p><ul>
+        <div class="job"><h4>Founder, now Advisor</h4><p class="org">UniDevs</p><p class="when">Dec 2023 – <span class="live">Present</span></p><ul>
           <li>Built a student developer community bringing computer science to rural and semi-urban Bangladesh. Handed leadership to the student team in August 2026.</li></ul></div>
         <div class="job"><h4>Influencer &amp; Community Champion</h4><p class="org">Google Crowdsource</p><p class="when">Jul 2020 – Dec 2024</p><ul>
           <li>Hosted contribution and training events and onboarded new contributors. Reached contributor level 18.</li></ul></div>
@@ -1059,6 +1092,7 @@ main{overflow-x:clip}
     <span>© 2026 Md Shahriar Azad Evan · Dhaka, Bangladesh</span>
     <nav aria-label="Footer"><a href="resume.html">Résumé</a><a href="resume.pdf" download>PDF</a><a href="#top">Back to top</a></nav>
   </div>
+  <p class="sign" aria-hidden="true"><span>Evan</span><i></i></p>
 </footer>
 
 <script>
