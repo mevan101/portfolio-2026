@@ -59,5 +59,5 @@
     track.classList.add(mark);
   }
   loop(document.querySelector('.partners .t2'), document.querySelector('.partners .rail'), 'mq');
-  loop(document.querySelector('.band p'), document.querySelector('.band'), 'dup');
+  [].forEach.call(document.querySelectorAll('.band'), function (b) { loop(b.querySelector('p'), b, 'dup'); });
 })();

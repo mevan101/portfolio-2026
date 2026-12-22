@@ -18,7 +18,7 @@
     ['.partners li', 'rv', 30],
     ['.now > .card', 'rv', 70],
     ['.progs > .card', 'rv', 70],
-    ['#journey .log li', 'rv-x'],
+    [window.CSS && CSS.supports('animation-timeline: view()') ? null : '#journey .log li', 'rv-x'],  // scroll-linked focus in the stylesheet where supported
     ['#experience .groups > *', 'rv', 70],
     ['#recognition .rec > *', 'rv', 70],
     ['#background .props > .card', 'rv', 70],

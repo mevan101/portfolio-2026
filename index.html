@@ -454,7 +454,7 @@ footer a{color:var(--ink-2)}
 }
 
 /* scroll reveals: js/reveal.js adds .mo to <html>, .rv* to elements and .is-in when they arrive */
-.mo .rv,.mo .rv-x,.mo .rv-stamp{opacity:0;transition:opacity .7s var(--ease) var(--d,0ms),translate 1s var(--ease) var(--d,0ms),scale .9s var(--ease) var(--d,0ms),rotate .9s var(--ease) var(--d,0ms),transform .3s var(--ease),border-color .3s,background-color .2s}
+.mo .rv,.mo .rv-x,.mo .rv-stamp{opacity:0;transition:box-shadow .35s var(--ease),opacity .7s var(--ease) var(--d,0ms),translate 1s var(--ease) var(--d,0ms),scale .9s var(--ease) var(--d,0ms),rotate .9s var(--ease) var(--d,0ms),transform .3s var(--ease),border-color .3s,background-color .2s}
 .mo .rv{translate:0 32px}
 .mo .rv-x{translate:48px 0}
 .mo .rv-stamp{scale:1.18;rotate:-5deg;transition-timing-function:cubic-bezier(.34,1.5,.64,1)}
@@ -637,7 +637,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 
 /* contact: the headline band */
 .contact{overflow-x:clip}
-.band{overflow:hidden;border-block:1.5px solid var(--edge);background:var(--card);margin-bottom:clamp(40px,6vw,72px);rotate:-1.2deg;scale:1.02}
+.band{overflow:clip;view-timeline:--band;border-block:1.5px solid var(--edge);background:var(--card);margin-bottom:clamp(40px,6vw,72px);rotate:-1.2deg;scale:1.02}
 .band p{display:flex;width:max-content;gap:0;font-family:var(--serif);font-size:clamp(2.4rem,6vw,4.6rem);line-height:1.15;padding:.12em 0;white-space:nowrap}
 .band span{padding:0 .35em}.band span:nth-of-type(even){font-style:italic;color:var(--blue)}
 .band i{font-style:normal;color:var(--red);font-size:.6em;align-self:center}
@@ -661,6 +661,42 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
     @keyframes stack-back{to{scale:.92;filter:brightness(.94) saturate(.8)}}
   }
 }
+
+/* ===== critique pass: calmer cards, sheets, scroll-linked type, a reading focus in Journey ===== */
+/* cards: a light ink shadow that lifts under the pointer, instead of the same heavy shadow everywhere */
+.card{box-shadow:3px 3px 0 var(--drop);transition:box-shadow .35s var(--glide),transform .35s var(--glide),border-color .3s}
+@media (hover:hover) and (pointer:fine){.card:hover{transform:translate(-2px,-3px);box-shadow:7px 8px 0 var(--drop)}}
+.progs>.prog{box-shadow:5px 5px 0 var(--drop)}
+main{overflow-x:clip}
+#journey .tag{justify-self:start;width:max-content}
+/* interlude band between Programs and Journey */
+.band.places{rotate:1deg;margin:clamp(56px,8vw,96px) 0 0;background:var(--bg)}
+.band.places span:nth-of-type(even){color:var(--ink);font-style:normal}.band.places span:nth-of-type(odd){font-style:italic;color:var(--blue)}
+.band.places i{color:var(--ink-3)}
+.band.places+.s.tint{margin-top:clamp(40px,6vw,72px)}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    /* the bands move with the scroll, not on a timer: they stop when you stop */
+    @keyframes drift-l{from{translate:0 0}to{translate:-38% 0}}
+    @keyframes drift-r{from{translate:-38% 0}to{translate:0 0}}
+    .band p,.band p.dup{animation:drift-l linear both;animation-timeline:--band;animation-range:cover 0% cover 100%}
+    .band.places p,.band.places p.dup{animation-name:drift-r}
+    /* tinted sections arrive as a sheet sliding up and widening to the edges */
+    .s.tint{background:none;position:relative;isolation:isolate}
+    .s.tint::before{content:"";position:absolute;inset:0;z-index:-1;background-color:var(--bg-2);background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:28px 28px;background-position:-1px -1px;border-top:1.5px solid var(--edge);
+      animation:sheet linear both;animation-timeline:view();animation-range:entry 0% entry 70%}
+    @keyframes sheet{from{scale:.92 1;border-radius:44px 44px 0 0}to{scale:1 1;border-radius:0}}
+    /* Journey: each year comes into focus as it reaches the middle; its dot fills as you pass it */
+    .log li>div{animation:focus linear both;animation-timeline:view();animation-range:entry 5% cover 42%}
+    @keyframes focus{from{opacity:.2;translate:0 28px}to{opacity:1;translate:0 0}}
+    .log .yr{animation:dot linear both;animation-timeline:view();animation-range:cover 38% cover 48%}
+    @keyframes dot{to{background:var(--blue);color:var(--on-blue);border-color:var(--blue);scale:1.06}}
+    /* hero: the name drifts at its own pace as you leave */
+    .hero .name{animation:recede-name linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+    @keyframes recede-name{to{translate:0 -46px;opacity:.35}}
+  }
+}
+@media (forced-colors:active){.card{box-shadow:none}}
 </style>
 </head>
 <body>
@@ -715,7 +751,7 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
 <div class="partners">
   <div class="w">
     <div class="tier"><p>Partners</p>
-    <ul class="t1"><li><img src="logos/web/p-google-for-developers.png" alt="Google for Developers" width="132" height="15" loading="lazy" decoding="async"></li><li><img src="logos/web/p-applink.png" alt="AppLink" width="117" height="28" loading="lazy" decoding="async"></li><li><img src="logos/web/p-herwill.png" alt="HerWILL" width="85" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-oreilly.png" alt="O’Reilly Media" width="122" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-datacamp-donates.png" alt="DataCamp Donates" width="101" height="26" loading="lazy" decoding="async"></li></ul></div>
+    <ul class="t1"><li><img src="logos/web/p-google-for-developers.png" alt="Google for Developers" width="132" height="15" loading="lazy" decoding="async"></li><li><img src="logos/web/p-oreilly.png" alt="O’Reilly Media" width="122" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-applink.png" alt="AppLink" width="117" height="28" loading="lazy" decoding="async"></li><li><img src="logos/web/p-herwill.png" alt="HerWILL" width="85" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-datacamp-donates.png" alt="DataCamp Donates" width="101" height="26" loading="lazy" decoding="async"></li></ul></div>
     <div class="tier"><p>Past event sponsors, supporters and companies I’ve worked with</p>
     <div class="rail"><ul class="t2"><li><img src="logos/web/p-gemma.png" alt="Gemma, Google DeepMind" width="100" height="26" loading="lazy" decoding="async"></li><li><img src="logos/web/kaggle.svg" alt="Kaggle" width="58" height="24" decoding="async"></li><li><img src="logos/web/p-gemini.svg" alt="Gemini" width="91" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-mlh.png" alt="Major League Hacking" width="71" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/gdg.svg" alt="Google Developer Groups" width="112" height="15" decoding="async"><span>Dhaka</span></li><li><img src="logos/web/emk-center.png" alt="" width="14" height="24" decoding="async"><span>EMK Center</span></li><li><img src="logos/web/p-digitalocean.png" alt="DigitalOcean" width="124" height="21" loading="lazy" decoding="async"></li><li><img src="logos/web/p-elevenlabs.svg" alt="ElevenLabs" width="107" height="14" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dev.png" alt="DEV Community" width="61" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-firecrawl.svg" alt="Firecrawl" width="108" height="25" loading="lazy" decoding="async"></li><li><img src="logos/web/p-genspark.png" alt="Genspark" width="106" height="24" loading="lazy" decoding="async"></li><li><img src="logos/web/p-featherless.svg" alt="Featherless" width="121" height="22" loading="lazy" decoding="async"></li><li><img src="logos/web/p-xyz.png" alt=".xyz" width="51" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-opendimension.png" alt="Open Dimension" width="94" height="28" loading="lazy" decoding="async"></li><li><img src="logos/web/p-chs-education.png" alt="CHS Education" width="85" height="30" loading="lazy" decoding="async"></li><li><img src="logos/web/p-dianahost.png" alt="Diana Host" width="132" height="20" loading="lazy" decoding="async"></li><li><img src="logos/web/p-enhanfy.png" alt="Enhanfy" width="95" height="27" loading="lazy" decoding="async"></li></ul></div></div>
   </div>
@@ -840,6 +876,8 @@ body{background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gr
     </div>
   </div>
 </section>
+
+<div class="band places" aria-hidden="true"><p><span>Pirganj</span><i>→</i><span>Rangpur</span><i>→</i><span>Dhaka</span><i>→</i><span>Rajshahi</span><i>→</i><span>Chattogram</span><i>→</i><span>Dinajpur</span><i>→</i><span>Cedar Rapids</span><i>→</i><span>Moscow</span><i>→</i><span>Colombo</span><i>→</i></p></div>
 
 <!-- ===== JOURNEY: one entry per year ===== -->
 <section class="s tint" id="journey" aria-labelledby="h-journey">

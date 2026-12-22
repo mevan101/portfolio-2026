@@ -200,3 +200,13 @@ Everything here is an enhancement. A browser without a feature gets the plain ve
   - When a fact changes, update the JSON-LD graph in the head of `index.html` along with the page copy: the Person, the two organizations and the programs `ItemList`.
   - Bump `dateModified` and the `sitemap.xml` `lastmod`.
   - The meta description stays under 160 characters.
+
+## Critique pass (Dec 2026)
+
+- **Cards:** a light 3px ink shadow that lifts to 7px under the pointer. Only the pinned Programs cards keep a 5px shadow.
+- **Tinted sections:** they arrive as a sheet that slides up with rounded top corners and widens to the edges. This is the `.s.tint::before` scroll-driven animation.
+- **Bands:** the places band between Programs and Journey, and the contact band, move with the scroll rather than on a timer. Both use the `--band` view timeline. Without scroll timelines the contact band loops on a timer.
+- **Places band:** lists only places that appear in the page's own copy. Keep it that way.
+- **Journey:** each year's card comes into focus as it reaches the middle of the screen, and its year dot fills as you pass it. Where scroll timelines are missing, `js/reveal.js` falls back to the slide-in.
+- **Hero:** the name drifts up and fades as you scroll away, alongside the portrait and the numbers.
+- **Partners row order:** Google for Developers, O’Reilly Media, AppLink, HerWILL, DataCamp Donates.
