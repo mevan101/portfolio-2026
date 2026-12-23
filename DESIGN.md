@@ -11,11 +11,11 @@ Premium, photo-led, unthemed. Real event photography carries the page, with one 
 | --ink-2 | #3a424e | #bcc4cc | body copy |
 | --ink-3 | #5c6573 | #8f99a3 | meta, captions, labels |
 | --rule | #d9dde2 | #252b30 | hairlines |
-| --accent / --btn | #1f5bd6 | #7fb0ff | links, main button |
-| --field | #0f2a5c | #10224a | closing Contact section and footer |
+| --accent / --btn | #1a56c4 | #8ab0f5 | links, main button |
+| --field | #0d2a63 | #0f2150 | closing Contact section and footer |
 | --on-field | #f1f5ff | #eef3ff | text on the field |
 
-Colour strategy: restrained ground with one committed colour, blue. The blue owns the whole closing field rather than being scattered as accents.
+Colour strategy: restrained ground with one committed colour, Machine Learning Bangladesh brand blue (#1a56c4 light, #8ab0f5 dark, taken from mlbangladesh.org). The blue owns the whole closing field rather than being scattered as accents.
 
 ## Type
 - **Font:** Google Sans Flex (variable, wght 1–1000), self-hosted.
