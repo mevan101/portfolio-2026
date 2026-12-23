@@ -19,8 +19,10 @@ The home page was rebuilt from scratch on Dec 23, 2026. Sections further down th
   - Everything is off under reduced motion.
 - **Scripts:** only the inline script at the end of index.html (menu, theme, nav highlight, hiding a failed event photo). js/sketch.js, evan.js, reveal.js, motion.js, fx.js and guide.js were removed, along with the Caveat font.
 - **Hero photos:**
-  - photos/gemma-hall-uiu-2026-*.webp is cropped to 16:7 from the ML Bangladesh event media (2000px original).
+  - photos/gemma-hall-uiu-2026-*.webp is a tight 16:7 crop (1800px) of the ML Bangladesh event media original.
   - photos/build-with-ai-ruet-2026-*.webp is cropped to 16:9.
+- **Critique round (Dec 23):** the hero photo is cropped tighter on the students (now 1800px max). Journey is a year grid (four across, 2026 spans two columns and has a blue rule). Contact shows the Washington, D.C. portrait (hero-portrait-dc.webp). Sponsor logos are capped at 118px wide, so wide wordmarks don't dominate. Section spacing is tighter.
+- **Colour:** the blue is Machine Learning Bangladesh's own brand blue from mlbangladesh.org: #1a56c4 in light mode and #8ab0f5 in dark mode.
 - **Still in the old style:** resume.html and 404.html. 404.html still uses Instrument Serif and one drawing.
 
 ## Before you publish

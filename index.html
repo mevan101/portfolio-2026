@@ -72,7 +72,7 @@
   --accent:#1a56c4;--btn:#1a56c4;--on-btn:#ffffff;--field:#0d2a63;--on-field:#f1f5ff;--on-field-2:#b9c8ea;--field-rule:rgba(241,245,255,.22);
   --logo:transparent;--ph:#e2e5e9;
   --sans:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --w:1320px;--g:clamp(20px,4vw,56px);--sec:clamp(104px,13vw,184px);
+  --w:1320px;--g:clamp(20px,4vw,56px);--sec:clamp(88px,10vw,148px);
   --out:cubic-bezier(.16,1,.3,1);
   color-scheme:light;
 }
@@ -146,7 +146,7 @@ main{overflow-x:clip}
 .role b{color:var(--ink);font-weight:600}
 .avail{color:var(--ink-3);font-size:.94rem;margin-top:clamp(24px,3vw,36px)}
 .hero-ph{margin-top:clamp(36px,5vw,64px);position:relative;background:var(--ph)}
-.hero-ph img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 60%}
+.hero-ph img{width:100%;aspect-ratio:16/7;object-fit:cover;object-position:50% 70%}
 .hero-ph figcaption,.cap{color:var(--ink-3);font-size:.88rem;padding-top:12px}
 .facts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 clamp(20px,3vw,40px);margin-top:clamp(48px,6vw,80px)}
 .facts div{border-top:1px solid var(--ink);padding-top:18px;display:flex;flex-direction:column-reverse;justify-content:flex-end}
@@ -155,7 +155,7 @@ main{overflow-x:clip}
 
 /* section heads: heading left, one plain line right */
 .s{padding-top:var(--sec)}
-.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,72px);align-items:end;margin-bottom:clamp(40px,5.5vw,80px)}
+.sh{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(20px,5vw,72px);align-items:end;margin-bottom:clamp(32px,4vw,56px)}
 .sh h2{font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.04em;line-height:1}
 .sh p{color:var(--ink-2);font-size:clamp(1.06rem,1.4vw,1.2rem);max-width:34em;padding-bottom:.35em}
 
@@ -170,7 +170,7 @@ main{overflow-x:clip}
 .partners h3{font-size:1rem;font-weight:600;letter-spacing:0;color:var(--ink-3);margin:clamp(28px,3vw,40px) 0 20px}
 .t2{display:flex;flex-wrap:wrap;align-items:center;gap:18px clamp(24px,3.4vw,44px)}
 .t2 li{display:flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem;color:#2b3138}
-.t2 img{height:22px;width:auto;filter:grayscale(1);opacity:.78;transition:filter .3s,opacity .3s}
+.t2 img{height:20px;width:auto;max-width:118px;object-fit:contain;filter:grayscale(1);opacity:.78;transition:filter .3s,opacity .3s}
 @media (hover:hover) and (pointer:fine){.t2 li:hover img{filter:none;opacity:1}}
 
 /* programs */
@@ -222,13 +222,14 @@ main{overflow-x:clip}
 .gdf .lnk{margin-top:14px}
 
 /* journey */
-.log li{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);gap:clamp(20px,4vw,56px);padding:clamp(28px,3vw,40px) 0;border-top:1px solid var(--rule)}
-.log li:last-child{border-bottom:1px solid var(--rule)}
-.log .yr{font-size:clamp(2.2rem,4vw,3.4rem);font-weight:600;letter-spacing:-.045em;line-height:.9;color:var(--ink-3)}
+.log{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(28px,3vw,44px) clamp(20px,2.4vw,36px)}
+.log li{display:grid;grid-template-rows:auto 1fr;gap:16px;padding-top:20px;border-top:1px solid var(--rule)}
+.log li:last-child{grid-column:span 2;border-top-color:var(--accent)}
+.log .yr{font-size:clamp(2.2rem,3.4vw,3rem);font-weight:600;letter-spacing:-.045em;line-height:.9;color:var(--ink-3)}
 .log li:last-child .yr{color:var(--accent)}
-.log h3{font-size:clamp(1.3rem,1.9vw,1.6rem);letter-spacing:-.025em}
+.log h3{font-size:clamp(1.15rem,1.5vw,1.3rem);letter-spacing:-.02em;line-height:1.2}
 .log .pl{color:var(--ink-3);font-size:.92rem;font-weight:500;margin:6px 0 10px}
-.log p:not(.pl){color:var(--ink-2);max-width:44em}
+.log p:not(.pl){color:var(--ink-2);font-size:.97rem;max-width:44em}
 
 /* experience */
 .group+.group,.more{margin-top:clamp(40px,5vw,64px)}
@@ -259,7 +260,7 @@ main{overflow-x:clip}
 .trophies span:not(.tile){display:block;color:var(--ink-2);font-size:.95rem;margin-top:2px}
 .inbox li{padding:24px 0;border-bottom:1px solid var(--rule)}
 .inbox .from{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.inbox .from img{height:20px;width:auto;background:#fff;border-radius:4px;padding:3px 6px;box-sizing:content-box;border:1px solid var(--rule)}
+.inbox .from img{height:24px;width:auto;background:#fff;border-radius:4px;padding:3px 6px;box-sizing:content-box;border:1px solid var(--rule)}
 .inbox .gdb{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:.9rem}
 .inbox .gdb img{border:0;padding:0;background:none;height:16px}
 .inbox .dt{display:block;font-size:.88rem;color:var(--ink-3);font-weight:500;margin-top:12px}
@@ -293,6 +294,10 @@ main{overflow-x:clip}
 
 /* contact: the closing field */
 .contact{margin-top:var(--sec);background:var(--field);color:var(--on-field);padding:clamp(88px,11vw,160px) 0 clamp(72px,9vw,120px)}
+.contact .w{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(32px,5vw,80px);align-items:end}
+.contact .me{margin:0;align-self:start}
+.contact .me img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.contact .me figcaption{color:var(--on-field-2);font-size:.88rem;padding-top:12px}
 .contact h2{font-size:clamp(3rem,8vw,6rem);letter-spacing:-.05em;line-height:.95;max-width:9em}
 .contact .msg{font-size:clamp(1.1rem,1.6vw,1.35rem);color:var(--on-field-2);max-width:34em;margin-top:clamp(20px,3vw,32px)}
 .mail{display:inline-block;margin-top:clamp(36px,5vw,56px);font-size:clamp(1.5rem,3.6vw,2.9rem);font-weight:600;letter-spacing:-.035em;text-decoration-thickness:2px;text-underline-offset:.16em;text-decoration-color:var(--field-rule)}
@@ -355,6 +360,10 @@ footer nav{display:flex;gap:20px}
   .hero-ph img{aspect-ratio:4/3}
   .stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pair{grid-template-columns:minmax(0,1fr)}
+  .log{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .log li:last-child{grid-column:auto}
+  .contact .w{grid-template-columns:minmax(0,1fr)}
+  .contact .me{max-width:340px}
   .pair article+article{border-top:1px solid var(--rule);padding-top:clamp(40px,5vw,64px)}
   .now .ph{aspect-ratio:4/5}
 }
@@ -368,7 +377,8 @@ footer nav{display:flex;gap:20px}
   .job .when{grid-row:auto;padding-top:0}
   .job h4,.job .org,.job ul,.job .note{grid-column:1}
   .log .yr{font-size:2rem}
-  .stamps{grid-template-columns:minmax(0,1fr)}
+  .stamps{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .log{grid-template-columns:minmax(0,1fr)}
   .prog.bleed .ph{aspect-ratio:4/3}
   .btn{flex:1 1 auto;justify-content:center}
 }
@@ -416,7 +426,7 @@ footer nav{display:flex;gap:20px}
     </div>
   </div>
   <figure class="hero-ph">
-    <img src="photos/gemma-hall-uiu-2026-1400.webp" srcset="photos/gemma-hall-uiu-2026-900.webp 900w, photos/gemma-hall-uiu-2026-1400.webp 1400w, photos/gemma-hall-uiu-2026-2000.webp 2000w" sizes="100vw" width="2000" height="875" alt="A full hall of students coding at round tables during Build With Gemma @Bangladesh at United International University" fetchpriority="high">
+    <img src="photos/gemma-hall-uiu-2026-1400.webp" srcset="photos/gemma-hall-uiu-2026-900.webp 900w, photos/gemma-hall-uiu-2026-1400.webp 1400w, photos/gemma-hall-uiu-2026-1800.webp 1800w" sizes="100vw" width="1800" height="788" alt="A full hall of students coding at round tables during Build With Gemma @Bangladesh at United International University" fetchpriority="high">
   </figure>
   <div class="w">
     <p class="cap">Build With Gemma @Bangladesh, United International University, July 2026.</p>
@@ -679,6 +689,7 @@ footer nav{display:flex;gap:20px}
 <!-- ===== CONTACT: the closing field ===== -->
 <section class="contact" id="contact" aria-labelledby="h-contact">
   <div class="w">
+    <div>
     <h2 id="h-contact">Let’s build the next one.</h2>
     <p class="msg">Planning a hackathon, sponsoring a student program or looking for a speaker on AI communities in Bangladesh? Email is the fastest way to reach me.</p>
     <a class="mail" href="mailto:shahriar@sarc.edu.bd">shahriar@sarc.edu.bd</a>
@@ -687,6 +698,8 @@ footer nav{display:flex;gap:20px}
       <a class="btn" href="resume.html">View résumé</a>
     </div>
     <ul class="social"><li><a href="https://www.linkedin.com/in/msaevan101" rel="me noopener" target="_blank" aria-label="LinkedIn, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.94 8.5H3.56V20h3.38V8.5ZM5.25 3a1.97 1.97 0 1 0 0 3.94 1.97 1.97 0 0 0 0-3.94ZM20.44 13.4c0-3.06-1.63-4.48-3.8-4.48a3.3 3.3 0 0 0-2.98 1.64V8.5h-3.38V20h3.38v-6.06c0-1.6.3-3.15 2.29-3.15 1.96 0 1.99 1.83 1.99 3.25V20h3.38v-6.6Z" fill="currentColor"/></svg></a></li><li><a href="https://www.facebook.com/shahriarazadevan" rel="me noopener" target="_blank" aria-label="Facebook, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 21v-7.5h2.53l.38-2.94H13.5V8.69c0-.85.24-1.43 1.46-1.43h1.56V4.63a20.9 20.9 0 0 0-2.27-.12c-2.25 0-3.79 1.37-3.79 3.9v2.15H7.92v2.94h2.54V21h3.04Z" fill="currentColor"/></svg></a></li><li><a href="https://www.instagram.com/msaevan101" rel="me noopener" target="_blank" aria-label="Instagram, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.3" cy="6.7" r="1.1" fill="currentColor"/></svg></a></li><li><a href="https://x.com/msaevan101" rel="me noopener" target="_blank" aria-label="X, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.77L17.75 3Zm-1.08 16.17h1.7L7.42 4.74H5.6l11.07 14.43Z" fill="currentColor"/></svg></a></li><li><a href="https://www.kaggle.com/msaevan" rel="me noopener" target="_blank" aria-label="Kaggle, opens in new tab"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.4 21.1c-.04.13-.17.2-.39.2h-2.6a.6.6 0 0 1-.48-.24l-4.3-5.48-1.2 1.14v4.2c0 .25-.13.38-.38.38H6.04c-.25 0-.38-.13-.38-.38V3.1c0-.25.13-.38.38-.38h2.01c.25 0 .38.13.38.38v10.38l5.15-5.2a.6.6 0 0 1 .46-.22h2.69c.17 0 .27.07.32.21.04.16.03.27-.05.33l-5.45 5.27 5.68 6.95c.1.1.12.2.07.29Z" fill="currentColor"/></svg></a></li></ul>
+    </div>
+    <figure class="me"><img class="u-photo" src="hero-portrait-dc.webp" srcset="hero-portrait-dc.webp 480w, hero-portrait-dc@2x.webp 960w" sizes="(max-width:980px) 60vw, 380px" width="480" height="600" alt="Shahriar Azad Evan in Washington, D.C., with the Washington Monument and flags behind him" loading="lazy" decoding="async"><figcaption>Washington, D.C.</figcaption></figure>
   </div>
 </section>
 
