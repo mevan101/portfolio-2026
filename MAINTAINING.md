@@ -2,6 +2,27 @@
 
 This guide is for whoever updates the site. Everything is plain HTML in two files, `index.html` (the portfolio) and `resume.html` (the résumé). There is no build step, no CMS and no framework. Edit, check, push to `main`, and GitHub Pages publishes it within a minute or two.
 
+## Current design: premium, photo-led (Dec 23, 2026 redesign)
+
+The home page was rebuilt from scratch on Dec 23, 2026. Sections further down that describe the sketchbook look, graph paper, character drawings on the page, chapter openers, the walking guide, marquee bands, handwriting, motion v3 and the critique passes are history and no longer apply to index.html.
+
+- **Look:**
+  - Event photos run large: the Build With Gemma hall at UIU fills the first screen, and Build With AI runs edge to edge in Programs.
+  - One typeface, Google Sans Flex. No serif or handwriting on the home page.
+  - Cool near-white ground, ink text, hairline rules, no cards or shadows.
+  - One colour, bottle green: `--accent` for links and the main button, `--field` for the closing Contact section. Dark mode has its own values.
+- **Structure:** hero, partners, Programs, Recently, Journey, Experience, Recognition, Background, Contact.
+  - Each section opens with a heading on the left and one plain line on the right (`.sh`). There are no labels or numbers above headings.
+- **Programs layouts:** they vary on purpose. Gemma shows numbers only (its photo is the hero), Build With AI is full-bleed, Tech For Her has its photo beside the text, the two Kaggle competitions sit side by side, and Cedar Initiative has its photo on the left. Keep that variety when adding programs.
+- **Motion:** the one authored moment is the hero: the name rises and the hall photo opens up. Further down, photos settle slightly as they scroll in (CSS view timelines).
+  - Page-to-page view transitions and the circular theme switch stay.
+  - Everything is off under reduced motion.
+- **Scripts:** only the inline script at the end of index.html (menu, theme, nav highlight, hiding a failed event photo). js/sketch.js, evan.js, reveal.js, motion.js, fx.js and guide.js were removed, along with the Caveat font.
+- **Hero photos:**
+  - photos/gemma-hall-uiu-2026-*.webp is cropped to 16:7 from the ML Bangladesh event media (2000px original).
+  - photos/build-with-ai-ruet-2026-*.webp is cropped to 16:9.
+- **Still in the old style:** resume.html and 404.html. 404.html still uses Instrument Serif and one drawing.
+
 ## Before you publish
 
 Run this from the repo root:
@@ -146,7 +167,6 @@ A light notebook kit sits on top of the blue palette (CSS block "Sketchbook laye
 - Graph paper on `body` and `.s.tint` using the `--grid` token.
 - Each section starts with `<p class="tag" aria-hidden="true"><i></i>NN · Name</p>`. Renumber the tags if you add or reorder sections.
 - Highlight one word in a heading with `<span class="hl">`, coloured by the `--hl` token. Inside the contact panel it shows as a wavy red underline instead.
-- Handwritten notes use `<p class="hand aside" aria-hidden="true">` in Caveat (fonts/caveat.woff2, OFL, see fonts/LICENSE-caveat.txt). Keep notes few and true, because they are decoration and screen readers skip them.
 - Cards, buttons and the contact panel have an ink outline (`--edge`) and a hard offset shadow (`--drop`). The primary button's shadow is `--blue`.
 
 ## Screen sizes and speed
@@ -159,7 +179,6 @@ A light notebook kit sits on top of the blue palette (CSS block "Sketchbook laye
   - Logo PNGs are palette-quantized, and SVGs run through svgo.
   - The Hacktoberfest photo is self-hosted at 800 and 1280px (`photos/`).
   - Supabase photos get a 560px `srcset` variant.
-  - `fonts/caveat.woff2` is a single weight (500), subset to Latin. Rebuild it from the full font with fontTools `varLib.instancer` and then `pyftsubset` if a note ever needs other characters.
 
 ## Modern platform layer
 
