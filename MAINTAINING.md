@@ -23,7 +23,7 @@ The home page was rebuilt from scratch on Dec 23, 2026. Sections further down th
   - photos/build-with-ai-ruet-2026-*.webp is cropped to 16:9.
 - **Critique round (Dec 23):** the hero photo is cropped tighter on the students (now 1800px max). Journey is a year grid (four across, 2026 spans two columns and has a blue rule). Contact shows the Washington, D.C. portrait (hero-portrait-dc.webp). Sponsor logos are capped at 118px wide, so wide wordmarks don't dominate. Section spacing is tighter.
 - **Colour:** the blue is Machine Learning Bangladesh's own brand blue from mlbangladesh.org: #1a56c4 in light mode and #8ab0f5 in dark mode.
-- **Still in the old style:** resume.html and 404.html. 404.html still uses Instrument Serif and one drawing.
+- **Résumé and 404 (Dec 23):** both use the same palette, Google Sans Flex and ML Bangladesh blue as the home page. The résumé shows on screen as a flat white sheet with a hairline border, no shadow. Its print styles, and so resume.pdf, keep the plain ATS-safe look: Arial with uppercase section rules, still 2 pages. Rebuild the PDF after any résumé change with `node scripts/build-resume-pdf.cjs`. The 404 page has no drawing (evan-lost.svg is kept but unused). Instrument Serif was removed from fonts/.
 
 ## Before you publish
 

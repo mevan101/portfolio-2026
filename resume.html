@@ -40,49 +40,49 @@
 }
 @media (prefers-reduced-motion:reduce){@view-transition{navigation:none}}
 @media print{@view-transition{navigation:none}}
-@font-face{font-family:"Google Sans Flex";src:url(fonts/google-sans-flex.woff2) format("woff2");font-weight:100 1000;font-display:swap}
-:root{--ink:#1d1d1f;--ink-2:#3a3a3c;--ink-3:#6e6e73;--line:#d2d2d7;--link:#1a52c4;--sans:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@font-face{font-family:"Google Sans Flex";src:url(fonts/google-sans-flex.woff2) format("woff2");font-weight:1 1000;font-display:swap}
+/* same palette as the home page: cool near-white ground, ink, hairlines, ML Bangladesh blue */
+:root{--bg:#f6f7f8;--bg-2:#eceef0;--ink:#0e1116;--ink-2:#3a424e;--ink-3:#5c6573;--line:#d9dde2;--rule-2:#c4cad1;--link:#1a56c4;--btn:#1a56c4;--on-btn:#fff;--sheet-line:#d9dde2;--sans:"Google Sans Flex",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+@media screen and (prefers-color-scheme:dark){:root:not(:has(> head > meta[name="color-scheme"][content="light"])){--bg:#0d1012;--bg-2:#15191c;--bar-ink:#eef1f3;--btn:#8ab0f5;--on-btn:#0b1020;--sheet-line:#252b30;--rule-2:#353d44}}
+@media screen{:root:has(> head > meta[name="color-scheme"][content="dark"]){--bg:#0d1012;--bg-2:#15191c;--bar-ink:#eef1f3;--btn:#8ab0f5;--on-btn:#0b1020;--sheet-line:#252b30;--rule-2:#353d44}}
 *{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#f6f8fc;color:var(--ink);font:400 15px/1.5 var(--sans);-webkit-font-smoothing:antialiased}
+html{-webkit-text-size-adjust:100%;accent-color:var(--link)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul{margin:0}
 ul{padding:0}
-a{color:var(--link);text-decoration:none}
-@media (hover:hover){a:hover{text-decoration:underline}}
-.bar{position:sticky;top:0;z-index:5;background:rgba(246,248,252,.85);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border-bottom:1px solid var(--line)}
-.bar div{max-width:860px;margin:0 auto;padding:0 20px;height:52px;display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:14px}
-.bar .dl{display:inline-flex;align-items:center;height:40px;padding:0 18px;border-radius:10px;background:#0d1830;color:#fff;font-size:14px;font-weight:500}
-@media (hover:hover){.bar .dl:hover{text-decoration:none;filter:brightness(1.06)}}
-.page{max-width:860px;margin:28px auto 64px;background:#fff;border-radius:18px;box-shadow:0 1px 2px rgba(0,0,0,.04),0 8px 30px rgba(0,0,0,.06);padding:clamp(24px,6vw,64px)}
-header h1{font-size:30px;font-weight:700;letter-spacing:-.025em;line-height:1.1}
-header .title{margin-top:4px;font-size:17px;font-weight:500;color:var(--ink-2)}
-header .contact{margin-top:8px;font-size:14px;color:var(--ink-2)}
-section{margin-top:22px}
-h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding-bottom:4px;border-bottom:1.5px solid var(--ink);margin-bottom:8px}
+a{color:var(--link);text-decoration-color:color-mix(in srgb,currentColor 35%,transparent);text-decoration-thickness:1px;text-underline-offset:.2em}
+@media (hover:hover){a:hover{text-decoration-color:currentColor}}
+:focus-visible{outline:2px solid var(--btn);outline-offset:3px;border-radius:3px}
+/* header bar, matching the home page */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:saturate(1.4) blur(14px);-webkit-backdrop-filter:saturate(1.4) blur(14px);border-bottom:1px solid var(--sheet-line)}
+.bar div{max-width:900px;margin:0 auto;padding:0 20px;height:64px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.bar a{color:var(--bar-ink,var(--ink));text-decoration:none;font-weight:650;letter-spacing:-.02em;font-size:1.02rem}
+.bar .dl{display:inline-flex;align-items:center;gap:8px;height:44px;padding:0 20px;border-radius:999px;background:var(--btn);color:var(--on-btn);font-size:.94rem;font-weight:600;letter-spacing:0}
+.bar .dl svg{width:16px;height:16px}
+@media (hover:hover){.bar .dl:hover{background:color-mix(in srgb,var(--btn) 86%,#000)}}
+/* the sheet: flat paper with a hairline, no shadow */
+.page{max-width:900px;margin:32px auto 72px;background:#fff;color:#0e1116;border:1px solid var(--sheet-line);border-radius:4px;padding:clamp(24px,6vw,64px)}
+header h1{font-size:clamp(30px,4.4vw,40px);font-weight:640;letter-spacing:-.04em;line-height:1.05}
+header .title{margin-top:8px;font-size:17px;font-weight:500;color:var(--ink-2)}
+header .contact{margin-top:10px;font-size:14px;color:var(--ink-2)}
+section{margin-top:30px}
+h2{font-size:15px;font-weight:620;letter-spacing:-.01em;padding-bottom:8px;border-bottom:1px solid var(--ink);margin-bottom:10px}
 .summary{color:var(--ink-2)}
-.job{padding:7px 0;break-inside:avoid-page}
-.job h3{font-size:15.5px;font-weight:600;letter-spacing:-.01em}
-.job .meta{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--ink-2);font-size:14px}
-.job .meta .dates{color:var(--ink-3);white-space:nowrap}
-.job ul{margin-top:3px;padding-left:18px}
-.job li{color:var(--ink-2);margin:2px 0}
-.skills p{color:var(--ink-2);margin:2px 0}
+.job{padding:10px 0;border-bottom:1px solid var(--line);break-inside:avoid-page}
+.job:last-child{border-bottom:0}
+.job h3{font-size:16px;font-weight:620;letter-spacing:-.015em}
+.job .meta{display:flex;justify-content:space-between;gap:4px 12px;flex-wrap:wrap;color:var(--ink-2);font-size:14px}
+.job .meta .dates{color:var(--ink-3);white-space:nowrap;font-variant-numeric:tabular-nums}
+.job ul{margin-top:6px;padding-left:18px}
+.job li{color:var(--ink-2);margin:3px 0}
+.job li::marker{color:var(--ink-3)}
+.skills p{color:var(--ink-2);margin:4px 0}
 .skills b{color:var(--ink);font-weight:600}
-.list li{list-style:none;color:var(--ink-2);margin:3px 0}
+.list li{list-style:none;color:var(--ink-2);margin:5px 0}
 .list b{color:var(--ink);font-weight:600}
-/* dark: the surround goes dark like a PDF viewer; the paper stays white (follows the site's theme toggle) */
-@media screen and (prefers-color-scheme:dark){
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .bar{background:rgba(11,15,23,.85);border-bottom-color:#2b3447}
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .bar a{color:#8fbaff}
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .bar .dl{background:#eef2fa;color:#0b0f17}
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) body{background:#0b0f17}
-:root:not(:has(> head > meta[name="color-scheme"][content="light"])) .page{box-shadow:0 0 0 1px #2b3447,0 12px 40px rgba(0,0,0,.5)}}
-@media screen{
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .bar{background:rgba(11,15,23,.85);border-bottom-color:#2b3447}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .bar a{color:#8fbaff}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .bar .dl{background:#eef2fa;color:#0b0f17}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) body{background:#0b0f17}
-:root:has(> head > meta[name="color-scheme"][content="dark"]) .page{box-shadow:0 0 0 1px #2b3447,0 12px 40px rgba(0,0,0,.5)}}
+@media (max-width:600px){.page{margin:0;border:0;border-radius:0}.bar .dl{padding:0 16px}}
+@media (prefers-contrast:more){:root{--ink-2:#0e1116;--ink-3:#2e3540}}
+@media (prefers-reduced-transparency:reduce){.bar{background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media print{
   @page{size:A4;margin:12mm 14mm 11mm}
   body{background:#fff;font-size:9.6pt;line-height:1.36;font-family:Arial,"Liberation Sans",Helvetica,sans-serif}
@@ -90,17 +90,17 @@ h2{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
   .page{margin:0;padding:0;border-radius:0;box-shadow:none;max-width:none}
   header h1{font-size:20pt}header .title{font-size:11pt}header .contact{font-size:9.2pt;margin-top:3pt}
   section{margin-top:9pt}
-  h2{font-size:9.6pt;margin-bottom:3pt;padding-bottom:2pt}
-  .job{padding:3pt 0}.job h3{font-size:10.2pt}.job .meta{font-size:9.2pt}
+  h2{font-size:9.6pt;font-weight:700;letter-spacing:.08em;text-transform:uppercase;border-bottom:1.5px solid #1d1d1f;margin-bottom:3pt;padding-bottom:2pt}
+  .job{padding:3pt 0;border-bottom:0}.page{border:0}header h1{font-weight:700;letter-spacing:-.025em}.job h3{font-size:10.2pt}.job .meta{font-size:9.2pt}
   .job ul{margin-top:1pt;padding-left:13pt}.job li{margin:.6pt 0;font-size:9.2pt}
   .skills p,.list li{font-size:9.2pt;margin:1pt 0}
-  a{color:var(--ink)}
+  a{color:#1d1d1f;text-decoration:none}
 }
 </style>
 </head>
 <body>
 <nav class="bar" aria-label="Résumé">
-  <div><a href="./">← msaevan.com</a><a class="dl" href="resume.pdf" download>Download PDF</a></div>
+  <div><a href="./" aria-label="Shahriar Azad Evan, home">Shahriar Azad Evan</a><a class="dl" href="resume.pdf" download><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Download PDF</a></div>
 </nav>
 
 <main class="page">
