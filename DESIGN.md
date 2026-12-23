@@ -11,11 +11,11 @@ Premium, photo-led, unthemed. Real event photography carries the page, with one 
 | --ink-2 | #3a424e | #bcc4cc | body copy |
 | --ink-3 | #5c6573 | #8f99a3 | meta, captions, labels |
 | --rule | #d9dde2 | #252b30 | hairlines |
-| --accent / --btn | #0b6b4f | #5cc79f | links, main button |
-| --field | #0b4d3b | #0e3a2d | closing Contact section and footer |
-| --on-field | #f1f7f4 | #eef6f2 | text on the field |
+| --accent / --btn | #1f5bd6 | #7fb0ff | links, main button |
+| --field | #0f2a5c | #10224a | closing Contact section and footer |
+| --on-field | #f1f5ff | #eef3ff | text on the field |
 
-Colour strategy: restrained ground with one committed colour, bottle green. The green owns the whole closing field rather than being scattered as accents.
+Colour strategy: restrained ground with one committed colour, blue. The blue owns the whole closing field rather than being scattered as accents.
 
 ## Type
 - **Font:** Google Sans Flex (variable, wght 1–1000), self-hosted.
@@ -41,8 +41,8 @@ Colour strategy: restrained ground with one committed colour, bottle green. The 
 ## Components
 - **Buttons:**
   - Pill-shaped, 52px tall.
-  - The primary is green and the secondary is outlined.
-  - In Contact the primary flips to light on green.
+  - The primary is blue and the secondary is outlined.
+  - In Contact the primary flips to light on blue.
 - **Nav:** sticky and blurred. The section in view gets a 1.5px underline.
 - **Logos:** keep their own colours. Sponsors are greyscale at 78% opacity and turn full colour on hover. In dark mode logos sit on light tiles.
 

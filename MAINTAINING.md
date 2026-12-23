@@ -10,7 +10,7 @@ The home page was rebuilt from scratch on Dec 23, 2026. Sections further down th
   - Event photos run large: the Build With Gemma hall at UIU fills the first screen, and Build With AI runs edge to edge in Programs.
   - One typeface, Google Sans Flex. No serif or handwriting on the home page.
   - Cool near-white ground, ink text, hairline rules, no cards or shadows.
-  - One colour, bottle green: `--accent` for links and the main button, `--field` for the closing Contact section. Dark mode has its own values.
+  - One colour, blue: `--accent` for links and the main button, `--field` for the closing Contact section. Dark mode has its own values.
 - **Structure:** hero, partners, Programs, Recently, Journey, Experience, Recognition, Background, Contact.
   - Each section opens with a heading on the left and one plain line on the right (`.sh`). There are no labels or numbers above headings.
 - **Programs layouts:** they vary on purpose. Gemma shows numbers only (its photo is the hero), Build With AI is full-bleed, Tech For Her has its photo beside the text, the two Kaggle competitions sit side by side, and Cedar Initiative has its photo on the left. Keep that variety when adding programs.
@@ -233,7 +233,7 @@ Everything here is an enhancement. A browser without a feature gets the plain ve
 ## Critique pass 2 (Dec 2026)
 
 - **Footer sign-off:** a large "Evan." in the serif rises out of the bottom edge of the page. It is decorative (`aria-hidden`) and clipped only at the bottom.
-- **Live dot:** roles whose dates run to "Present" show a green dot. Wrap the word in `<span class="live">` when you add a current role, and remove the span when a role ends.
+- **Live dot:** roles whose dates run to "Present" show a blue dot. Wrap the word in `<span class="live">` when you add a current role, and remove the span when a role ends.
 - **Experience:** each role settles in as it scrolls into view. Awards and press rows do the same.
 - **Recognition:** the press column stays in view (sticky) on screens 1000px and wider.
 - **Hover details:** press headlines get a highlighter sweep, award logos tilt, and travel stamps straighten.
