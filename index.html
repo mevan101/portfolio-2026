@@ -236,7 +236,7 @@ main:focus{outline:none}main{overflow-x:clip}
 .wmap .home{stroke:var(--home);stroke-width:3.6;stroke-linecap:round;fill:none}
 .wmap .arc{fill:none;stroke:var(--lit);stroke-width:1.4;stroke-dasharray:1;stroke-dashoffset:0}
 .wmap .end{fill:var(--lit)}
-.wmap .pin text{font:600 13px var(--sans);fill:var(--ink)}
+.wmap .pin text{font:600 13px var(--sans);fill:var(--ink);paint-order:stroke;stroke:var(--bg);stroke-width:5px;stroke-linejoin:round}
 .wmap .pin text.y{font-weight:500;fill:var(--ink-3);font-size:12px}
 @media (prefers-reduced-motion:no-preference){
   .js .wmap .arc{stroke-dashoffset:1;transition:stroke-dashoffset 1.6s var(--out)}
