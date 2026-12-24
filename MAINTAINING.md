@@ -2,6 +2,29 @@
 
 This guide is for whoever updates the site. Everything is plain HTML in two files, `index.html` (the portfolio) and `resume.html` (the résumé). There is no build step, no CMS and no framework. Edit, check, push to `main`, and GitHub Pages publishes it within a minute or two.
 
+## Current design: the map story (Dec 24, 2026)
+
+The home page was rebuilt again on Dec 24, 2026, after a 3/10 rating ("looks generic, no wow or motion, photos don't impress"). The notes under "premium, photo-led" below are history.
+
+- **The signature:** one dot map of Bangladesh, sticky beside the hero and the 2026 story (`.scene` > `.stage` + `.steps`).
+  - Each `.step[data-c]` names a city. js/site.js lights that city as the step scrolls past: Rangpur (where it started), then Dhaka, Rajshahi, Mymensingh, Dinajpur and Chattogram.
+  - The last step is the "15" total.
+  - On phones the map is pinned at the top (38svh) and the text scrolls under it.
+- **The maps:** dot grids built from Natural Earth data by scripts/gen-maps.mjs and inlined as single `<path>`s, so there are no images and no map library.
+  - City and country positions come from real coordinates.
+  - Only places named in the copy are marked.
+  - If a city or country is added, add it in gen-maps.mjs and in the builder positions.
+- **Programs:** an index of rows. On desktop, a row with `data-img` shows that photo next to the pointer (`.peek`). On touch, the photo shows inline (`.th`).
+  - Photos are tinted ML Bangladesh blue (`.duo`), because the originals are ordinary phone shots. The tint lifts on hover in World.
+- **World:** "Eight countries since 2022". Arcs draw from Dhaka once the map is in view. YSALI (Colombo) and the Global Digital Forum (Moscow) sit under it. The old "Recently" section lives here.
+- **Journey:** a sideways track pinned while the page scrolls down (CSS view timeline, desktop only). Elsewhere, and under reduced motion, it is a swipeable row.
+- **Motion:**
+  - On load, the map dots sweep in from Dhaka and the cities pop in.
+  - Numbers count up once (the real value is always in the HTML).
+  - Nothing loops, and everything is off under reduced motion.
+- **Look:** dark is the house look; light mode is complete too. Google Sans Flex only, and ML Bangladesh blue (#1a56c4 / #8ab0f5). Contact is a solid ML Bangladesh blue field with the Washington, D.C. portrait.
+- **Scripts:** js/site.js (map story, counters, peek, arcs), plus the inline script (menu, theme, nav highlight, failed-photo handling).
+
 ## Current design: premium, photo-led (Dec 23, 2026 redesign)
 
 The home page was rebuilt from scratch on Dec 23, 2026. Sections further down that describe the sketchbook look, graph paper, character drawings on the page, chapter openers, the walking guide, marquee bands, handwriting, motion v3 and the critique passes are history and no longer apply to index.html.

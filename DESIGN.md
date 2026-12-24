@@ -1,6 +1,8 @@
-# Design system: msaevan.com (Dec 23, 2026)
+# Design system: msaevan.com (Dec 24, 2026)
 
-Premium, photo-led, unthemed. Real event photography carries the page, with one sans and generous space. No ornament.
+The work drawn as data. A dot map of Bangladesh carries the story of where the hackathons ran, and a world dot map shows the eight countries. One sans, dark by default, ML Bangladesh blue. Photos are small and tinted blue; they support the story but never lead it.
+
+Dark tokens: --bg #0a0c0f, --ink #eef1f4, --ink-2 #b4bdc7, --ink-3 #8a949f, --rule #1f252b, --dot #262d35, --lit #8ab0f5. Light tokens: --bg #f3f4f6, --ink #0c0f13, --dot #c9cfd6, --lit #1a56c4. The Contact field is #1a56c4 in both modes.
 
 ## Colour
 | Token | Light | Dark | Use |
