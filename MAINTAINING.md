@@ -14,6 +14,8 @@ The home page was rebuilt again on Dec 24, 2026, after a 3/10 rating ("looks gen
   - City and country positions come from real coordinates.
   - Only places named in the copy are marked.
   - If a city or country is added, add it in gen-maps.mjs and in the builder positions.
+- **Story photos:** each city step opens one event photo beside its dot on the map (`.shot[data-c]`). On phones the same photo sits inline under the step text (`.inl`). The photos are in photos/story/, as 4:3 crops at 600 and 900px wide, taken from the ML Bangladesh and Cedar Initiative event pages. Set them in the `SH` list in the builder; the position is given as a % of the map, and the photo must stay off the city dots.
+- **Reel ("From the floor, 2026"):** two rows of event photos that slide in opposite directions as the page scrolls (CSS view timeline). Without it, each row is a swipeable strip.
 - **Programs:** an index of rows. On desktop, a row with `data-img` shows that photo next to the pointer (`.peek`). On touch, the photo shows inline (`.th`).
   - Photos are tinted ML Bangladesh blue (`.duo`), because the originals are ordinary phone shots. The tint lifts on hover in World.
 - **World:** "Eight countries since 2022". Arcs draw from Dhaka once the map is in view. YSALI (Colombo) and the Global Digital Forum (Moscow) sit under it. The old "Recently" section lives here.

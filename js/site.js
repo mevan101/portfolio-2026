@@ -8,7 +8,7 @@
     var glow=bd.querySelector('.glow');
     var order=[].map.call(document.querySelectorAll('.step[data-c]'),function(s){return s.dataset.c});
     function show(key){
-      bd.dataset.s=key;
+      bd.dataset.s=key;var st=bd.closest('.stage');if(st)st.dataset.s=key;
       var hit=order.indexOf(key);
       Object.keys(cities).forEach(function(k){var c=cities[k],i=order.indexOf(k);c.classList.toggle('on',k===key);c.classList.toggle('seen',hit>-1&&i>-1&&i<hit)});
       var c=cities[key];if(c&&glow){var pt=c.querySelector('.pt');glow.setAttribute('cx',pt.getAttribute('cx'));glow.setAttribute('cy',pt.getAttribute('cy'))}
